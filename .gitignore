@@ -22,6 +22,9 @@ Thumbs.db
 data/*.csv
 data/*.db
 
+# Environment
+.env
+
 #Other
 formulas.txt
 tabela topow.xlsx
