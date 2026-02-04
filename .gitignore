@@ -21,3 +21,7 @@ Thumbs.db
 # Data
 data/*.csv
 data/*.db
+
+#Other
+formulas.txt
+tabela topow.xlsx
