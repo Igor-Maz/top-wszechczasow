@@ -1,0 +1,36 @@
+# Top Wszech Czasów: zasady pracy
+
+Strona z historią Topu Radia 357 i Topu Trójki. Najpierw przeczytaj `docs/PRD.md` i `docs/decisions.md`.
+
+## Dokumentacja jest częścią zmiany
+Zmiana nie jest skończona, dopóki dokumenty nie opisują nowego stanu. Aktualizuj je w tym samym commicie, bez przypominania:
+
+| Plik | Kiedy |
+|---|---|
+| `README.md` | Zmienia się instalacja, polecenie, źródło danych lub status |
+| `docs/PRD.md` | Zmienia się zakres, widok, zasada danych lub plan |
+| `docs/decisions.md` | Zapada decyzja. Nowy wiersz na końcu; starą oznacz „zastąpiona przez Dxx" |
+| `docs/glossary.md` | Pojawia się nowe pojęcie albo zmienia się znaczenie |
+| `docs/lessons-learned.md` | Coś zaskoczyło, zepsuło się lub zadziałało wyjątkowo dobrze |
+| `archiwum/README.md` | Plik trafia do archiwum |
+
+Na końcu odpowiedzi napisz jednym zdaniem, które dokumenty się zmieniły.
+
+## Polecenia
+- Python: `./venv/Scripts/python.exe`
+- Testy: `python -m pytest`
+- Budowa strony: `python -m src.strona.buduj` (szablon `src/strona/szablon.html`, wynik `build/index.html`)
+- Po budowie zaktualizuj istniejącą stronę w Claude, nie twórz nowej: https://claude.ai/artifact/6bszqKu5UsFhBk8zNaA8g1
+
+## Granice
+- Repo jest publiczne. Nie commituj `.env`, `powerbi/` ani `docs/Windows 11 Developer Environment.docx`. Nie wypisuj haseł.
+- Commit lokalny jest w porządku, push dopiero po zgodzie autora.
+- Nieaktualne pliki przenoś do `archiwum/`, nie usuwaj.
+- Przed zmianą w bazie: kopia do `../top_wszechczasow_backup/` i próba na bazie tymczasowej.
+- Z API radia tylko publiczne wyniki (`/results/public`).
+- Poza folder projektu zaglądaj dopiero po pytaniu.
+
+## Współpraca
+- Zanim powiesz „działa", sprawdź: testy, liczby porównane z bazą, strona na szerokości 360 px i komputera.
+- Słaby pomysł kwestionuj wyraźnie i na liczbach. Nie wycofuj zastrzeżenia bez nowych danych.
+- Skille i subagenci dopiero po retro (etap 5).

@@ -54,3 +54,8 @@ Notatki robocze do retro (etap 5).
 - **Każdy nowy skok w nawigacji wymaga informacji „gdzie jestem".** Klikalne liczby były wygodne, ale bez stałego tytułu listy myliły.
 - **Długa rozmowa ma koszt.** Kontekst doszedł do ok. 90%. Wniosek: zamykać rozmowę razem z wersją, a stan trzymać w dokumentach, nie w czacie.
 - **Plan w PRD szybko się zestarzał.** Trójka weszła w dniu, w którym miała być „jeśli starczy czasu". Wniosek: status aktualizować przy każdym zamknięciu etapu.
+
+## 2026-12-27: przygotowanie wersji 1.1
+
+- **Źródło sprawdzić na próbce, zanim trafi do planu.** Trzy źródła na 15 utworach w minutę: iTunes Search daje albumy, Wikidata kraje, a MusicBrainz odrzucał co drugie zapytanie (błąd 503).
+- **Pierwszy wynik z API to nie odpowiedź.** iTunes przy „Comfortably Numb" podaje składankę zamiast „The Wall", a Wikidata przy „Hey" także koreański zespół. Potrzebna reguła wyboru i ręczna kontrola.
