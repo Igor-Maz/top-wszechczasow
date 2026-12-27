@@ -26,7 +26,7 @@ Drugi cel: nauka na realnym projekcie (Python, PostgreSQL, Power BI).
 
 Strona jest niezależna od Power BI: powstaje w kodzie i czyta dane prosto z bazy. PDF zawiera ranking łączny, listy edycji i wykonawców.
 
-**Wygląd strony (uwagi autora, 27.12):** grafitowe tło; pomarańczowy dla Radia 357, różowy dla Trójki, fioletowy dla Łącznie. Kliknięcie utworu na dowolnej liście pokazuje go w panelu na górze. Na osi czasu rok 1983 stoi tuż przed 1994, ze znakiem przerwy.
+**Wygląd strony (uwagi autora, 27.12):** grafitowe tło; pomarańczowy dla Radia 357, różowy dla Trójki, fioletowy dla Łącznie. Kliknięcie utworu na dowolnej liście pokazuje go w panelu na górze. Na osi czasu rok 1983 stoi tuż przed 1994, ze znakiem przerwy. Oś miejsc dopasowuje się do zakresu utworu (plus 20%), więc wykresów dwóch utworów nie porównuje się na oko. Kliknięcie słupka w Dekadach pokazuje listę utworów.
 
 **PDF: wstrzymany.** Autor zdecyduje po próbach strony na telefonie.
 
