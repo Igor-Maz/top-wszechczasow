@@ -59,3 +59,9 @@ Notatki robocze do retro (etap 5).
 
 - **Źródło sprawdzić na próbce, zanim trafi do planu.** Trzy źródła na 15 utworach w minutę: iTunes Search daje albumy, Wikidata kraje, a MusicBrainz odrzucał co drugie zapytanie (błąd 503).
 - **Pierwszy wynik z API to nie odpowiedź.** iTunes przy „Comfortably Numb" podaje składankę zamiast „The Wall", a Wikidata przy „Hey" także koreański zespół. Potrzebna reguła wyboru i ręczna kontrola.
+
+## 2026-12-27: wersja 1.1, układ i edycje
+
+- **Pole liczbowe nie może przewijać strony samo.** Dotknięcie przycisku obok zamykało pole i lista uciekała spod palca. Skok do miejsca działa teraz tylko po „Idź" lub Enterze.
+- **Trzeci rząd zakładek nie musi zabierać miejsca.** Skala radia chowa się na telefonie pod paskiem, więc przypięty nagłówek urósł tylko o ok. 5 px.
+- **Skrót myślowy w pytaniu wprowadza w błąd.** „Lata wpisane na stałe" autor odczytał jako usunięcie trzech ostatnich lat z panelu. Wniosek: opisywać skutek na stronie, nie szczegół kodu.

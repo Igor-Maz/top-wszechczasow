@@ -1,6 +1,6 @@
 # PRD: Top Wszech Czasów Dashboard
 
-Wersja 2.0, 27.12.2026. Status: **wersja 1.0 strony przyjęta przez autora**. Powody wyborów: [decisions.md](decisions.md), pojęcia: [glossary.md](glossary.md). Rozwija opis z `Top Wszechczasów dashboard.docx`; przy różnicach obowiązuje ten dokument.
+Wersja 2.1, 27.12.2026. Status: **wersja 1.0 strony przyjęta, trwają prace nad 1.1** (branch `wersja-1.1`, osobny link). Powody wyborów: [decisions.md](decisions.md), pojęcia: [glossary.md](glossary.md). Rozwija opis z `Top Wszechczasów dashboard.docx`; przy różnicach obowiązuje ten dokument.
 
 ## 1. Cel
 Podczas słuchania Topu Radia 357 za 2026 rok (emisja 1-3.01.2027) słuchacz w kilka sekund sprawdza, jak utwór, wykonawca lub dekada wypadały w pięciu poprzednich edycjach.
@@ -10,6 +10,7 @@ Drugi cel: nauka na realnym projekcie (Python, PostgreSQL, Power BI).
 ## 2. Odbiorcy
 | Odbiorca | Co dostaje | Czego potrzebuje |
 |---|---|---|
+| Autor, główny użytkownik strony | Strona podczas trzech dni topu | Słyszy piosenkę, wpisuje tytuł i od razu widzi miejsca z trzech ostatnich lat |
 | Rodzina i znajomi, nietechniczni, głównie na telefonie | Link do strony | Znaleźć piosenkę bez instrukcji |
 | Autor projektu | Raport Power BI (styczeń) | Analizować dane i rozwijać model |
 
@@ -32,13 +33,46 @@ Strona jest niezależna od Power BI: powstaje w kodzie i czyta dane prosto z baz
 
 **PDF: wstrzymany.** Autor zdecyduje po próbach strony na telefonie.
 
+## 3a. Wersja 1.1 (w budowie)
+
+**Układ, trzy poziomy:** radio (Radio 357, Trójka, Łącznie) → Rankingi albo Edycje → widok.
+
+| Poziom 2 | Widoki |
+|---|---|
+| Rankingi | Piosenki, Wykonawcy, Kraje, Albumy, Dekady |
+| Edycje | Lista, Nowości, Powroty, Skoki (awanse i spadki) |
+
+Strona startowa, przypięty nagłówek, tytuł listy i trzy ostatnie lata w panelu utworu zostają jak w 1.0. Na telefonie skala radia chowa się przy przewijaniu.
+
+| Krok | Status |
+|---|---|
+| 1. Nowy układ zakładek | Gotowe, do oceny autora. Kraje i Albumy to na razie puste zakładki |
+| 2. „Co było na tym miejscu": przycisk „W innych latach" przy numerze miejsca | Gotowe, do oceny autora |
+| 3. Nowości, powroty, awanse i spadki każdej edycji | Gotowe, do oceny autora |
+| 4. Wiek utworu na jego karcie | Gotowe, do oceny autora |
+| 5. Tekst okna „i" i stopki, 2-3 propozycje | Następny |
+| 6. Kraje: źródło, lista do ręcznej kontroli, ranking | Cel: 29.12, nie wstrzymuje publikacji |
+| 7. Albumy: źródło, poprawa obecnych 360, panel i ranking | Cel: 29.12, nie wstrzymuje publikacji |
+| 8. Kod gotowy na edycję za 2026 | Przed 1.01 |
+| 9. Interaktywny przewodnik | Ostatni krok przed wysyłką linku |
+
+Puste zakładki muszą zniknąć lub zostać wypełnione, zanim link trafi do rodziny.
+
+**Zasady:**
+- Nowość: utworu nie było w żadnym wcześniejszym topie tego samego radia. Powrót: był wcześniej, ale nie w poprzednim topie. W Trójce liczy się pierwsza setka.
+- Wiek: rok ostatniego topu, w którym był utwór, minus rok wydania.
+- Kraj: tam, gdzie powstał zespół lub rozwinęła się kariera (Bryan Adams: Kanada, Hey: Polska).
+- Album: pierwszy album studyjny z tym utworem. „Singiel" tylko wtedy, gdy żadnego albumu nie ma.
+
+**Styczeń:** edycja za 2026, potem ewentualnie inne topy Radia 357 jako osobne zakładki, bez doliczania do Łącznie.
+
 ## 4. Kolejność dalszego rozwoju
 1. **Trójka, 27 edycji (1983, 1994-2019):** gotowe w wersji 1.0.
 2. **Power BI i edycja za 2026:** styczeń.
 3. **Albumy** (360 z 649 utworów już ma album z archiwum LPMN), potem **kraje**, potem **gatunki**. Wytwórnie: niepewne.
 4. **Rozdzielanie duetów** na osobnych wykonawców.
 
-**Poza projektem:** topy polskie, metalowe i tematyczne; hosting, konta użytkowników, aktualizacja na żywo, odtwarzanie muzyki.
+**Poza projektem:** podział na solistów i zespoły, długość utworu, topy polskie, metalowe i tematyczne; hosting, konta użytkowników, aktualizacja na żywo, odtwarzanie muzyki.
 
 ### Trójka: źródła
 | Lata | Źródło |

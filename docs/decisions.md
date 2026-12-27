@@ -22,3 +22,11 @@ Dziennik ważnych decyzji: co wybraliśmy, dlaczego i co odpadło. Szczegółowe
 | D16 | 2026-12-27 | Wersja 1.0 bez PDF-a | Strona działa na telefonie, więc zapas nie jest dziś potrzebny | PDF w wersji 1.0 |
 | D17 | 2026-12-27 | Przycisk „i" obok wyszukiwarki otwiera zasady, źródła i kontakt do autora | Stopka jest pod długą listą i prawie nikt do niej nie dotrze | Sama stopka |
 | D18 | 2026-12-27 | Zasady pracy i pilnowanie dokumentacji są w `CLAUDE.md` | Każda nowa sesja wczytuje ten plik sama | Przypominanie w każdym prompcie |
+| D19 | 2026-12-27 | Wersja 1.0 zostaje pod starym linkiem, a 1.1 ma własny link i branch `wersja-1.1` | Autor porównuje obie wersje na telefonie i komputerze | Nadpisanie strony 1.0 |
+| D20 | 2026-12-27 | Trzy poziomy zakładek: radio, Rankingi albo Edycje, widok | Miejsce na kraje, albumy i kolejne widoki | Jeden rząd zakładek |
+| D21 | 2026-12-27 | Nowości, powroty i skoki to osobne widoki w Edycjach | Lista edycji nie jest przeładowana | Podsumowanie nad listą |
+| D22 | 2026-12-27 | Wiek utworu tylko na jego karcie | Ciekawostka przy roku wydania, bez nowego widoku | Osobny ranking wieku |
+| D23 | 2026-12-27 | Bez podziału na solistów i zespoły oraz bez długości utworu | Autora to nie interesuje | Atrybuty z Wikidata i iTunes |
+| D24 | 2026-12-27 | Kraj to miejsce powstania zespołu lub rozwoju kariery | Zgodne z tym, jak słuchacz kojarzy wykonawcę | Kraj urodzenia lub obywatelstwo |
+| D25 | 2026-12-27 | Album to pierwszy studyjny z danym utworem, „singiel" to ostateczność; poprawiamy też obecne albumy | Prawie każdy przebój był singlem, więc to nic nie mówi | Pierwsze wydawnictwo z utworem |
+| D26 | 2026-12-27 | Brak gotowych krajów lub albumów nie wstrzymuje publikacji 1.1 | Termin 1 stycznia jest ważniejszy | Czekanie na komplet |

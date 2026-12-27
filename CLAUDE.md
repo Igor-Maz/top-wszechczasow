@@ -20,7 +20,8 @@ Na końcu odpowiedzi napisz jednym zdaniem, które dokumenty się zmieniły.
 - Python: `./venv/Scripts/python.exe`
 - Testy: `python -m pytest`
 - Budowa strony: `python -m src.strona.buduj` (szablon `src/strona/szablon.html`, wynik `build/index.html`)
-- Po budowie zaktualizuj istniejącą stronę w Claude, nie twórz nowej: https://claude.ai/artifact/6bszqKu5UsFhBk8zNaA8g1
+- Po budowie zaktualizuj stronę 1.1 w Claude, nie twórz nowej: https://claude.ai/artifact/4iA7XF3PfB16vHEkPJ7wgu
+- Strony 1.0 nie zmieniaj, służy do porównania: https://claude.ai/artifact/6bszqKu5UsFhBk8zNaA8g1 (kopia: `archiwum/strona-1.0.html`)
 
 ## Granice
 - Repo jest publiczne. Nie commituj `.env`, `powerbi/` ani `docs/Windows 11 Developer Environment.docx`. Nie wypisuj haseł.
