@@ -6,9 +6,6 @@ import pytest
 
 from src.db import connect
 
-# Stare skrypty czytają wygasłą stronę HTML już przy imporcie pliku.
-collect_ignore = ["test_scraper.py", "test_scraper_full.py"]
-
 
 @pytest.fixture
 def baza():

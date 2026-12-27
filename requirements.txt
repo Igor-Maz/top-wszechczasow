@@ -3,7 +3,7 @@ psycopg2-binary==2.9.11
 python-dotenv==1.2.1
 requests==2.32.5
 
-# Stary scraper HTML (src/scraper/radio357.py)
+# Czytanie HTML (archiwum, w planie Wikipedia)
 beautifulsoup4==4.14.3
 
 # Testy
