@@ -46,3 +46,11 @@ Notatki robocze do retro (etap 5).
 
 - **O kolory i klimat trzeba zapytać przed budową.** Claude sam wybrał granat, a autor miał gotowe skojarzenia: 357 to pomarańczowy, Trójka różowy.
 - **Link trzeba dostarczyć z instrukcją otwarcia.** „Działa na telefonie" nic nie znaczy, dopóki odbiorca nie umie go tam otworzyć.
+
+## 2026-12-27: droga do wersji 1.0
+
+- **Krótkie rundy uwag działały najlepiej.** Autor testował na telefonie, a następna wersja odpowiadała punkt po punkcie. Cztery rundy od nowego wyglądu do wersji 1.0.
+- **Płynność ruchu widać dopiero na telefonie.** Zrzuty ekranu nie pokazały, że nagłówek znika i nagle wraca.
+- **Każdy nowy skok w nawigacji wymaga informacji „gdzie jestem".** Klikalne liczby były wygodne, ale bez stałego tytułu listy myliły.
+- **Długa rozmowa ma koszt.** Kontekst doszedł do ok. 90%. Wniosek: zamykać rozmowę razem z wersją, a stan trzymać w dokumentach, nie w czacie.
+- **Plan w PRD szybko się zestarzał.** Trójka weszła w dniu, w którym miała być „jeśli starczy czasu". Wniosek: status aktualizować przy każdym zamknięciu etapu.

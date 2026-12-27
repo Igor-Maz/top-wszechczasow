@@ -1,0 +1,22 @@
+# Decyzje
+
+Dziennik ważnych decyzji: co wybraliśmy, dlaczego i co odpadło. Szczegółowe zasady są w [PRD](PRD.md), pojęcia w [słowniku](glossary.md). Nowe decyzje dopisujemy na końcu; zmienionej nie kasujemy, tylko oznaczamy, co ją zastąpiło.
+
+| Nr | Data | Decyzja | Dlaczego | Odrzucone |
+|---|---|---|---|---|
+| D01 | 2026-12-27 | Tylko główny „N. Top Radia 357", bez topów tematycznych | Temat projektu to Top Wszech Czasów | Polski Top, Metal Top, topy zespołów |
+| D02 | 2026-12-27 | Rok edycji to rok, za który jest top | Emisja wypada zwykle 1 stycznia następnego roku | Rok emisji |
+| D03 | 2026-12-27 | Dane z publicznego JSON-a radia | Osobne pola na wykonawcę, tytuł i rok; stary adres HTML wygasł | Scraping HTML, Selenium |
+| D04 | 2026-12-27 | Bez Spotify | Radio podaje wykonawcę i rok wydania | Spotify API, MusicBrainz |
+| D05 | 2026-12-27 | Wykonawca dokładnie tak, jak podaje radio | Prostota; duety to osobne pozycje | Dzielenie duetów (możliwe później) |
+| D06 | 2026-12-27 | Utwór to tytuł i wykonawca, kluczem jest identyfikator z radia | „One" U2 i „One" Metalliki to dwa utwory | Łączenie po tytule |
+| D07 | 2026-12-27 | Trójka z archiwum lpmn.pl i strony Trójki, Wikipedia tylko do kontroli | Archiwum nie ma luk i podaje rok oraz album | Wikipedia jako główne źródło |
+| D08 | 2026-12-27 | To samo miejsce daje tyle samo punktów na każdej liście | Setne miejsce nie jest gorsze przez to, że lista jest krótsza | Punkty jako procent długości listy |
+| D09 | 2026-12-27 | Łącznie ma dwa widoki: „Najwyżej oceniane" (domyślny) i „Stale obecne" | Skala 100 premiuje miejsca, skala 357 obecność | Jeden kompromisowy wzór |
+| D10 | 2026-12-27 | Strona dla rodziny jako jeden plik HTML udostępniany linkiem | Działa na telefonie bez instalacji i hostingu | .exe, załącznik HTML |
+| D11 | 2026-12-27 | Strona nie zależy od Power BI, Power BI w styczniu | Strona ma termin 1 stycznia | Budowa obu naraz |
+| D12 | 2026-12-27 | Kolory: 357 pomarańczowy, Trójka różowy, Łącznie fioletowy, tło grafitowe | Skojarzenia z radiami | Pierwsza wersja, granatowa |
+| D13 | 2026-12-27 | Oś miejsc na wykresie dopasowuje się do utworu | Widać zmiany; tracimy porównanie wykresów na oko | Stała oś 1-357 |
+| D14 | 2026-12-27 | Strona główna to edycja za 2025 | Najczęstsze pytanie podczas audycji: jak było rok temu | Start od rankingu |
+| D15 | 2026-12-27 | Nieaktualne pliki trafiają do `archiwum/` | Autor nie chce trwałego usuwania | Kasowanie |
+| D16 | 2026-12-27 | Wersja 1.0 bez PDF-a | Strona działa na telefonie, więc zapas nie jest dziś potrzebny | PDF w wersji 1.0 |

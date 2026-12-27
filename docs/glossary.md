@@ -1,0 +1,21 @@
+# Słownik
+
+| Pojęcie | Znaczenie w projekcie |
+|---|---|
+| **Top Radia 357** | Coroczne głosowanie słuchaczy, lista 357 miejsc. Edycje 1-5 to lata 2021-2025 |
+| **Top Trójki** | Trójkowy Top Wszech Czasów, 27 edycji: 1983 i 1994-2019. Używamy miejsc 1-100; w 1983 lista miała 85 miejsc |
+| **Edycja, notowanie** | Jeden top z jednego roku. W bazie: `dim_notowania` |
+| **Rok edycji** | Rok, za który jest top, a nie rok emisji |
+| **Miejsce, pozycja** | Numer na liście; 1 jest najlepsze. W bazie: `pozycja` |
+| **Punkty** | Nasza punktacja liczona z miejsca, nie liczba głosów |
+| **Ranking** | Utwory według sumy punktów ze wszystkich edycji danej zakładki |
+| **Najwyżej oceniane** | Ranking łączny w skali 100: `101 - miejsce`, poniżej setki 0 |
+| **Stale obecne** | Ranking łączny w skali 357: `358 - miejsce` |
+| **Łącznie** | Zakładka z wynikami obu radiów |
+| **Utwór wspólny** | Utwór obecny w topach obu radiów; jest ich 182 |
+| **Remis** | Kilka utworów na tym samym miejscu; w Trójce w 1983 i 2001-2006 |
+| **Dekada** | Wyliczana z roku wydania danego wykonania |
+| **LPMN** | Archiwum audycji Marka Niedźwieckiego (lpmn.pl), główne źródło Trójki |
+| **JSON** | Format danych, w którym strona radia pobiera wyniki |
+| **PBIP** | Projekt Power BI zapisany jako pliki tekstowe, wygodny w Gicie |
+| **Artefakt** | Strona w Claude, którą można udostępnić linkiem |

@@ -2,7 +2,7 @@
 
 Analiza Topu Radia 357 (2021-2025) i Trójkowego Topu Wszech Czasów (1983, 1994-2019). Projekt nieoficjalny.
 
-Dane: publiczne [wyniki Radia 357](https://radio357.pl/top/wyniki/), archiwum audycji Marka Niedźwieckiego (lpmn.pl) i strona Trójki. Zakres i zasady: [docs/PRD.md](docs/PRD.md).
+Dane: publiczne [wyniki Radia 357](https://radio357.pl/top/wyniki/), archiwum audycji Marka Niedźwieckiego (lpmn.pl) i strona Trójki. Dokumentacja: [PRD](docs/PRD.md), [decyzje](docs/decisions.md), [słownik](docs/glossary.md), [wnioski](docs/lessons-learned.md).
 
 ## Instalacja (PowerShell)
 Wymagane: Python 3.14, PostgreSQL 18.
@@ -27,5 +27,5 @@ Wymagane: Python 3.14, PostgreSQL 18.
 ## Status
 - [x] Schemat i import 5 edycji: 471 utworów, 256 wykonawców, lata wydania
 - [x] Import Trójki: 27 edycji, 182 utwory wspólne z 357, 178 nowych
-- [ ] Strona i PDF
+- [x] Strona, wersja 1.0 (27.12.2026): Radio 357, Trójka i Łącznie
 - [ ] Power BI i edycja za 2026
