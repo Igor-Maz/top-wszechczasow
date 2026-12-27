@@ -20,6 +20,10 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 .band .w{display:grid;gap:12px}
 h1{font-size:clamp(46px,8vw,84px);letter-spacing:-.01em}
 .find{position:relative}
+#home{all:unset;cursor:pointer}#home:focus-visible{outline:3px solid #161416;outline-offset:4px}
+/* Po przewinięciu do listy logo i wyszukiwarka zostają na górze w małej wersji (60 px) */
+.mini>.w{position:fixed;z-index:3;inset:0 0 auto;height:60px;max-width:none;background:var(--a);grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.mini h1{font-size:25px;white-space:nowrap}.mini #q{height:42px;font-size:16px;padding:0 12px;border-radius:10px}.mini .find{position:static}.mini #res{inset:60px 12px auto;max-width:640px;margin-left:auto}
 #q{width:100%;height:56px;border:0;border-radius:12px;padding:0 18px;background:#161416;color:var(--ink);font-size:19px}
 #q::placeholder{color:#cfc5c2}
 #res{position:absolute;z-index:5;inset:62px 0 auto;background:var(--pan);color:var(--ink);border-radius:12px;box-shadow:0 14px 40px #000a;max-height:70vh;overflow:auto}
@@ -30,17 +34,19 @@ h1{font-size:clamp(46px,8vw,84px);letter-spacing:-.01em}
 #song p{margin:8px 0 0;color:var(--soft)}
 .figs{display:flex;flex-wrap:wrap;gap:14px 0;margin:20px 0 10px}
 .five,.best{display:flex;gap:8px}.best{border-left:2px solid var(--line);padding-left:18px}.five{flex:3 1 150px}.best{flex:4 1 250px}
-.figs div div{flex:1;font-size:15px;color:var(--soft);line-height:1.2}
+.figs .f{flex:1;font-size:15px;color:var(--soft);line-height:1.2;border:0;background:none;padding:0;text-align:left;align-self:start}
+.figs button .n::after{content:"›";margin-left:3px;font-size:.65em;font-weight:500;color:var(--soft);vertical-align:.12em}@media(hover:hover){.figs button.f:hover{color:var(--ink)}}
 .figs .n{display:block;font-size:clamp(42px,4.4vw,56px);color:var(--c);margin-bottom:3px}.figs .no{color:#8a7f7d}
 #song .sum{font-size:15px}
 #song svg{display:block;width:100%;height:290px;margin-top:12px;touch-action:pan-y;cursor:crosshair}
 #song svg text{font:14px "Sofia Sans","Segoe UI",sans-serif;fill:var(--soft)}
-#song .read{min-height:26px;margin-top:4px;font-weight:700;color:var(--ink)}
+#song .read{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;min-height:44px;margin-top:0;font-weight:700;color:var(--ink)}
+.read button{border:0;background:none;padding:0;min-height:44px;color:var(--a);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 summary{min-height:44px;padding:10px 0;cursor:pointer}
 .all{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:4px 16px;font-size:15px;padding-bottom:12px}
 .all span{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:3px 0}
 .lists{padding-inline:max(16px,3vw)}
-nav{position:sticky;top:0;z-index:2;background:var(--bg);padding-top:12px;border-bottom:1px solid var(--line)}
+nav{position:sticky;top:60px;z-index:2;background:var(--bg);padding-top:12px;border-bottom:1px solid var(--line)}
 /* Skala radia: wskazówka staje na wybranej stacji */
 .dial{height:20px;position:relative;background:repeating-linear-gradient(90deg,var(--soft) 0 1px,#0000 1px calc(100%/30)) 0 100%/100% 9px no-repeat;border-bottom:1px solid var(--soft)}
 .dial i{position:absolute;bottom:-5px;width:4px;height:25px;margin-left:-2px;border-radius:2px;background:var(--a);left:16.66%}
@@ -52,6 +58,8 @@ nav{position:sticky;top:0;z-index:2;background:var(--bg);padding-top:12px;border
 .tabs{display:flex;gap:6px;padding:4px 0 10px}
 .tabs button,.seg button{border:0;background:none;min-height:44px;border-radius:10px;padding:0 13px;color:var(--soft);font-weight:500;flex:1 1 auto}
 .tabs [aria-pressed=true]{background:var(--pan);color:var(--ink);font-weight:700}
+.tabs [data-val=ranking]{color:var(--a);font-weight:700;box-shadow:inset 0 0 0 2px var(--a)}.tabs [data-val=ranking][aria-pressed=true]{background:var(--a);color:#161416}
+.tabs svg{width:16px;height:14px;fill:currentColor;margin-right:7px;vertical-align:-1px}
 .seg{display:inline-flex;background:var(--pan);border-radius:12px;padding:3px}
 .seg [aria-pressed=true]{background:var(--a);color:#161416;font-weight:700}
 main{padding-block:20px 50px;min-height:80vh}main h2{font-size:38px}
@@ -81,15 +89,15 @@ li{scroll-margin-top:150px}li.hit{outline:2px solid var(--a);border-radius:10px}
 #back{position:fixed;z-index:4;bottom:18px;left:50%;transform:translateX(-50%);height:50px;border:0;border-radius:25px;padding:0 24px;background:var(--a);color:#161416;font-weight:700;box-shadow:0 6px 24px #000a}
 footer{background:var(--pan);padding-block:26px;font-size:15px;color:var(--soft)}footer p{max-width:75ch;margin:0 0 10px}
 @media(max-width:899px){.lists{max-width:680px;margin:auto}}
-@media(min-width:900px){.band .w{grid-template-columns:auto minmax(0,1fr);gap:48px;align-items:center}
+@media(min-width:900px){.mini>.w{padding-inline:max(3vw,calc((100vw - 1280px)/2 + 3vw))}.band:not(.mini) .w{grid-template-columns:auto minmax(0,1fr);gap:48px;align-items:center}
 .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:start;max-width:1280px;margin:auto;padding:20px 3vw 0}
-#song{order:2;position:sticky;top:20px;border-radius:18px;padding:26px 28px 12px;max-height:calc(100vh - 40px);overflow:auto;scrollbar-width:thin}.lists{padding:0}#back{display:none}}
-@media(min-width:900px) and (max-width:1199px){#song{padding:20px 22px 6px}#song h2{font-size:44px}.figs{margin:14px 0 6px}.figs .n{font-size:40px}.figs div div{font-size:14px}.five,.best{gap:4px}.best{padding-left:12px}#song svg{margin-top:4px}}
+#song{order:2;position:sticky;top:80px;border-radius:18px;padding:26px 28px 12px;max-height:calc(100vh - 100px);overflow:auto;scrollbar-width:thin}.lists{padding:0}#back{display:none}}
+@media(min-width:900px) and (max-width:1199px){#song{padding:20px 22px 6px}#song h2{font-size:44px}.figs{margin:14px 0 6px}.figs .n{font-size:40px}.figs .f{font-size:14px}.five,.best{gap:4px}.best{padding-left:12px}#song svg{margin-top:4px}}
 @media(max-width:520px){.best{border-left:0;padding-left:0;border-top:2px solid var(--line);padding-top:14px}}
-@media(max-width:420px){.tabs{gap:0}.tabs button{padding:0 8px;font-size:16px}}
+@media(max-width:420px){.tabs{gap:0}.tabs button{padding:0 7px;font-size:16px}.tabs svg{margin-right:5px}}
 @media(prefers-reduced-motion:no-preference){.dial i{transition:left .25s}.band{transition:background .25s}}
 </style></head><body data-st="r">
-<header class="band"><div class="w"><h1>Top Wszech Czasów</h1>
+<header class="band"><div class="w"><h1><button id="home" aria-label="Top Wszech Czasów, strona główna">Top Wszech Czasów</button></h1>
 <div class="find"><input id="q" type="search" placeholder="Wpisz tytuł lub wykonawcę" aria-label="Szukaj piosenki lub wykonawcy" autocomplete="off" enterkeyhint="search">
 <div id="res" aria-live="polite" hidden></div></div></div></header>
 <div class="cols"><section id="song" aria-label="Wybrany utwór"></section>
@@ -110,9 +118,9 @@ const S=JSON.parse($('dane').textContent).map(([id,t,a,y,al,pl,m])=>({id,t,a,y,a
 const by=new Map(S.map(s=>[s.id,s]));
 const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),YR=range(2021,2025),YT=[1983,...range(1994,2019)];
 const ST={r:{n:'Radio 357',y:YR},t:{n:'Trójka',y:YT},l:{n:'Łącznie',y:[...YT,...YR]}};
-const VW={ranking:'Ranking',edycje:'Edycje',wykonawcy:'Wykonawcy',dekady:'Dekady'};
+const VW={ranking:'<svg viewBox="0 0 18 16" aria-hidden="true"><path d="M0 7h5v9H0zM6.5 0h5v16h-5zM13 10h5v6h-5z"/></svg>Ranking',edycje:'Edycje',wykonawcy:'Wykonawcy',dekady:'Dekady'};
 const SLUG={r:'radio357',t:'trojka',l:'lacznie'};
-const s0={st:'r',v:'ranking',sc:'o',pl:'a',ed:{r:2025,t:2019,l:2025},n:100,q:'',song:null};let s=s0;
+const s0={st:'r',v:'edycje',sc:'o',pl:'a',ed:{r:2025,t:2019,l:2025},n:100,q:'',song:null};let s=s0;
 const fmt=n=>n.toLocaleString('pl-PL'),edn=y=>y>2020?`${y-2020}. Top Radia 357 za ${y}`:`${y===1983?0:y-1993}. Top Trójki za ${y}`;
 const razy=n=>n===1?'1 edycja':(n%10>1&&n%10<5&&(n%100<12||n%100>14)?n+' edycje':n+' edycji');
 const utw=n=>n===1?'1 utwór':(n%10>1&&n%10<5&&(n%100<12||n%100>14)?n+' utwory':n+' utworów');
@@ -125,14 +133,14 @@ const row=(x,n,r)=>`<li id="s${x.id}"><button class="li" data-song="${x.id}" ari
 
 /* Panel utworu: trzy ostatnie topy 357, najwyższe miejsca, ranking łączny, wykres */
 const LACZ=new Map(place(S.map(x=>({id:x.id,name:x.t,...score(x,ST.l.y,'o')})).filter(r=>r.p>0)).map(r=>[r.id,r.i]));
-const fig=(n,l,c)=>`<div><span class="n ${n?'':'no'}" style="--c:var(--${c})">${n||'–'}</span>${l}</div>`;
+const fig=(n,l,c,go)=>{const k=n?'button':'div';return `<${k} class="f" ${n?go:''}><span class="n ${n?'':'no'}" style="--c:var(--${c})">${n||'–'}</span>${l}</${k}>`};
 /* Najwyższe miejsce w jednym radiu i kiedy */
 function naj(x,ys,gdzie,c){const w=ys.filter(y=>x.m[y]),b=Math.min(...w.map(y=>x.m[y])),k=w.filter(y=>x.m[y]===b);
- return fig(w.length?b:0,`najwyżej<br>${gdzie}${w.length?'<br>'+(k.length>2?k.length+' razy':k.join(', ')):''}`,c)}
+ return fig(w.length?b:0,`najwyżej<br>${gdzie}${w.length?'<br>'+(k.length>2?k.length+' razy':k.join(', ')):''}`,c,`data-go="${k.at(-1)}" title="Pokaż w topie za ${k.at(-1)}"`)}
 function card(x){
  const nr=YR.filter(y=>x.m[y]).length,nt=YT.filter(y=>x.m[y]).length,ys=Object.keys(x.m),best=Math.min(...Object.values(x.m)),top=ys.filter(y=>x.m[y]===best);
  return `<h2>${esc(x.t)} <span>–</span> <i>${esc(x.a)}</i></h2><p>${x.y}${x.al?`, album ${esc(x.al)}`:''}</p>
-<div class="figs"><div class="five">${YR.slice(-3).reverse().map(y=>fig(x.m[y],y,'r')).join('')}</div><div class="best">${naj(x,YR,'w 357','r')}${naj(x,YT,'w Trójce','t')}${fig(LACZ.get(x.id),LACZ.has(x.id)?'ranking łącznie w obu radiach':'poza rankingiem łącznym','l')}</div></div>
+<div class="figs"><div class="five">${YR.slice(-3).reverse().map(y=>fig(x.m[y],y,'r',`data-go="${y}" title="Pokaż w topie za ${y}"`)).join('')}</div><div class="best">${naj(x,YR,'w 357','r')}${naj(x,YT,'w Trójce','t')}${fig(LACZ.get(x.id),LACZ.has(x.id)?'ranking łącznie w obu radiach':'poza rankingiem łącznym','l','data-rank title="Pokaż w rankingu łącznym"')}</div></div>
 <p class="sum">Najwyżej: ${best}. miejsce (${top.length>3?top.length+' razy':top.join(', ')}). Radio 357: ${nr} z 5 topów, Trójka: ${nt} z 27.</p>
 <svg data-id="${x.id}" role="img" aria-label="Miejsca utworu w latach 1983-2025"></svg><p class="read" aria-live="polite">Wskaż rok na wykresie</p>
 <details><summary>Wszystkie miejsca</summary><div class="all">${ys.map(y=>`<span>${y}<b>${x.m[y]}.</b></span>`).join('')}</div></details>`}
@@ -147,7 +155,7 @@ function axis(x){const m=Object.values(x.m),lo=Math.min(...m),hi=Math.max(...m),
 function draw(el){const x=by.get(+el.dataset.id),w=el.clientWidth;if(!w)return;const{Y,T,cut}=axis(x);let h=cut.map(y=>`<text x="26" y="${y+18}" text-anchor="end">//</text>`).join('');
  for(const[g,y]of T)h+=`<line x1="36" x2="${w}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="29" y="${y+4}" text-anchor="end">${g}</text>`;
  for(const[ys,c,n]of[[YT,'var(--t)','Trójka'],[YR,'var(--r)','357']]){let d='',prev=0,dots='';
-  ys.forEach((y,i)=>{const p=x.m[y];if(p){d+=(prev&&prev===ys[i-1]&&y-prev<2?'L':'M')+X(y,w)+' '+Y(p);dots+=`<circle cx="${X(y,w)}" cy="${Y(p)}" r="4.5" fill="${c}" stroke="var(--pan)" stroke-width="1.5"/>`;prev=y}else dots+=`<rect x="${X(y,w)-1}" y="254" width="2" height="7" fill="${c}"/>`});
+  ys.forEach((y,i)=>{const p=x.m[y];if(p){d+=(prev&&prev===ys[i-1]&&y-prev<2?'L':'M')+X(y,w)+' '+Y(p);dots+=`<circle data-dot="${y}" cx="${X(y,w)}" cy="${Y(p)}" r="4.5" fill="${c}" stroke="var(--pan)" stroke-width="1.5"/>`;prev=y}else dots+=`<rect x="${X(y,w)-1}" y="254" width="2" height="7" fill="${c}"/>`});
   h+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="2.5"/>${dots}<text x="${X(ys.at(-1),w)+(n==='357'?6:0)}" y="13" text-anchor="end" font-weight="700">${n}</text>`}
  h+=`<text x="${(X(1983,w)+X(1994,w))/2}" y="264" text-anchor="middle">//</text>`;
  for(const y of w<520?[1983,1998,2009,2021]:[1983,1996,2001,2007,2013,2021,2025])h+=`<text x="${X(y,w)}" y="283" text-anchor="middle">${y}</text>`;
@@ -156,7 +164,10 @@ const ro=new ResizeObserver(es=>es.forEach(e=>draw(e.target)));
 function read(e){const el=e.target.closest?.('svg[data-id]');if(!el)return;const w=el.clientWidth,px=e.clientX-el.getBoundingClientRect().left,x=by.get(+el.dataset.id);
  const y=ST.l.y.reduce((a,b)=>Math.abs(X(b,w)-px)<Math.abs(X(a,w)-px)?b:a),p=x.m[y],c=el.querySelector('.cur');
  c.setAttribute('x1',X(y,w));c.setAttribute('x2',X(y,w));c.setAttribute('visibility','visible');
- el.nextElementSibling.textContent=`${edn(y)}: ${p?p+'. miejsce':y>2020?'poza listą':`poza ${y===1983?'listą':'setką'}`}`}
+ el.nextElementSibling.innerHTML=`<span>${edn(y)}: ${p?p+'. miejsce':y>2020?'poza listą':`poza ${y===1983?'listą':'setką'}`}</span>${p?`<button data-go="${y}">Pokaż w tym topie</button>`:''}`;
+ /* Kursor albo palec na kropce? Wtedy kliknięcie przenosi do tego topu */
+ const dot=p&&el.querySelector(`[data-dot="${y}"]`),on=dot&&Math.hypot(+dot.getAttribute('cx')-px,+dot.getAttribute('cy')-(e.clientY-el.getBoundingClientRect().top))<15;
+ el.style.cursor=on?'pointer':'';return on?y:0}
 document.addEventListener('pointermove',read);document.addEventListener('pointerdown',read);
 
 const mark=()=>document.querySelectorAll('[data-song]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.song===s.song));
@@ -186,7 +197,18 @@ dekady(){const ys=ST[s.st].y,D={},T={};for(const x of S)for(const y of ys)if(x.m
  return `<h2>Z których lat są piosenki</h2><p class="note">Każdy słupek to jeden top. Im wyższy, tym więcej w nim piosenek z tej dekady. Kliknij słupek, żeby zobaczyć jakich.</p><div class="dec">${ds.map(d=>{const b=[...R,...place(S.map(x=>({s:x,name:x.t,...score(x,ys,'s')})).filter(r=>r.p>0))].find(r=>dec(r.s)===+d);return `<section><h3>${dn(d)}<span>średnio ${(ys.reduce((a,y)=>a+sh(d,y),0)/ys.length).toLocaleString('pl-PL',{maximumFractionDigits:1})}%</span></h3><div class="bars" data-dec="${d}">${ys.map(y=>`<i data-y="${y}" style="height:${100*sh(d,y)/mx}%" title="${y}: ${Math.round(sh(d,y))}% (${utw(D[d][y]||0)})"></i>`).join('')}</div><div class="ax"><span>${ys[0]}</span><span>${ys.at(-1)}</span></div>${b?`<button class="lnk" data-pick="${b.s.id}">Najwyżej: ${esc(b.s.t)}, ${esc(b.s.a)}</button>`:''}</section>`}).join('')}</div>`}};
 const btns=(o,cur,id)=>Object.entries(o).map(([k,n])=>`<button data-set="${id}" data-val="${k}" aria-pressed="${k===cur}">${n.n||n}</button>`).join('');
 function show(){document.body.dataset.st=s.st;$('st').innerHTML=btns(ST,s.st,'st');$('vw').innerHTML=btns(VW,s.v,'v');$('main').innerHTML=V[s.v]()}
-const top_=()=>{const y=$('main').getBoundingClientRect().top+scrollY-20;if(scrollY>y)scrollTo({top:y,behavior:'instant'})};
+/* Wysokość przyklejonego nagłówka i zakładek */
+const head=()=>60+document.querySelector('nav').offsetHeight;
+function center(id){const li=$('s'+id);if(!li)return;const b=li.getBoundingClientRect();scrollTo({top:b.top+scrollY-head()-(innerHeight-head()-b.height)/2,behavior:'instant'});$('back').hidden=true;bar()}
+function goTo(y){s.st=y>2020?'r':'t';s.v='edycje';s.ed[s.st]=y;show();hash(`${SLUG[s.st]}-edycje`);center(s.song)}
+function goRank(){Object.assign(s,{st:'l',v:'ranking',sc:'o',pl:'a',n:Math.max(100,LACZ.get(s.song)+20)});show();hash('lacznie-ranking');center(s.song)}
+const FIRST=S.find(x=>x.m[2025]===1).id;
+function home(){s={...s0,ed:{...s0.ed}};$('q').value='';$('res').hidden=true;$('back').hidden=true;show();hero(FIRST);hash('radio357-edycje');scrollTo({top:0,behavior:'instant'});bar()}
+const band=document.querySelector('.band');
+function bar(){const on=document.querySelector('nav').getBoundingClientRect().top<=60.5;if(on===band.classList.contains('mini'))return;
+ band.style.height=on?band.offsetHeight+'px':'';band.classList.toggle('mini',on);$('q').placeholder=on?'Szukaj':'Wpisz tytuł lub wykonawcę'}
+addEventListener('scroll',bar,{passive:true});addEventListener('resize',()=>{band.classList.remove('mini');band.style.height='';bar()});
+const top_=()=>{const y=$('main').getBoundingClientRect().top+scrollY-head();if(scrollY>y)scrollTo({top:y,behavior:'instant'})};
 const hash=h=>{if(location.hash.slice(1)!==h)location.hash=h};
 function pick(id){$('pop').close();hero(id);$('res').hidden=true;$('q').blur();hash('utwor-'+id);toSong()}
 const wide=matchMedia('(min-width:900px)');let was=0;
@@ -203,21 +225,22 @@ document.addEventListener('click',e=>{if(e.target.closest('#pop'))return;const b
  const mid=i=>{const q=i.getBoundingClientRect();return q.left+q.width/2},bar=[...box.querySelectorAll('i')].reduce((a,i)=>Math.abs(mid(i)-e.clientX)<Math.abs(mid(a)-e.clientX)?i:a);
  const l=document.createElement('span');l.textContent=bar.title;bar.classList.add('on');box.append(l);
  l.style.left=Math.max(0,Math.min(box.clientWidth-l.offsetWidth,mid(bar)-box.getBoundingClientRect().left-l.offsetWidth/2))+'px';popup(+box.dataset.dec,+bar.dataset.y)});
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+document.addEventListener('click',e=>{const dot=e.target.closest('svg[data-id]')&&read(e);if(dot)return goTo(dot);
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.set){const f=document.activeElement===b;s[d.set]=d.val;s.n=100;show();if(f)document.querySelector(`[data-set="${d.set}"][data-val="${d.val}"]`)?.focus({preventScroll:true});if(d.set==='st'||d.set==='v'){hash(`${SLUG[s.st]}-${s.v}`);top_()}}
  else if(d.pick)pick(+d.pick);
  else if(d.song)pick(+d.song);
  else if(b.id==='back'){b.hidden=true;scrollTo({top:was,behavior:'instant'})}
  else if('art'in d){const l=b.nextElementSibling;l.hidden=!l.hidden;b.setAttribute('aria-expanded',!l.hidden)}
  else if(d.ed){const ys=ST[s.st].y;s.ed[s.st]=ys[ys.indexOf(s.ed[s.st])+ +d.ed];show()}
- else if(b.id==='more'){s.n+=200;show()}else if(b.id==='more-res')search(true);else if(b.id==='pop-x')$('pop').close();else if(b.id==='more-pop')popup(+d.d,+d.y,true)});
-document.addEventListener('change',e=>{if(e.target.id==='ed'){s.ed[s.st]=+e.target.value;show()}if(e.target.id==='jump'){const n=parseInt(e.target.value),y=s.ed[s.st],x=S.find(x=>x.m[y]===n),li=x&&$('s'+x.id);document.querySelector('.hit')?.classList.remove('hit');if(li){li.classList.add('hit');li.scrollIntoView({block:'start'})}else e.target.value=''}});
+ else if(b.id==='more'){s.n+=200;show()}else if(b.id==='more-res')search(true);else if(d.go)goTo(+d.go);else if('rank'in d)goRank();else if(b.id==='home')home();else if(b.id==='pop-x')$('pop').close();else if(b.id==='more-pop')popup(+d.d,+d.y,true)});
+document.addEventListener('change',e=>{if(e.target.id==='ed'){s.ed[s.st]=+e.target.value;show()}if(e.target.id==='jump'){const n=parseInt(e.target.value),y=s.ed[s.st],x=S.find(x=>x.m[y]===n),li=x&&$('s'+x.id);document.querySelector('.hit')?.classList.remove('hit');if(li){li.classList.add('hit');center(x.id)}else e.target.value=''}});
 $('q').addEventListener('input',()=>search());$('q').addEventListener('focus',()=>{if($('q').value)search()});
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter')$('res').querySelector('[data-pick]')?.click();if(e.key==='Escape')$('res').hidden=true});
 addEventListener('hashchange',route);
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.find'))$('res').hidden=true});
 addEventListener('scroll',()=>{if(!$('back').hidden&&scrollY>was-300)$('back').hidden=true},{passive:true});
-const start=d=>{s={...s0,...d};show();hero(by.has(s.song)?s.song:ranking()[0]?.s.id??S[0].id);if(s.q){$('q').value=s.q}route()};
+const start=d=>{s={...s0,ed:{...s0.ed},...d};show();hero(by.has(s.song)?s.song:FIRST);if(s.q){$('q').value=s.q}route()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>s);hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script></body></html>
