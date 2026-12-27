@@ -1,5 +1,5 @@
 -- db/schema.sql
--- Top Wszechczasów — Star Schema v1.0
+-- Top Wszechczasów — Star Schema v1.1
 -- Igor Mazgaj 2026
 
 -- ========================================
@@ -20,16 +20,20 @@ CREATE TABLE dim_songs (
     title VARCHAR(500) NOT NULL,
     rok_wydania INTEGER,
     album VARCHAR(500),
-    dekada VARCHAR(10),
     dlugosc_ms INTEGER,
     label_id INTEGER,
-    spotify_track_id VARCHAR(50)
+    spotify_track_id VARCHAR(50),
+    -- stały identyfikator utworu z radia (rozróżnia utwory o tym samym tytule)
+    radio357_uuid UUID CONSTRAINT uq_songs_radio357_uuid UNIQUE,
+    -- liczona przez bazę, np. 1975 -> '1970-1979'
+    dekada VARCHAR(10) GENERATED ALWAYS AS
+        ((rok_wydania / 10 * 10)::text || '-' || (rok_wydania / 10 * 10 + 9)::text) STORED
 );
 
 -- 3. Artyści
 CREATE TABLE dim_artists (
     artist_id SERIAL PRIMARY KEY,
-    artist_name VARCHAR(300) NOT NULL,
+    artist_name VARCHAR(300) NOT NULL CONSTRAINT uq_artists_name UNIQUE,
     kraj VARCHAR(50),
     spotify_artist_id VARCHAR(50)
 );
@@ -54,7 +58,8 @@ CREATE TABLE dim_labels (
 CREATE TABLE bridge_song_artist (
     song_artist_id SERIAL PRIMARY KEY,
     song_id INTEGER NOT NULL REFERENCES dim_songs(song_id),
-    artist_id INTEGER NOT NULL REFERENCES dim_artists(artist_id)
+    artist_id INTEGER NOT NULL REFERENCES dim_artists(artist_id),
+    CONSTRAINT uq_bridge_song_artist UNIQUE (song_id, artist_id)
 );
 
 CREATE TABLE bridge_song_genre (
@@ -75,7 +80,9 @@ CREATE TABLE fact_positions (
     pozycja INTEGER NOT NULL,
     punkty INTEGER NOT NULL,
     liczba_glosow INTEGER,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    -- utwór może być w danej edycji tylko raz
+    CONSTRAINT uq_song_notowanie UNIQUE (song_id, notowanie_id)
 );
 
 -- ========================================
@@ -138,7 +145,7 @@ SELECT
     a.artist_name,
     SUM(fp.punkty) as total_points,
     COUNT(DISTINCT dn.rok) as lata_w_notowaniu,
-    AVG(fp.punkty) as avg_points_per_year,
+    ROUND(SUM(fp.punkty)::numeric / COUNT(DISTINCT dn.rok), 1) as avg_points_per_year,
     COUNT(DISTINCT fp.song_id) as liczba_utworow
 FROM fact_positions fp
 JOIN dim_songs s ON fp.song_id = s.song_id

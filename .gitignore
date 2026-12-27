@@ -36,3 +36,6 @@ docs/current setup.txt
 #Power BI: lokalny cache danych i ustawienia
 powerbi/**/.pbi/localSettings.json
 powerbi/**/.pbi/cache.abf
+
+#Surowe odpowiedzi radia
+data/raw/

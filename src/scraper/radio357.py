@@ -1,3 +1,4 @@
+"""NIEAKTUALNY: strona źródłowa wygasła. Używaj src/scraper/radio357_json.py."""
 import os
 import logging
 
@@ -180,7 +181,7 @@ def main():
         f"password={os.getenv('DB_PASSWORD')}"
     )
 
-    logging.info(f"Connecting to DB: {conn_string}")
+    logging.info("Connecting to DB")
     conn = psycopg2.connect(conn_string)
 
     try:

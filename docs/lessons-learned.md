@@ -17,3 +17,10 @@ Notatki robocze do retro (etap 5).
 - **Hasło w logach scrapera** (`radio357.py`, linia 183) wykryło zwykłe czytanie kodu. Do rozważenia w retro: czy wystarczy checklista, czy potrzebny osobny walidator.
 - **Pytanie o cel narzędzia przyszło późno.** Dopiero po PRD wyszło, że strona i Power BI to niezależne produkty. Wniosek: na początku wyjaśnić, co od czego zależy.
 - **Źródło Trójki okazało się lepsze, niż zakładaliśmy.** „Straszny mess" to jedna strona z miejscami dla wszystkich 27 edycji. Wniosek: sprawdzić źródło, zanim trafi na listę „za trudne".
+
+## 2026-12-27: etap 4, baza i import
+
+- **Próba generalna na kopii się opłaca.** Migracja i import przeszły najpierw na odtworzonej bazie; na właściwej dały identyczną sumę kontrolną.
+- **Migracja i `schema.sql` muszą dawać ten sam wynik.** Sprawdzone porównaniem dwóch baz, nie na oko.
+- **Niezależna kontrola danych:** „ile razy w topie" policzone z bazy zgadza się z radiem we wszystkich 1785 wpisach.
+- **Błąd znaleziony po drodze:** widok `vw_artist_ranking` nazywał średnią na wpis „średnią na rok".
