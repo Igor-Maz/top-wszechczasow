@@ -28,7 +28,7 @@ Strona jest niezależna od Power BI: powstaje w kodzie i czyta dane prosto z baz
 
 **Wygląd strony (uwagi autora, 27.12):** grafitowe tło; pomarańczowy dla Radia 357, różowy dla Trójki, fioletowy dla Łącznie. Kliknięcie utworu na dowolnej liście pokazuje go w panelu na górze. Na osi czasu rok 1983 stoi tuż przed 1994, ze znakiem przerwy. Oś miejsc dopasowuje się do zakresu utworu (plus 20%), więc wykresów dwóch utworów nie porównuje się na oko. Kliknięcie słupka w Dekadach pokazuje listę utworów.
 
-**Nawigacja:** strona główna to Radio 357, edycja za 2025, z zaznaczonym pierwszym miejscem; wraca do niej logo. Po przewinięciu do listy logo i wyszukiwarka zostają na górze w małej wersji. Liczby w panelu i kropki wykresu prowadzą do danego topu, z utworem na środku ekranu.
+**Nawigacja:** strona główna to Radio 357, edycja za 2025, z zaznaczonym pierwszym miejscem; wraca do niej logo. Logo i wyszukiwarka zostają na górze w małej wersji (na telefonie zmniejszają się płynnie od początku przewijania), a pod zakładkami zostaje tytuł listy. Liczby w panelu i kropki wykresu prowadzą do danego topu, z utworem na środku ekranu.
 
 **PDF: wstrzymany.** Autor zdecyduje po próbach strony na telefonie.
 

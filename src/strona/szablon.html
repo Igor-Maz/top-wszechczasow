@@ -62,7 +62,7 @@ nav{position:sticky;top:60px;z-index:2;background:var(--bg);padding-top:12px;bor
 .tabs svg{width:16px;height:14px;fill:currentColor;margin-right:7px;vertical-align:-1px}
 .seg{display:inline-flex;background:var(--pan);border-radius:12px;padding:3px}
 .seg [aria-pressed=true]{background:var(--a);color:#161416;font-weight:700}
-main{padding-block:20px 50px;min-height:80vh}main h2{font-size:38px}
+main{padding-block:2px 50px;min-height:80vh}#ttl{font-size:34px;padding:6px 0 12px}@media(max-width:899px){#ttl{font-size:28px;padding:4px 0 9px}}
 .note{color:var(--soft);max-width:60ch;margin:8px 0 14px;font-size:16px}
 .ctl{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px;align-items:center}
 select,.num,.btn{height:46px;border:1px solid #7d7371;border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px}.num{width:140px}
@@ -88,7 +88,15 @@ li{scroll-margin-top:150px}li.hit{outline:2px solid var(--a);border-radius:10px}
 .dec .lnk{border:0;background:none;padding:10px 0;min-height:44px;text-align:left;text-decoration:underline;text-underline-offset:3px}
 #back{position:fixed;z-index:4;bottom:18px;left:50%;transform:translateX(-50%);height:50px;border:0;border-radius:25px;padding:0 24px;background:var(--a);color:#161416;font-weight:700;box-shadow:0 6px 24px #000a}
 footer{background:var(--pan);padding-block:26px;font-size:15px;color:var(--soft)}footer p{max-width:75ch;margin:0 0 10px}
-@media(max-width:899px){.lists{max-width:680px;margin:auto}}
+@media(max-width:899px){.lists{max-width:680px;margin:auto}
+/* Pasek jest stale przypięty i kurczy się razem z przewijaniem ze 152 do 60 px. Najpierw maleje logo, potem wyszukiwarka wjeżdża obok */
+.band{--g:max(16px,3vw);height:152px;padding:0}
+.band .w{position:fixed;z-index:3;inset:0 0 auto;height:calc(152px - 92px*var(--p,0));display:block;background:var(--a)}
+.band h1{position:absolute;left:var(--g);top:18px;font-size:46px;white-space:nowrap;transform-origin:0 0;transform:scale(calc(1 - .457*var(--k,0)))}
+.band .find{position:absolute;right:var(--g);left:calc(var(--g) + (var(--tw,150px) + 14px)*var(--k,0));top:calc(74px - 65px*var(--p,0))}
+.band #q{height:calc(56px - 14px*var(--p,0));padding:0 14px;font-size:17px}
+.band #res{position:fixed;inset:calc(158px - 92px*var(--p,0)) 12px auto}
+nav{padding-top:8px}#st button{min-height:44px}.tabs{padding:4px 0 6px}}
 @media(min-width:900px){.mini>.w{padding-inline:max(3vw,calc((100vw - 1280px)/2 + 3vw))}.band:not(.mini) .w{grid-template-columns:auto minmax(0,1fr);gap:48px;align-items:center}
 .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:start;max-width:1280px;margin:auto;padding:20px 3vw 0}
 #song{order:2;position:sticky;top:80px;border-radius:18px;padding:26px 28px 12px;max-height:calc(100vh - 100px);overflow:auto;scrollbar-width:thin}.lists{padding:0}#back{display:none}}
@@ -101,7 +109,7 @@ footer{background:var(--pan);padding-block:26px;font-size:15px;color:var(--soft)
 <div class="find"><input id="q" type="search" placeholder="Wpisz tytuł lub wykonawcę" aria-label="Szukaj piosenki lub wykonawcy" autocomplete="off" enterkeyhint="search">
 <div id="res" aria-live="polite" hidden></div></div></div></header>
 <div class="cols"><section id="song" aria-label="Wybrany utwór"></section>
-<div class="lists"><nav><div class="dial" aria-hidden="true"><i></i></div><div id="st" role="group" aria-label="Zakres"></div><div class="tabs" id="vw" role="group" aria-label="Widok"></div></nav>
+<div class="lists"><nav><div class="dial" aria-hidden="true"><i></i></div><div id="st" role="group" aria-label="Zakres"></div><div class="tabs" id="vw" role="group" aria-label="Widok"></div><h2 id="ttl"></h2></nav>
 <main id="main"></main></div></div>
 <dialog id="pop" aria-labelledby="pop-h"></dialog>
 <button id="back" hidden>Wróć do listy</button>
@@ -132,6 +140,7 @@ const ranking=()=>place(S.map(x=>({s:x,name:x.t,...score(x,ST[s.st].y,scale())})
 const row=(x,n,r)=>`<li id="s${x.id}"><button class="li" data-song="${x.id}" aria-pressed="${s.song===x.id}"><span class="n">${n}</span><span><b>${esc(x.t)}</b><small><em>${esc(x.a)}</em>, ${x.y}</small></span><span class="r">${r}</span></button></li>`;
 
 /* Panel utworu: trzy ostatnie topy 357, najwyższe miejsca, ranking łączny, wykres */
+const HINT='Wskaż rok na wykresie';
 const LACZ=new Map(place(S.map(x=>({id:x.id,name:x.t,...score(x,ST.l.y,'o')})).filter(r=>r.p>0)).map(r=>[r.id,r.i]));
 const fig=(n,l,c,go)=>{const k=n?'button':'div';return `<${k} class="f" ${n?go:''}><span class="n ${n?'':'no'}" style="--c:var(--${c})">${n||'–'}</span>${l}</${k}>`};
 /* Najwyższe miejsce w jednym radiu i kiedy */
@@ -142,7 +151,7 @@ function card(x){
  return `<h2>${esc(x.t)} <span>–</span> <i>${esc(x.a)}</i></h2><p>${x.y}${x.al?`, album ${esc(x.al)}`:''}</p>
 <div class="figs"><div class="five">${YR.slice(-3).reverse().map(y=>fig(x.m[y],y,'r',`data-go="${y}" title="Pokaż w topie za ${y}"`)).join('')}</div><div class="best">${naj(x,YR,'w 357','r')}${naj(x,YT,'w Trójce','t')}${fig(LACZ.get(x.id),LACZ.has(x.id)?'ranking łącznie w obu radiach':'poza rankingiem łącznym','l','data-rank title="Pokaż w rankingu łącznym"')}</div></div>
 <p class="sum">Najwyżej: ${best}. miejsce (${top.length>3?top.length+' razy':top.join(', ')}). Radio 357: ${nr} z 5 topów, Trójka: ${nt} z 27.</p>
-<svg data-id="${x.id}" role="img" aria-label="Miejsca utworu w latach 1983-2025"></svg><p class="read" aria-live="polite">Wskaż rok na wykresie</p>
+<svg data-id="${x.id}" role="img" aria-label="Miejsca utworu w latach 1983-2025"></svg><p class="read" aria-live="polite">${HINT}</p>
 <details><summary>Wszystkie miejsca</summary><div class="all">${ys.map(y=>`<span>${y}<b>${x.m[y]}.</b></span>`).join('')}</div></details>`}
 /* Oś czasu: rok 1983 stoi tuż przed 1994, przerwę oznacza znak // */
 const U=y=>y===1983?0:y-1992,X=(y,w)=>46+U(y)/33*(w-66);
@@ -168,7 +177,10 @@ function read(e){const el=e.target.closest?.('svg[data-id]');if(!el)return;const
  /* Kursor albo palec na kropce? Wtedy kliknięcie przenosi do tego topu */
  const dot=p&&el.querySelector(`[data-dot="${y}"]`),on=dot&&Math.hypot(+dot.getAttribute('cx')-px,+dot.getAttribute('cy')-(e.clientY-el.getBoundingClientRect().top))<15;
  el.style.cursor=on?'pointer':'';return on?y:0}
-document.addEventListener('pointermove',read);document.addEventListener('pointerdown',read);
+/* Kreska i odczyt znikają, gdy mysz zejdzie z wykresu, a na telefonie po dotknięciu czegoś innego */
+function unread(){const el=$('song').querySelector('svg[data-id]'),c=el?.querySelector('.cur');if(!c||c.getAttribute('visibility')==='hidden')return;c.setAttribute('visibility','hidden');el.style.cursor='';el.nextElementSibling.textContent=HINT}
+const track=e=>{if(e.target.closest?.('svg[data-id]'))read(e);else if(!e.target.closest?.('.read')&&(e.type==='pointerdown'||e.pointerType==='mouse'))unread()};
+document.addEventListener('pointermove',track);document.addEventListener('pointerdown',track);document.documentElement.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')unread()});
 
 const mark=()=>document.querySelectorAll('[data-song]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.song===s.song));
 function hero(id){s.song=id;$('song').innerHTML=card(by.get(id));$('song').scrollTop=0;ro.disconnect();const v=$('song').querySelector('svg');draw(v);ro.observe(v);mark()}
@@ -191,12 +203,12 @@ edycje(){const ys=ST[s.st].y,y=s.ed[s.st],own=y>2020?YR:YT,pi=own.indexOf(y)-1,p
  const ch=x=>{if(!py)return'';const p=x.m[py];if(p){const d=p-x.m[y];return d?`<b>${d>0?'▲':'▼'} ${Math.abs(d)}</b><i>było ${p}.</i>`:'<i>bez zmian</i>'}return own.slice(0,pi).some(z=>x.m[z])?'<i>powrót</i>':'<i>nowość</i>'};
  return `<h2>${edn(y)}</h2><div class="ctl"><button class="btn" data-ed="-1" ${y===ys[0]?'disabled':''} aria-label="Wcześniejszy top">←</button><select id="ed" aria-label="Rok topu">${[...ys].reverse().map(z=>`<option ${z===y?'selected':''}>${z}</option>`).join('')}</select><button class="btn" data-ed="1" ${y===ys.at(-1)?'disabled':''} aria-label="Późniejszy top">→</button><input class="num" id="jump" inputmode="numeric" placeholder="Idź do miejsca" aria-label="Idź do miejsca"></div><p class="note">${py?`Zmiana względem topu za ${py}.`:'Pierwszy top tego radia w zestawieniu.'}${new Set(L.map(x=>x.m[y])).size<L.length?' Niektóre utwory dzielą to samo miejsce.':''}</p><ol>${L.map(x=>row(x,x.m[y],ch(x))).join('')}</ol>`},
 wykonawcy(){const A=new Map;for(const r of ranking()){const a=A.get(r.s.a)||{name:r.s.a,p:0,c:0,l:[]};a.p+=r.p;a.c++;a.l.push(r);A.set(r.s.a,a)}const R=place([...A.values()]);
- return `<h2>Wykonawcy z największą liczbą punktów</h2><div class="ctl">${scaleCtl()}</div><p class="note">${scaleNote()} Nazwy są takie, jak podaje radio, więc duety liczą się osobno.</p><ol>${R.slice(0,s.n).map(a=>`<li><button class="li" data-art aria-expanded="false"><span class="n">${a.i}</span><span><b>${esc(a.name)}</b><small>${utw(a.c)}</small></span><span class="r"><b>${fmt(a.p)} pkt</b></span></button><ol class="sub" hidden>${a.l.map(r=>row(r.s,r.i,`<b>${fmt(r.p)} pkt</b><i>${razy(r.c)}</i>`)).join('')}</ol></li>`).join('')}</ol>${more(s.n,R.length)}`},
+ return `<h2>Najlepsi wykonawcy ${{r:'w Radiu 357',t:'w Trójce',l:'w obu radiach'}[s.st]}</h2><div class="ctl">${scaleCtl()}</div><p class="note">${scaleNote()} Nazwy są takie, jak podaje radio, więc duety liczą się osobno.</p><ol>${R.slice(0,s.n).map(a=>`<li><button class="li" data-art aria-expanded="false"><span class="n">${a.i}</span><span><b>${esc(a.name)}</b><small>${utw(a.c)}</small></span><span class="r"><b>${fmt(a.p)} pkt</b></span></button><ol class="sub" hidden>${a.l.map(r=>row(r.s,r.i,`<b>${fmt(r.p)} pkt</b><i>${razy(r.c)}</i>`)).join('')}</ol></li>`).join('')}</ol>${more(s.n,R.length)}`},
 dekady(){const ys=ST[s.st].y,D={},T={};for(const x of S)for(const y of ys)if(x.m[y]){const d=Math.floor(x.y/10)*10;(D[d]??={})[y]=(D[d][y]||0)+1;T[y]=(T[y]||0)+1}
  const R=ranking(),sh=(d,y)=>100*(D[d][y]||0)/T[y],ds=Object.keys(D),mx=Math.max(...ds.flatMap(d=>ys.map(y=>sh(d,y))));
- return `<h2>Z których lat są piosenki</h2><p class="note">Każdy słupek to jeden top. Im wyższy, tym więcej w nim piosenek z tej dekady. Kliknij słupek, żeby zobaczyć jakich.</p><div class="dec">${ds.map(d=>{const b=[...R,...place(S.map(x=>({s:x,name:x.t,...score(x,ys,'s')})).filter(r=>r.p>0))].find(r=>dec(r.s)===+d);return `<section><h3>${dn(d)}<span>średnio ${(ys.reduce((a,y)=>a+sh(d,y),0)/ys.length).toLocaleString('pl-PL',{maximumFractionDigits:1})}%</span></h3><div class="bars" data-dec="${d}">${ys.map(y=>`<i data-y="${y}" style="height:${100*sh(d,y)/mx}%" title="${y}: ${Math.round(sh(d,y))}% (${utw(D[d][y]||0)})"></i>`).join('')}</div><div class="ax"><span>${ys[0]}</span><span>${ys.at(-1)}</span></div>${b?`<button class="lnk" data-pick="${b.s.id}">Najwyżej: ${esc(b.s.t)}, ${esc(b.s.a)}</button>`:''}</section>`}).join('')}</div>`}};
+ return `<h2>Dekady ${{r:'w Radiu 357',t:'w Trójce',l:'w obu radiach'}[s.st]}</h2><p class="note">Każdy słupek to jeden top. Im wyższy, tym więcej w nim piosenek z tej dekady. Kliknij słupek, żeby zobaczyć jakich.</p><div class="dec">${ds.map(d=>{const b=[...R,...place(S.map(x=>({s:x,name:x.t,...score(x,ys,'s')})).filter(r=>r.p>0))].find(r=>dec(r.s)===+d);return `<section><h3>${dn(d)}<span>średnio ${(ys.reduce((a,y)=>a+sh(d,y),0)/ys.length).toLocaleString('pl-PL',{maximumFractionDigits:1})}%</span></h3><div class="bars" data-dec="${d}">${ys.map(y=>`<i data-y="${y}" style="height:${100*sh(d,y)/mx}%" title="${y}: ${Math.round(sh(d,y))}% (${utw(D[d][y]||0)})"></i>`).join('')}</div><div class="ax"><span>${ys[0]}</span><span>${ys.at(-1)}</span></div>${b?`<button class="lnk" data-pick="${b.s.id}">Najwyżej: ${esc(b.s.t)}, ${esc(b.s.a)}</button>`:''}</section>`}).join('')}</div>`}};
 const btns=(o,cur,id)=>Object.entries(o).map(([k,n])=>`<button data-set="${id}" data-val="${k}" aria-pressed="${k===cur}">${n.n||n}</button>`).join('');
-function show(){document.body.dataset.st=s.st;$('st').innerHTML=btns(ST,s.st,'st');$('vw').innerHTML=btns(VW,s.v,'v');$('main').innerHTML=V[s.v]()}
+function show(){document.body.dataset.st=s.st;$('st').innerHTML=btns(ST,s.st,'st');$('vw').innerHTML=btns(VW,s.v,'v');$('main').innerHTML=V[s.v]();const h=$('main').querySelector('h2');$('ttl').textContent=h.textContent;h.remove()}
 /* Wysokość przyklejonego nagłówka i zakładek */
 const head=()=>60+document.querySelector('nav').offsetHeight;
 function center(id){const li=$('s'+id);if(!li)return;const b=li.getBoundingClientRect();scrollTo({top:b.top+scrollY-head()-(innerHeight-head()-b.height)/2,behavior:'instant'});$('back').hidden=true;bar()}
@@ -205,15 +217,18 @@ function goRank(){Object.assign(s,{st:'l',v:'ranking',sc:'o',pl:'a',n:Math.max(1
 const FIRST=S.find(x=>x.m[2025]===1).id;
 function home(){s={...s0,ed:{...s0.ed}};$('q').value='';$('res').hidden=true;$('back').hidden=true;show();hero(FIRST);hash('radio357-edycje');scrollTo({top:0,behavior:'instant'});bar()}
 const band=document.querySelector('.band');
-function bar(){const on=document.querySelector('nav').getBoundingClientRect().top<=60.5;if(on===band.classList.contains('mini'))return;
- band.style.height=on?band.offsetHeight+'px':'';band.classList.toggle('mini',on);$('q').placeholder=on?'Szukaj':'Wpisz tytuł lub wykonawcę'}
-addEventListener('scroll',bar,{passive:true});addEventListener('resize',()=>{band.classList.remove('mini');band.style.height='';bar()});
+function hint(on){const h=on?'Szukaj':'Wpisz tytuł lub wykonawcę';if($('q').placeholder!==h)$('q').placeholder=h}
+function bar(){if(!wide.matches){const p=Math.max(0,Math.min(1,scrollY/92));band.style.setProperty('--p',p);band.style.setProperty('--k',Math.min(1,p*2));return hint(p>.4)}
+ const on=document.querySelector('nav').getBoundingClientRect().top<=60.5;if(on===band.classList.contains('mini'))return;
+ band.style.height=on?band.offsetHeight+'px':'';band.classList.toggle('mini',on);hint(on)}
+addEventListener('scroll',bar,{passive:true});function size(){band.classList.remove('mini');band.style.height='';band.style.setProperty('--tw',$('home').offsetWidth*.543+'px');bar()}
+addEventListener('resize',size);document.fonts?.ready.then(size);
 const top_=()=>{const y=$('main').getBoundingClientRect().top+scrollY-head();if(scrollY>y)scrollTo({top:y,behavior:'instant'})};
 const hash=h=>{if(location.hash.slice(1)!==h)location.hash=h};
 function pick(id){$('pop').close();hero(id);$('res').hidden=true;$('q').blur();hash('utwor-'+id);toSong()}
 const wide=matchMedia('(min-width:900px)');let was=0;
 /* Na telefonie panel jest nad listą: przewijamy do niego i dajemy powrót w to samo miejsce */
-function toSong(){if(wide.matches)return;was=scrollY;scrollTo({top:$('song').offsetTop,behavior:'instant'});$('back').hidden=was<=$('song').offsetTop+200}
+function toSong(){if(wide.matches)return;was=scrollY;scrollTo({top:$('song').offsetTop-60,behavior:'instant'});$('back').hidden=was<=$('song').offsetTop+200}
 function route(){const h=location.hash.slice(1),u=h.match(/^utwor-(\d+)$/);if(u&&by.has(+u[1])){if(s.song!==+u[1])hero(+u[1]);return}
  for(const k in SLUG)for(const v in VW)if(h===`${SLUG[k]}-${v}`&&(s.st!==k||s.v!==v)){s.st=k;s.v=v;s.n=100;show()}}
 /* Dekady: dotknięcie słupka pokazuje ten sam opis, co najechanie myszą */
