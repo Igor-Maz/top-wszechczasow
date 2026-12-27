@@ -46,15 +46,17 @@ Strona startowa i przypięty nagłówek zostają jak w 1.0. Na telefonie skala r
 
 **Nawigacja edycji** (strzałki, rok, numer miejsca, „Idź", „W innych latach") jest przypięta i mieści się w jednym rzędzie. Na telefonie zajmuje miejsce tytułu listy, a tytuł przewija się z listą. Zmiana roku w środku listy zostawia nas przy tym samym miejscu.
 
+**Karta utworu na telefonie** otwiera się dopiero po wybraniu piosenki, na cały ekran pod paskiem z wyszukiwarką. „Wróć do listy" wraca w to samo miejsce. Strona startowa na telefonie to sama lista; na komputerze karta stoi obok niej.
+
 **Karta utworu:** rok, album i wiek jako podpisane wiersze; potem najwyższe miejsca i ranking łączny, a za kreską 2023, 2024 i większy 2025. Lata zawsze rosną od lewej do prawej, tak jak na wykresie i przy strzałkach.
 
 | Krok | Status |
 |---|---|
 | 1. Nowy układ zakładek | Gotowe, do oceny autora. Kraje i Albumy to na razie puste zakładki |
-| 2. „Co było na tym miejscu": przycisk „W innych latach" przy numerze miejsca | Poprawione po błędzie na telefonie, do ponownej próby |
+| 2. „Co było na tym miejscu": przycisk „W innych latach" przy numerze miejsca | Poprawione po błędzie na telefonie, sprawdzone przez autora na telefonie |
 | 3. Nowości, powroty, awanse i spadki każdej edycji | Gotowe, do oceny autora |
 | 4. Wiek utworu na jego karcie | Gotowe, do oceny autora |
-| 5. Tekst okna „i" i stopki, 2-3 propozycje | Następny |
+| 5. Tekst okna „i" i stopki, 2-3 propozycje | Odłożone, autor zastanowi się nad treścią |
 | 6. Kraje: źródło, lista do ręcznej kontroli, ranking | Cel: 29.12, nie wstrzymuje publikacji |
 | 7. Albumy: źródło, poprawa obecnych 360, panel i ranking | Cel: 29.12, nie wstrzymuje publikacji |
 | 8. Kod gotowy na edycję za 2026 | Przed 1.01 |
@@ -64,9 +66,18 @@ Puste zakładki muszą zniknąć lub zostać wypełnione, zanim link trafi do ro
 
 **Zasady:**
 - Nowość: utworu nie było w żadnym wcześniejszym topie tego samego radia. Powrót: był wcześniej, ale nie w poprzednim topie. W Trójce liczy się pierwsza setka.
-- Wiek („Aktualnie"): rok najnowszego topu, dziś 2025, minus rok wydania. Tak samo dla utworów, których w nim nie ma.
+- Wiek („Aktualnie"): 2027 minus rok wydania, bo strona służy podczas emisji 1-3.01.2027. Od 2028 liczy się bieżący rok.
 - Kraj: tam, gdzie powstał zespół lub rozwinęła się kariera (Bryan Adams: Kanada, Hey: Polska).
 - Album: pierwszy album studyjny z tym utworem. „Singiel" tylko wtedy, gdy żadnego albumu nie ma.
+
+### Źródła krajów i albumów, próba z 28.12
+| Źródło | Kraje (324 wykonawców) | Albumy |
+|---|---|---|
+| Wikidata, całość w 35 s | 261 jednoznacznych, 63 do rozstrzygnięcia | Z 289 brakujących 161 z pasującym rokiem, 7 z innym rokiem, 121 bez wyniku. Z obecnych 360: 182 potwierdzone, 24 inne, 154 bez wyniku |
+| iTunes, próbka 17 ze 121 bez wyniku | nie dotyczy | Właściwy album ok. co drugi raz, reszta to składanki lub brak |
+| MusicBrainz | nie użyto | Większość zapytań odrzucona, odpada |
+
+Plan: Wikidata, potem iTunes, potem propozycja Claude dla reszty. Autor dostaje plik tylko z wątpliwymi pozycjami. Nic nie trafia do bazy przed jego kontrolą.
 
 **Styczeń:** edycja za 2026, potem ewentualnie inne topy Radia 357 jako osobne zakładki, bez doliczania do Łącznie.
 

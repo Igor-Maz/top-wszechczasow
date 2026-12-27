@@ -32,4 +32,6 @@ Dziennik ważnych decyzji: co wybraliśmy, dlaczego i co odpadło. Szczegółowe
 | D26 | 2026-12-27 | Brak gotowych krajów lub albumów nie wstrzymuje publikacji 1.1 | Termin 1 stycznia jest ważniejszy | Czekanie na komplet |
 | D27 | 2026-12-28 | Lata zawsze od lewej do prawej, najnowszy top jest największy; przy miejscach w lewo jest wyższe | Jeden kierunek w karcie, na wykresie i przy strzałkach | Najnowszy rok z lewej, jak w 1.0 |
 | D28 | 2026-12-28 | Nawigacja edycji jest przypięta; na telefonie zastępuje tytuł listy | Rok i miejsce zmienia się bez powrotu na górę, a na ekranie mieści się prawie tyle samo miejsc | Dodatkowy rząd na telefonie |
-| D29 | 2026-12-28 | Wiek utworu liczymy względem najnowszego topu | Jedna zasada dla wszystkich utworów, uzupełnia D22 | Ostatni top, w którym był utwór |
+| D29 | 2026-12-28 | Wiek utworu liczymy względem najnowszego topu (zastąpiona przez D30) | Jedna zasada dla wszystkich utworów, uzupełnia D22 | Ostatni top, w którym był utwór |
+| D30 | 2026-12-28 | Wiek utworu liczymy na 2027 | Strona będzie używana 1-3.01.2027 | Najnowszy top (D29, zastąpiona przez D30) |
+| D31 | 2026-12-28 | Na telefonie karta utworu to osobny ekran po wybraniu piosenki | Strona startowa od razu pokazuje listę | Karta nad listą, jak w 1.0 |

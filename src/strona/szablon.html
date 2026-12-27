@@ -99,7 +99,7 @@ li{scroll-margin-top:250px}li.hit{outline:2px solid var(--a);border-radius:10px}
 .bars .on{background:var(--ink)}.bars span{position:absolute;top:calc(100% + 3px);z-index:1;background:var(--ink);color:#161416;border-radius:6px;padding:2px 8px;font-size:14px;font-weight:700;white-space:nowrap}
 .ax{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
 .dec .lnk{border:0;background:none;padding:10px 0;min-height:44px;text-align:left;text-decoration:underline;text-underline-offset:3px}
-#back{position:fixed;z-index:4;bottom:18px;left:50%;transform:translateX(-50%);height:50px;border:0;border-radius:25px;padding:0 24px;background:var(--a);color:#161416;font-weight:700;box-shadow:0 6px 24px #000a}
+#back{position:fixed;z-index:3;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);height:50px;border:0;border-radius:25px;padding:0 24px;background:var(--a);color:#161416;font-weight:700;box-shadow:0 6px 24px #000a}
 footer{background:var(--pan);padding-block:26px;font-size:15px;color:var(--soft)}footer p{max-width:75ch;margin:0 0 10px}footer h3,.leg h3{font-size:19px;margin:16px 0 2px;color:var(--ink)}footer a,.leg a{color:var(--a)}
 .leg{padding:0 20px 20px}#pop .leg p{margin:0 0 8px;font-size:16px;line-height:1.45}
 @media(max-width:899px){.lists{max-width:680px;margin:auto}
@@ -115,7 +115,10 @@ nav{padding-top:8px;top:27px}
 /* W Edycjach na telefonie tytuł jedzie z listą, a jego miejsce zajmuje nawigacja */
 [data-g=edycje] #ttl{display:none}[data-g=edycje] main .tm{display:block;font-size:28px;padding:10px 0 0}
 #nc .ctl{gap:4px;padding:3px 0 5px}#nc .btn{padding:0 11px}#nc select{width:74px}#nc .num{padding:0 8px}#nc #jump-all{font-size:14px;padding:0 4px;flex:1}#jump-all span{display:none}#jump-all .kr{display:inline}#nc .num{width:50px}#nc .seg{flex:1}#nc .seg button{padding:0 4px;min-height:38px}
-html:has(#pop[open]){overflow:hidden}#st button{min-height:44px}.grp{margin-top:2px}.tabs{padding:0 0 2px}}
+html:has(#pop[open]),html:has(body.karta){overflow:hidden}
+/* Karta utworu: na telefonie dopiero po wybraniu piosenki, pod paskiem z wyszukiwarką */
+#song{display:none}.karta #song{display:block;position:fixed;z-index:3;inset:60px 0 0;overflow:auto;overscroll-behavior:contain;padding-bottom:90px}
+.band .w{z-index:4!important}#st button{min-height:44px}.grp{margin-top:2px}.tabs{padding:0 0 2px}}
 @media(min-width:900px){.mini>.w{padding-inline:max(3vw,calc((100vw - 1280px)/2 + 3vw))}.band:not(.mini) .w{grid-template-columns:auto minmax(0,1fr);gap:48px;align-items:center}
 .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:start;max-width:1280px;margin:auto;padding:20px 3vw 0}
 #song{order:2;position:sticky;top:80px;border-radius:18px;padding:26px 28px 12px;max-height:calc(100vh - 100px);overflow:auto;scrollbar-width:thin}.lists{padding:0}#back{display:none}}
@@ -152,13 +155,14 @@ const ST={r:{n:'Radio 357',y:YR},t:{n:'Trójka',y:YT},l:{n:'Łącznie',y:[...YT,
 const GR={rankingi:{n:'Rankingi',v:{ranking:'Piosenki',wykonawcy:'Wykonawcy',kraje:'Kraje',albumy:'Albumy',dekady:'Dekady'}},edycje:{n:'Edycje',v:{edycje:'Lista',nowosci:'Nowości',powroty:'Powroty',skoki:'Skoki'}}};
 const VW=Object.assign({},...Object.values(GR).map(g=>g.v)),grp=v=>v in GR.edycje.v?'edycje':'rankingi';
 const SLUG={r:'radio357',t:'trojka',l:'lacznie'};
-const s0={st:'r',v:'edycje',sc:'o',pl:'a',sk:'a',last:{rankingi:'ranking',edycje:'edycje'},ed:{r:2025,t:2019,l:2025},n:100,q:'',nr:'',song:null};let s=s0;
+const s0={st:'r',v:'edycje',sc:'o',pl:'a',sk:'a',last:{rankingi:'ranking',edycje:'edycje'},ed:{r:2025,t:2019,l:2025},n:100,q:'',nr:'',song:null,karta:false};let s=s0;
 const fmt=n=>n.toLocaleString('pl-PL'),edn=y=>y>2020?`${y-2020}. Top Radia 357 za ${y}`:`${y===1983?0:y-1993}. Top Trójki za ${y}`;
 const razy=n=>n===1?'1 edycja':(n%10>1&&n%10<5&&(n%100<12||n%100>14)?n+' edycje':n+' edycji');
 const utw=n=>n===1?'1 utwór':(n%10>1&&n%10<5&&(n%100<12||n%100>14)?n+' utwory':n+' utworów');
 const lat=n=>n===1?'1 rok':(n%10>1&&n%10<5&&(n%100<12||n%100>14)?n+' lata':n+' lat');
-/* Ile lat miał utwór w najnowszym topie */
-const wiek=x=>{const n=YR.at(-1)-x.y;return n>0?`${lat(n)} od premiery`:'premiera w tym roku'};
+/* Ile lat od premiery. Strona powstała na emisję 1-3 stycznia 2027, więc liczymy co najmniej do 2027 */
+const DZIS=Math.max(2027,new Date().getFullYear());
+const wiek=x=>{const n=DZIS-x.y;return n>0?`${lat(n)} od premiery`:'premiera w tym roku'};
 /* Dwie skale punktów: o = najwyżej oceniane, s = stale obecne */
 const pkt=(p,sc)=>sc==='o'?Math.max(0,101-p):358-p,scale=()=>s.st==='l'?s.sc:s.st==='t'?'o':'s';
 function score(song,ys,sc){let p=0,c=0;for(const y of ys)if(song.m[y]){p+=pkt(song.m[y],sc);c++}return{p,c}}
@@ -209,6 +213,8 @@ function unread(){const el=$('song').querySelector('svg[data-id]'),c=el?.querySe
 const track=e=>{if(e.target.closest?.('svg[data-id]'))read(e);else if(!e.target.closest?.('.read')&&(e.type==='pointerdown'||e.pointerType==='mouse'))unread()};
 document.addEventListener('pointermove',track);document.addEventListener('pointerdown',track);document.documentElement.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')unread()});
 
+/* Na telefonie kartę otwieramy i zamykamy; na komputerze zawsze stoi obok listy */
+function karta(on){s.karta=on;const o=on&&!wide.matches;document.body.classList.toggle('karta',o);$('back').hidden=!o;document.querySelector('.lists').inert=o;bar()}
 const mark=()=>document.querySelectorAll('[data-song]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.song===s.song));
 function hero(id){s.song=id;$('song').innerHTML=card(by.get(id));$('song').scrollTop=0;ro.disconnect();const v=$('song').querySelector('svg');draw(v);ro.observe(v);mark()}
 function search(all){const q=key($('q').value);s.q=$('q').value;const box=$('res');if(!q){box.hidden=true;return}
@@ -258,25 +264,26 @@ function rok(y){const t=head(),li=scrollY>$('main').offsetTop-t&&[...$('main').q
  scrollBy({top:e.getBoundingClientRect().top-top,behavior:'instant'})}
 /* Wysokość przyklejonego nagłówka i zakładek */
 const head=()=>{const n=document.querySelector('nav');return parseFloat(getComputedStyle(n).top)+n.offsetHeight};
-function center(id){const li=$('s'+id);if(!li)return;const b=li.getBoundingClientRect();scrollTo({top:b.top+scrollY-head()-(innerHeight-head()-b.height)/2,behavior:'instant'});$('back').hidden=true;bar()}
+function center(id){karta(false);const li=$('s'+id);if(!li)return;const b=li.getBoundingClientRect();scrollTo({top:b.top+scrollY-head()-(innerHeight-head()-b.height)/2,behavior:'instant'});bar()}
 function goTo(y){s.st=y>2020?'r':'t';s.v='edycje';s.ed[s.st]=y;show();hash(`${SLUG[s.st]}-edycje`);center(s.song)}
 function goRank(){Object.assign(s,{st:'l',v:'ranking',sc:'o',pl:'a',n:Math.max(100,LACZ.get(s.song)+20)});show();hash('lacznie-ranking');center(s.song)}
 const FIRST=S.find(x=>x.m[2025]===1).id;
-function home(){s={...s0,ed:{...s0.ed},last:{...s0.last}};$('q').value='';$('res').hidden=true;$('back').hidden=true;show();hero(FIRST);hash('radio357-edycje');scrollTo({top:0,behavior:'instant'});bar()}
-const band=document.querySelector('.band');
+/* Bez wybranego utworu: komputer pokazuje pierwsze miejsce, telefon samą listę */
+function pusta(){karta(false);show();if(wide.matches)hero(FIRST);else $('song').innerHTML=''}
+function home(){s={...s0,ed:{...s0.ed},last:{...s0.last}};$('q').value='';$('res').hidden=true;pusta();hash('radio357-edycje');scrollTo({top:0,behavior:'instant'});bar()}
+const band=document.querySelector('.band'),wide=matchMedia('(min-width:900px)');
+wide.addEventListener('change',()=>{if(wide.matches&&!s.song)hero(FIRST);karta(s.karta);size()});
 function hint(on){const h=on?'Szukaj':'Wpisz tytuł lub wykonawcę';if($('q').placeholder!==h)$('q').placeholder=h}
-function bar(){if(!wide.matches){const p=Math.max(0,Math.min(1,scrollY/92));band.style.setProperty('--p',p);band.style.setProperty('--k',Math.min(1,p*2));return hint(p>.4)}
+function bar(){if(!wide.matches){const p=document.body.classList.contains('karta')?1:Math.max(0,Math.min(1,scrollY/92));band.style.setProperty('--p',p);band.style.setProperty('--k',Math.min(1,p*2));return hint(p>.4)}
  const on=document.querySelector('nav').getBoundingClientRect().top<=60.5;if(on===band.classList.contains('mini'))return;
  band.style.height=on?band.offsetHeight+'px':'';band.classList.toggle('mini',on);hint(on)}
 addEventListener('scroll',bar,{passive:true});function size(){band.classList.remove('mini');band.style.height='';band.style.setProperty('--tw',$('home').offsetWidth*.543+'px');bar()}
 addEventListener('resize',size);document.fonts?.ready.then(size);
 const top_=()=>{const y=$('main').getBoundingClientRect().top+scrollY-head();if(scrollY>y)scrollTo({top:y,behavior:'instant'})};
 const hash=h=>{if(location.hash.slice(1)!==h)location.hash=h};
-function pick(id){$('pop').close();hero(id);$('res').hidden=true;$('q').blur();hash('utwor-'+id);toSong()}
-const wide=matchMedia('(min-width:900px)');let was=0;
-/* Na telefonie panel jest nad listą: przewijamy do niego i dajemy powrót w to samo miejsce */
-function toSong(){if(wide.matches)return;was=scrollY;scrollTo({top:$('song').offsetTop-60,behavior:'instant'});$('back').hidden=was<=$('song').offsetTop+200}
-function route(){const h=location.hash.slice(1),u=h.match(/^utwor-(\d+)$/);if(u&&by.has(+u[1])){if(s.song!==+u[1])hero(+u[1]);return}
+function pick(id){$('pop').close();hero(id);$('res').hidden=true;$('q').blur();hash('utwor-'+id);karta(true)}
+function route(){const h=location.hash.slice(1),u=h.match(/^utwor-(\d+)$/);if(u&&by.has(+u[1])){if(s.song!==+u[1])hero(+u[1]);karta(true);return}
+ karta(false);
  for(const k in SLUG)for(const v in VW)if(h===`${SLUG[k]}-${v}`&&(s.st!==k||s.v!==v)){s.st=k;s.v=v;s.n=100;show()}}
 /* Dekady: dotknięcie słupka pokazuje ten sam opis, co najechanie myszą */
 function popup(d,y,all){const L=S.filter(x=>x.m[y]&&dec(x)===d).sort((a,b)=>a.m[y]-b.m[y]);if(!L.length)return;const P=$('pop'),n=S.filter(x=>x.m[y]).length;
@@ -309,7 +316,7 @@ document.addEventListener('click',e=>{const dot=e.target.closest('svg[data-id]')
  else if(d.pick)pick(+d.pick);
  else if(d.m)miejsce(+d.m);else if(b.id==='jump-go')skocz();else if(b.id==='jump-all'){const n=numer();if(n)poKlaw(()=>miejsce(n))}
  else if(d.song)pick(+d.song);
- else if(b.id==='back'){b.hidden=true;scrollTo({top:was,behavior:'instant'})}
+ else if(b.id==='back'){karta(false);hash(`${SLUG[s.st]}-${s.v}`)}
  else if('art'in d){const l=b.nextElementSibling;l.hidden=!l.hidden;b.setAttribute('aria-expanded',!l.hidden)}
  else if(d.ed){const ys=ST[s.st].y;const f=document.activeElement===b;rok(ys[ys.indexOf(s.ed[s.st])+ +d.ed]);if(f)document.querySelector(`[data-ed="${d.ed}"]`)?.focus({preventScroll:true})}
  else if(b.id==='more'){s.n+=200;show()}else if(b.id==='more-res')search(true);else if(d.go)goTo(+d.go);else if('rank'in d)goRank();else if(b.id==='home')home();else if(b.id==='info')info();else if(b.id==='pop-x')$('pop').close();else if(b.id==='more-pop')popup(+d.d,+d.y,true)});
@@ -322,8 +329,7 @@ $('q').addEventListener('input',()=>search());$('q').addEventListener('focus',()
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter')$('res').querySelector('[data-pick]')?.click();if(e.key==='Escape')$('res').hidden=true});
 addEventListener('hashchange',route);
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.find'))$('res').hidden=true});
-addEventListener('scroll',()=>{if(!$('back').hidden&&scrollY>was-300)$('back').hidden=true},{passive:true});
-const start=d=>{s={...s0,ed:{...s0.ed},last:{...s0.last},...d};show();hero(by.has(s.song)?s.song:FIRST);if(s.q){$('q').value=s.q}route()};
+const start=d=>{s={...s0,ed:{...s0.ed},last:{...s0.last},...d};if(by.has(s.song)){show();hero(s.song);karta(s.karta)}else pusta();if(s.q){$('q').value=s.q}route()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>s);hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script></body></html>

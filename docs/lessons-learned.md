@@ -70,3 +70,8 @@ Notatki robocze do retro (etap 5).
 
 - **Okienko wyśrodkowane w pionie ucieka spod palca.** Jego wysokość zależy od długości tytułów, więc strzałki przesuwały się nawet o 35 px i kolejne dotknięcie trafiało obok. Okienko trzyma się teraz góry ekranu.
 - **Klawiatura telefonu to osobny przypadek testowy.** Przewijanie i okienko startowały, gdy klawiatura się jeszcze chowała. Emulacja telefonu w przeglądarce tego nie pokazuje, potrzebna jest próba na prawdziwym urządzeniu.
+
+## 2026-12-28: próba źródeł krajów i albumów
+
+- **Jedno zapytanie zbiorcze zamiast setek pojedynczych.** Wikidata dała dane o wszystkich utworach i wykonawcach w 35 sekund. MusicBrainz przy pytaniu po jednym utworze utknął na szóstym.
+- **„Jednoznaczny" wynik też bywa błędny.** Dla Turbo Wikidata wskazała zespół z USA, a wykrył to dopiero kraj zapisany już w bazie. Nowe dane zawsze porównujemy z tymi, które mamy.
