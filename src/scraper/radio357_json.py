@@ -15,6 +15,7 @@ from pathlib import Path
 import requests
 
 from src.db import connect
+from src.scraper.nazwy import klucz_utworu
 
 API = "https://static.radio357.pl/api/content/v1/charts"
 RAW_DIR = Path("data/raw/radio357")
@@ -126,6 +127,27 @@ def polacz_istniejace(cur, edycje: dict[int, list[dict]]) -> int:
     return len(pary)
 
 
+def polacz_z_trojka(cur, utwory: dict[str, dict]) -> int:
+    """Nowy w 357 utwór mógł już być w bazie dzięki Trójce. Wtedy dopisujemy identyfikator."""
+    cur.execute("SELECT radio357_uuid::text FROM dim_songs WHERE radio357_uuid IS NOT NULL")
+    znane = {uuid for (uuid,) in cur.fetchall()}
+    cur.execute("""
+        SELECT s.song_id, a.artist_name, s.title
+        FROM dim_songs s JOIN bridge_song_artist USING (song_id) JOIN dim_artists a USING (artist_id)
+        WHERE s.radio357_uuid IS NULL""")
+    z_trojki: dict[str, list[int]] = {}
+    for song_id, wykonawca, tytul in cur.fetchall():
+        z_trojki.setdefault(klucz_utworu(wykonawca, tytul), []).append(song_id)
+    ile = 0
+    for uuid, u in utwory.items():
+        pasujace = z_trojki.get(klucz_utworu(u["wykonawca"], u["tytul"]), [])
+        if uuid not in znane and len(pasujace) == 1:
+            cur.execute("UPDATE dim_songs SET radio357_uuid = %s WHERE song_id = %s",
+                        (uuid, pasujace.pop()))
+            ile += 1
+    return ile
+
+
 def zapisz(conn, edycje: dict[int, list[dict]]) -> dict[str, int]:
     """Zapisuje wszystko w otwartej transakcji. Commit lub rollback robi wywołujący.
 
@@ -142,7 +164,7 @@ def zapisz(conn, edycje: dict[int, list[dict]]) -> dict[str, int]:
         if brak:
             raise BledneDane(f"Brak edycji {brak} w dim_notowania")
 
-        zmiany["polaczone"] = polacz_istniejace(cur, edycje)
+        zmiany["polaczone"] = polacz_istniejace(cur, edycje) + polacz_z_trojka(cur, utwory)
 
         for u in utwory.values():
             cur.execute("""

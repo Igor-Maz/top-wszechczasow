@@ -1,6 +1,6 @@
 # PRD: Top Wszech Czasów Dashboard
 
-Wersja 1.2, 27.12.2026. Status: **zaakceptowany kierunek, poprawki autora naniesione**. Rozwija opis z `Top Wszechczasów dashboard.docx`; przy różnicach obowiązuje ten dokument.
+Wersja 1.3, 27.12.2026. Status: **zaakceptowany kierunek, poprawki autora naniesione**. Rozwija opis z `Top Wszechczasów dashboard.docx`; przy różnicach obowiązuje ten dokument.
 
 ## 1. Cel
 Podczas słuchania Topu Radia 357 za 2026 rok (emisja 1-3.01.2027) słuchacz w kilka sekund sprawdza, jak utwór, wykonawca lub dekada wypadały w pięciu poprzednich edycjach.
@@ -15,7 +15,7 @@ Drugi cel: nauka na realnym projekcie (Python, PostgreSQL, Power BI).
 
 ## 3. Zakres MVP (do środy 30.12)
 
-**Dane:** wyłącznie „N. Top Radia 357", edycje 1-5, za lata 2021-2025. Dla utworu: tytuł, wykonawca, rok wydania, dekada, miejsce i punkty w każdej edycji.
+**Dane:** „N. Top Radia 357", edycje 1-5 (2021-2025), oraz Trójkowy Top Wszech Czasów, 27 edycji (1983, 1994-2019), miejsca 1-100. Dla utworu: tytuł, wykonawca, rok wydania, dekada, miejsce i punkty w każdej edycji.
 
 **Widoki, w kolejności ważności:**
 1. **Szukaj:** wpisuję tytuł lub wykonawcę, widzę miejsca w każdej edycji, najlepszy wynik i rok wydania.
@@ -27,38 +27,37 @@ Drugi cel: nauka na realnym projekcie (Python, PostgreSQL, Power BI).
 Strona jest niezależna od Power BI: powstaje w kodzie i czyta dane prosto z bazy. PDF zawiera ranking łączny, listy edycji i wykonawców.
 
 ## 4. Kolejność dalszego rozwoju
-1. **Trójka, 27 edycji (1983, 1994-2019).** Jeśli wersja 357 będzie gotowa we wtorek, próbujemy przed środą. Jeśli nie, styczeń.
+1. **Trójka, 27 edycji (1983, 1994-2019):** dane w bazie od 27.12, zakładki na stronie po zakładce 357.
 2. **Power BI i edycja za 2026:** styczeń.
-3. **Albumy**, potem **kraje**, potem **gatunki**. Wytwórnie: niepewne.
+3. **Albumy** (360 z 649 utworów już ma album z archiwum LPMN), potem **kraje**, potem **gatunki**. Wytwórnie: niepewne.
 4. **Rozdzielanie duetów** na osobnych wykonawców.
 
 **Poza projektem:** topy polskie, metalowe i tematyczne; hosting, konta użytkowników, aktualizacja na żywo, odtwarzanie muzyki.
 
-### Trójka: co wiemy o źródle
-[Lista piosenek Topu wszech czasów](https://pl.wikipedia.org/wiki/Lista_piosenek_Topu_wszech_czas%C3%B3w) podaje miejsca w top 100 dla wszystkich 27 edycji.
-- W latach 1994-2019 jest od 89 do 114 wpisów na rok; są pojedyncze luki i powtórzone miejsca.
-- Najsłabszy jest rok 1983. W 2018 brakuje 11 miejsc.
-- Kolumny 2021-2024 to ten sam Top Radia 357, tylko top 100. Miejsca zgadzają się w 396 z 400 wpisów; 4 błędy są po stronie Wikipedii, więc dla 357 źródłem zostaje radio.
-- Od 2021 w topie nie ma polskich utworów, a w Trójce były. W zestawieniu łącznym polskie utwory zbierają punkty tylko z Trójki; strona musi to jasno napisać i dać filtr.
-- Na stronie podajemy Wikipedię jako źródło (licencja CC BY-SA).
+### Trójka: źródła
+| Lata | Źródło |
+|---|---|
+| 1983, 1994-2017 | Archiwum audycji Marka Niedźwieckiego (lpmn.pl), kopia w Internet Archive |
+| 2018, 2019 | Artykuły z wynikami na stronie Trójki |
+| Kontrola | Wikipedia: 2657 z 2704 wpisów zgodnych, połowa różnic to jeden błąd w wierszu „Smells Like Teen Spirit" |
+
+- Każda edycja ma komplet miejsc. Powtórzone miejsca w 1983 i 2001-2006 to prawdziwe remisy.
+- 1983 to top 85 z remisami (132 utwory).
+- Od 2021 w topie nie ma polskich utworów, a w Trójce były. W zestawieniu łącznym zbierają punkty tylko z Trójki; strona musi to jasno napisać i dać filtr. Polscy wykonawcy mają w bazie `kraj = 'Polska'`.
 
 ### Docelowo trzy zakładki
 **Radio 357**, **Trójka** i **Łącznie**, każda z tymi samymi widokami. Do środy powstaje na pewno pierwsza; miejsce na pozostałe przewidujemy od razu.
 
 ### Dopasowanie nazw Trójka-357
-- Nazwę wyświetlaną podaje radio. Wikipedia służy tylko do miejsc w latach 1983-2019.
-- 190 utworów pasuje automatycznie, 4 pary potwierdzamy ręcznie, 121 nie ma pary w 357 (m.in. polskie). Tę listę przeglądamy przed importem.
+- Nazwę, wykonawcę i rok podaje Radio 357. Dla utworów znanych tylko z Trójki: archiwum LPMN.
+- 182 utwory są wspólne dla obu radiów (171 dopasowanych automatycznie, 11 ręcznie), 178 jest tylko w Trójce.
 - Różne nagrania to różne utwory, np. „Layla" Derek And The Dominos i „Layla (Unplugged)" Erica Claptona.
 - Wyszukiwarka pomija nawiasy, wielkość liter i polskie znaki.
 
-### Punktacja łączna (propozycja, do decyzji autora)
-**Każda edycja liczy się po równo: miejsca 1-100 dają od 100 do 1 punktu (`101 - miejsce`).** Miejsca 101-357 widać w historii, ale nie dają punktów łącznych, bo dla Trójki ich nie znamy.
+### Punktacja łączna: procent listy
+**Punkty = 100 × (długość listy + 1 - miejsce) / długość listy.** Pierwsze miejsce daje 100 punktów na każdej liście, ostatnie prawie zero.
 
-| Wariant | Miejsce 10 w 357 / w top 100 | Udział pięciu edycji 357 w punktach | Ocena |
-|---|---|---|---|
-| Proporcja do długości listy | 97,5 / 91 | 40% | Zawyża 357: setne miejsce daje 72 pkt, a w Trójce 1 pkt |
-| **Wspólne top 100** | 91 / 91 | 16%, czyli 5 z 32 edycji | Najprostsze i równe dla każdej edycji |
-| Logarytm | 60,8 / 60,8 | 23% | Mocniej nagradza podium, trudniejszy do wyjaśnienia |
+Znana wada: 100. miejsce w 357 daje 72 punkty, a w Trójce 1, więc pięć edycji 357 zbiera 39% wszystkich punktów. W praktyce ranking prawie się nie zmienia: względem wariantu „wspólne top 100" pierwsza czwórka jest ta sama, a w pierwszej setce powtarza się 95 utworów. Dlatego wybieramy wzór autora.
 
 ## 5. Zasady danych
 | Temat | Zasada |

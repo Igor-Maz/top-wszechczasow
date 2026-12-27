@@ -27,3 +27,10 @@ Notatki robocze do retro (etap 5).
 - **Archiwum zamiast usuwania.** Nieaktualne pliki trafiają do `archiwum/` z opisem, co je zastąpiło.
 - **Hipotezy o danych sprawdzać na danych.** „Satisfaction" rzadko widać na Wikipedii, bo w 357 zajmuje miejsca 176-282, a tabela kończy się na setnym. Dopiski „Live at Wembley" i „Unplugged" podaje samo radio.
 - **Punktację porównywać na liczbach.** Proporcja wyglądała sprawiedliwie, a dawała pięciu edycjom 357 aż 40% wszystkich punktów.
+
+## 2026-12-27: import Trójki
+
+- **Szukać źródła pierwotnego.** Wikipedia miała systematyczny błąd (Metallica i Nirvana na tym samym miejscu w prawie każdym roku). Jej przypisy prowadziły do pełnego archiwum bez luk, z rokiem i albumem.
+- **Drugie źródło jako kontrola.** Dwa niezależne zestawienia zgadzają się w 98% wpisów, a różnice da się wyjaśnić.
+- **Porównanie dwóch baz wykryło stary błąd kodowania** („TrĂłjkowy") z pierwszego wczytania `schema.sql`. Pliki SQL ustawiają teraz UTF-8 same.
+- **Zastrzeżenie Claude do punktacji było słuszne w teorii, mało ważne w praktyce.** Policzenie obu wariantów rozstrzygnęło sprawę szybciej niż dyskusja.
