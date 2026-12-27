@@ -1,6 +1,6 @@
 # PRD: Top Wszech Czasów Dashboard
 
-Wersja 1.4, 27.12.2026. Status: **zaakceptowany kierunek, poprawki autora naniesione**. Rozwija opis z `Top Wszechczasów dashboard.docx`; przy różnicach obowiązuje ten dokument.
+Wersja 1.5, 27.12.2026. Status: **zaakceptowany kierunek, poprawki autora naniesione**. Rozwija opis z `Top Wszechczasów dashboard.docx`; przy różnicach obowiązuje ten dokument.
 
 ## 1. Cel
 Podczas słuchania Topu Radia 357 za 2026 rok (emisja 1-3.01.2027) słuchacz w kilka sekund sprawdza, jak utwór, wykonawca lub dekada wypadały w pięciu poprzednich edycjach.
@@ -25,6 +25,10 @@ Drugi cel: nauka na realnym projekcie (Python, PostgreSQL, Power BI).
 5. **Dekady:** udział dekad w każdej edycji.
 
 Strona jest niezależna od Power BI: powstaje w kodzie i czyta dane prosto z bazy. PDF zawiera ranking łączny, listy edycji i wykonawców.
+
+**Wygląd strony (uwagi autora, 27.12):** grafitowe tło; pomarańczowy dla Radia 357, różowy dla Trójki, fioletowy dla Łącznie. Kliknięcie utworu na dowolnej liście pokazuje go w panelu na górze. Na osi czasu rok 1983 stoi tuż przed 1994, ze znakiem przerwy.
+
+**PDF: wstrzymany.** Autor zdecyduje po próbach strony na telefonie.
 
 ## 4. Kolejność dalszego rozwoju
 1. **Trójka, 27 edycji (1983, 1994-2019):** dane w bazie od 27.12, zakładki na stronie po zakładce 357.

@@ -41,3 +41,8 @@ Notatki robocze do retro (etap 5).
 - **Konkretny przykład przekonuje szybciej niż wzór:** „Light My Fire" (najlepiej 32. miejsce) przed „Again" (3. miejsce).
 - **Dwa uczciwe kryteria zamiast jednego kompromisu:** przełącznik „Najwyżej oceniane" / „Stale obecne" to pomysł autora.
 - **Strona sprawdzona osobnym SQL-em:** liczba utworów, suma punktów i kolejność zgodne we wszystkich rankingach i edycjach.
+
+## 2026-12-27: druga wersja wyglądu
+
+- **O kolory i klimat trzeba zapytać przed budową.** Claude sam wybrał granat, a autor miał gotowe skojarzenia: 357 to pomarańczowy, Trójka różowy.
+- **Link trzeba dostarczyć z instrukcją otwarcia.** „Działa na telefonie" nic nie znaczy, dopóki odbiorca nie umie go tam otworzyć.
