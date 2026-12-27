@@ -32,3 +32,7 @@ docs/project_summary.md
 docs/current setup.txt
 
 #Other
+
+#Power BI: lokalny cache danych i ustawienia
+powerbi/**/.pbi/localSettings.json
+powerbi/**/.pbi/cache.abf

@@ -1,0 +1,19 @@
+# Lessons learned
+
+Notatki robocze do retro (etap 5).
+
+## 2026-12-27: etapy 1-2
+
+- **Dokumentacja opisywała plan, nie stan.** `project_summary.md` mówi „scraper do zrobienia", a dane były w bazie od 5 lutego. Wniosek: stan sprawdzać w bazie i kodzie, status w dokumentacji aktualizować razem ze zmianą.
+- **Źródło zniknęło bez ostrzeżenia.** Adresy `wyniki.radio357.pl/top/x` przekierowują z kodem 200, więc samo `raise_for_status()` nic nie wykryło. Wniosek: sprawdzać treść i liczbę rekordów, zapisywać surową odpowiedź źródła.
+- **Test bez asercji daje fałszywy sukces.** `test_scraper.py` znalazł 0 wpisów i wypisał „SUCCESS".
+- **Najpierw szukać danych strukturalnych.** Publiczny JSON ma osobno wykonawcę i rok wydania, więc Spotify nie jest potrzebne w MVP.
+- **Zmiana w bazie poza repo.** Klucz `uq_song_notowanie_pozycja` istnieje w bazie, ale nie w `db/schema.sql`.
+- **`requirements.txt` rozjechał się z venv.** Przypięty `psycopg2-binary` 2.9.9 nie ma gotowej paczki dla Pythona 3.14.
+- **Błąd Claude:** jedna komenda zawisła na 2 minuty, bo czekała na wejście. Wniosek: krótkie limity czasu przy skryptach diagnostycznych.
+- **Co zadziałało:** kopia bazy sprawdzona próbnym odtworzeniem, zanim cokolwiek się zmieniło.
+- **Błąd Claude: wyjście poza folder projektu.** Szukając plików Power BI, przeszukał inne foldery i zajrzał do sąsiedniej kopii projektu bez pytania. Wniosek: najpierw pytać, podając miejsca i cel.
+- **Rok edycji = rok, za który jest top, nie rok emisji.** Edycja nr 5 to 2025, nr 6 to 2026. Dane w bazie są poprawne, błędna była propozycja etykiet z rokiem emisji.
+- **Hasło w logach scrapera** (`radio357.py`, linia 183) wykryło zwykłe czytanie kodu. Do rozważenia w retro: czy wystarczy checklista, czy potrzebny osobny walidator.
+- **Pytanie o cel narzędzia przyszło późno.** Dopiero po PRD wyszło, że strona i Power BI to niezależne produkty. Wniosek: na początku wyjaśnić, co od czego zależy.
+- **Źródło Trójki okazało się lepsze, niż zakładaliśmy.** „Straszny mess" to jedna strona z miejscami dla wszystkich 27 edycji. Wniosek: sprawdzić źródło, zanim trafi na listę „za trudne".
