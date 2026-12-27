@@ -29,7 +29,7 @@ h1{font-size:clamp(46px,8vw,84px);letter-spacing:-.01em}
 #song h2 i{font-weight:500}#song h2 span{color:var(--a);font-weight:700}
 #song p{margin:8px 0 0;color:var(--soft)}
 .figs{display:flex;flex-wrap:wrap;gap:14px 0;margin:20px 0 10px}
-.five,.best{display:flex;gap:8px}.best{border-left:2px solid var(--line);padding-left:18px}.five{flex:5 1 270px}.best{flex:2.6 1 190px}
+.five,.best{display:flex;gap:8px}.best{border-left:2px solid var(--line);padding-left:18px}.five{flex:5 1 235px}.best{flex:2.6 1 165px}
 .figs div div{flex:1;font-size:15px;color:var(--soft);line-height:1.2}
 .figs .n{display:block;font-size:clamp(42px,4.4vw,56px);color:var(--c);margin-bottom:3px}.figs .no{color:#8a7f7d}
 #song .sum{font-size:15px}
@@ -78,7 +78,8 @@ footer{background:var(--pan);padding-block:26px;font-size:15px;color:var(--soft)
 @media(max-width:899px){.lists{max-width:680px;margin:auto}}
 @media(min-width:900px){.band .w{grid-template-columns:auto minmax(0,1fr);gap:48px;align-items:center}
 .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:start;max-width:1280px;margin:auto;padding:20px 3vw 0}
-#song{order:2;position:sticky;top:20px;border-radius:18px;padding:26px 28px 12px;max-height:calc(100vh - 40px);overflow:auto}.lists{padding:0}#back{display:none}}
+#song{order:2;position:sticky;top:20px;border-radius:18px;padding:26px 28px 12px;max-height:calc(100vh - 40px);overflow:auto;scrollbar-width:thin}.lists{padding:0}#back{display:none}}
+@media(min-width:900px) and (max-width:1199px){#song{padding:20px 22px 6px}#song h2{font-size:44px}.figs{margin:14px 0 6px}.figs .n{font-size:40px}.figs div div{font-size:14px}.five,.best{gap:4px}.best{padding-left:12px}#song svg{margin-top:4px}}
 @media(max-width:520px){.best{border-left:0;padding-left:0;border-top:2px solid var(--line);padding-top:14px}}
 @media(max-width:420px){.tabs{gap:0}.tabs button{padding:0 8px;font-size:16px}}
 @media(prefers-reduced-motion:no-preference){.dial i{transition:left .25s}.band{transition:background .25s}}
