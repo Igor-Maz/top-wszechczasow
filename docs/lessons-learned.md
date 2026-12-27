@@ -65,3 +65,8 @@ Notatki robocze do retro (etap 5).
 - **Pole liczbowe nie może przewijać strony samo.** Dotknięcie przycisku obok zamykało pole i lista uciekała spod palca. Skok do miejsca działa teraz tylko po „Idź" lub Enterze.
 - **Trzeci rząd zakładek nie musi zabierać miejsca.** Skala radia chowa się na telefonie pod paskiem, więc przypięty nagłówek urósł tylko o ok. 5 px.
 - **Skrót myślowy w pytaniu wprowadza w błąd.** „Lata wpisane na stałe" autor odczytał jako usunięcie trzech ostatnich lat z panelu. Wniosek: opisywać skutek na stronie, nie szczegół kodu.
+
+## 2026-12-28: błąd „W innych latach" na telefonie
+
+- **Okienko wyśrodkowane w pionie ucieka spod palca.** Jego wysokość zależy od długości tytułów, więc strzałki przesuwały się nawet o 35 px i kolejne dotknięcie trafiało obok. Okienko trzyma się teraz góry ekranu.
+- **Klawiatura telefonu to osobny przypadek testowy.** Przewijanie i okienko startowały, gdy klawiatura się jeszcze chowała. Emulacja telefonu w przeglądarce tego nie pokazuje, potrzebna jest próba na prawdziwym urządzeniu.

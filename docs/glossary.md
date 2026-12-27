@@ -22,5 +22,5 @@
 | **Nowość** | Utwór pierwszy raz w topie danego radia |
 | **Powrót** | Utwór, którego nie było w poprzednim topie, ale był wcześniej |
 | **Skok** | Zmiana miejsca względem poprzedniego topu: awans albo spadek |
-| **Wiek utworu** | Ile lat po premierze utwór był w swoim ostatnim topie |
+| **Wiek utworu** | Ile lat minęło od premiery do najnowszego topu; na karcie „Aktualnie" |
 | **Branch** | Osobna linia zmian w Gicie; wersja 1.1 powstaje na `wersja-1.1` |

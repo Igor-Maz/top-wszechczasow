@@ -42,12 +42,16 @@ Strona jest niezależna od Power BI: powstaje w kodzie i czyta dane prosto z baz
 | Rankingi | Piosenki, Wykonawcy, Kraje, Albumy, Dekady |
 | Edycje | Lista, Nowości, Powroty, Skoki (awanse i spadki) |
 
-Strona startowa, przypięty nagłówek, tytuł listy i trzy ostatnie lata w panelu utworu zostają jak w 1.0. Na telefonie skala radia chowa się przy przewijaniu.
+Strona startowa i przypięty nagłówek zostają jak w 1.0. Na telefonie skala radia chowa się przy przewijaniu.
+
+**Nawigacja edycji** (strzałki, rok, numer miejsca, „Idź", „W innych latach") jest przypięta i mieści się w jednym rzędzie. Na telefonie zajmuje miejsce tytułu listy, a tytuł przewija się z listą. Zmiana roku w środku listy zostawia nas przy tym samym miejscu.
+
+**Karta utworu:** rok, album i wiek jako podpisane wiersze; potem najwyższe miejsca i ranking łączny, a za kreską 2023, 2024 i większy 2025. Lata zawsze rosną od lewej do prawej, tak jak na wykresie i przy strzałkach.
 
 | Krok | Status |
 |---|---|
 | 1. Nowy układ zakładek | Gotowe, do oceny autora. Kraje i Albumy to na razie puste zakładki |
-| 2. „Co było na tym miejscu": przycisk „W innych latach" przy numerze miejsca | Gotowe, do oceny autora |
+| 2. „Co było na tym miejscu": przycisk „W innych latach" przy numerze miejsca | Poprawione po błędzie na telefonie, do ponownej próby |
 | 3. Nowości, powroty, awanse i spadki każdej edycji | Gotowe, do oceny autora |
 | 4. Wiek utworu na jego karcie | Gotowe, do oceny autora |
 | 5. Tekst okna „i" i stopki, 2-3 propozycje | Następny |
@@ -60,7 +64,7 @@ Puste zakładki muszą zniknąć lub zostać wypełnione, zanim link trafi do ro
 
 **Zasady:**
 - Nowość: utworu nie było w żadnym wcześniejszym topie tego samego radia. Powrót: był wcześniej, ale nie w poprzednim topie. W Trójce liczy się pierwsza setka.
-- Wiek: rok ostatniego topu, w którym był utwór, minus rok wydania.
+- Wiek („Aktualnie"): rok najnowszego topu, dziś 2025, minus rok wydania. Tak samo dla utworów, których w nim nie ma.
 - Kraj: tam, gdzie powstał zespół lub rozwinęła się kariera (Bryan Adams: Kanada, Hey: Polska).
 - Album: pierwszy album studyjny z tym utworem. „Singiel" tylko wtedy, gdy żadnego albumu nie ma.
 
