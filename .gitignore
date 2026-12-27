@@ -39,3 +39,6 @@ powerbi/**/.pbi/cache.abf
 
 #Surowe odpowiedzi radia
 data/raw/
+
+#Zbudowana strona (src/strona)
+build/

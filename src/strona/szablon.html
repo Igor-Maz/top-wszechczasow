@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Top Wszech Czasów</title>
+<meta name="claude:search" content="Wyszukiwarka i rankingi Topu Wszech Czasów: Radio 357 (2021-2025) i Trójka (1983-2019). Po wpisaniu tytułu lub wykonawcy pokazuje miejsca piosenki we wszystkich edycjach na wykresie. Ma listy edycji, ranking łączny, wykonawców i dekady. Niebieskie pole z wykresem, pod nim listy.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1136);--ink:light-dark(#141833,#eef0ff);--soft:light-dark(#555b7d,#aab2dc);--line:light-dark(#dcdff0,#2a3270);--blue:#1c2a9c;--act:light-dark(#1c2a9c,#ff8fab);--acti:light-dark(#fff,#141833);--pale:light-dark(#ffe3ea,#1a2258);--tr:#8fa2ff;--r:#ff8fab}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,.n{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+.hero{background:var(--blue);color:#fff;padding-block:clamp(20px,4vw,48px)}
+.hero h1{font-size:clamp(34px,6vw,52px)}.hero p{margin:6px 0 14px;color:#dfe4ff}
+.hero .w{display:grid;gap:20px}
+#q{width:100%;height:54px;border:0;border-radius:27px;padding:0 22px;background:#fff;color:#141833;font-size:18px}
+#res{margin-top:10px;background:var(--bg);color:var(--ink);border-radius:14px;overflow:hidden}
+#res .li{padding-inline:14px}#res p{margin:0;padding:14px;color:var(--soft)}
+.card{background:var(--blue);color:#fff}
+.card h2{font-size:clamp(28px,4vw,40px)}.card p{margin:4px 0 0;color:#dfe4ff}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:16px 0 6px}
+.five div{font-size:14px;color:#dfe4ff}.five .n{display:block;font-size:clamp(28px,7vw,40px);color:var(--r)}.five .no{color:#a9b4f0}
+.card svg{display:block;width:100%;height:230px;touch-action:pan-y;cursor:crosshair}
+.card svg text{font:13px Barlow,sans-serif;fill:#dfe4ff}
+.read{min-height:24px;font-weight:600;color:#fff!important}
+.card summary{min-height:44px;padding:10px 0;cursor:pointer}
+.all{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:4px 14px;font-size:15px}
+.all span{display:flex;justify-content:space-between;border-bottom:1px solid #4453c4;padding:3px 0}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px 0}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--pale);border-radius:24px;padding:3px;max-width:560px}
+.seg button{border:0;background:none;border-radius:22px;min-height:44px;font-weight:600;padding:4px 6px;line-height:1.15}
+.seg [aria-pressed=true]{background:var(--act);color:var(--acti)}
+.tabs{display:flex;gap:22px}
+.tabs button{border:0;background:none;padding:0;min-height:46px;border-bottom:3px solid transparent;color:var(--soft);font-weight:500}
+.tabs [aria-pressed=true]{color:var(--ink);border-color:var(--act);font-weight:600}
+main{padding-block:22px 50px;min-height:70vh}main h2{font-size:30px}
+.note{color:var(--soft);max-width:70ch;margin:6px 0 16px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px;align-items:center}.ctl .seg{flex:1 1 300px}
+select,.num{height:46px;border:1px solid var(--soft);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px}.num{width:150px}
+.btn{min-height:46px;border:1px solid var(--soft);background:none;border-radius:10px;padding:0 16px}.btn:disabled{opacity:.35}
+ol{list-style:none;margin:0;padding:0}
+.li{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:9px 0;min-height:58px}
+.li .n{font-size:26px;color:var(--act)}.li b{font-weight:600;display:block;line-height:1.2}
+.li small,.li i{font-size:14px;font-style:normal;color:var(--soft)}.li .r{text-align:right}.li .r b{font-variant-numeric:tabular-nums}
+li{scroll-margin-top:130px}li.hit{background:var(--pale)}
+li>.card,.in{border-radius:14px;padding:18px 16px;margin:10px 0 16px}
+.sub{padding:0 0 10px 20px}
+.dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:30px 40px;margin-top:20px}
+.dec h3{font-size:24px;display:flex;justify-content:space-between}.dec h3 span{color:var(--act)}
+.bars{display:flex;align-items:end;gap:2px;height:84px;border-bottom:1px solid var(--soft);margin-top:8px}
+.bars i{flex:1;background:var(--act);border-radius:3px 3px 0 0;min-height:0}.bars i:hover{opacity:.7}
+.ax{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
+.dec .lnk{border:0;background:none;padding:10px 0;min-height:44px;text-align:left;text-decoration:underline;text-underline-offset:3px}
+footer{background:var(--pale);padding-block:26px;font-size:15px}footer p{max-width:75ch;margin:0 0 10px}
+@media(min-width:900px){.hero .w{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px}nav .w{display:flex;justify-content:space-between;align-items:center;gap:30px}nav{padding-top:0}nav .seg{flex:0 0 420px}}
+@media(max-width:420px){.tabs{gap:0;justify-content:space-between}.tabs button{font-size:15px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style></head><body>
+<header class="hero"><div class="w">
+<div><h1>Top Wszech Czasów</h1><p>Leci piosenka? Sprawdź, na którym miejscu była w poprzednich topach.</p>
+<input id="q" type="search" placeholder="Tytuł lub wykonawca" aria-label="Szukaj piosenki lub wykonawcy" autocomplete="off" enterkeyhint="search">
+<div id="res" aria-live="polite" hidden></div></div>
+<div id="song"></div>
+</div></header>
+<nav><div class="w"><div class="seg" id="st" role="group" aria-label="Zakres"></div><div class="tabs" id="vw" role="group" aria-label="Widok"></div></div></nav>
+<main class="w" id="main"></main>
+<footer><div class="w">
+<p>Miejsca Radia 357 pochodzą z publicznych wyników na radio357.pl. Miejsca Trójki: archiwum lpmn.pl (1983-2017) i artykuły Trójki (2018-2019). Z Trójki znamy pierwszą setkę, a z 1983 roku 85 miejsc.</p>
+<p>Rok oznacza rok, za który jest top. Punkty to umowna miara tej strony, nie liczba głosów.</p>
+<p>Prywatny, nieoficjalny projekt miłośnika obu topów, niezwiązany z żadną z rozgłośni.</p></div></footer>
+<script type="application/json" id="dane">__DANE__</script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const key=s=>s.toLowerCase().replace(/ł/g,'l').replace(/&/g,' and ').normalize('NFKD').replace(/[\u0300-\u036f'’`.]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const S=JSON.parse($('dane').textContent).map(([id,t,a,y,al,pl,m])=>({id,t,a,y,al,pl,m,kt:key(t),k:key(t+' '+a)}));
+const by=new Map(S.map(s=>[s.id,s]));
+const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),YR=range(2021,2025),YT=[1983,...range(1994,2019)];
+const ST={r:{n:'Radio 357',y:YR},t:{n:'Trójka',y:YT},l:{n:'Łącznie',y:[...YT,...YR]}};
+const VW={ranking:'Ranking',edycje:'Edycje',wykonawcy:'Wykonawcy',dekady:'Dekady'};
+const SLUG={r:'radio357',t:'trojka',l:'lacznie'};
+const s0={st:'r',v:'ranking',sc:'o',pl:'a',ed:{r:2025,t:2019,l:2025},n:100,q:'',song:null};let s=s0;
+const fmt=n=>n.toLocaleString('pl-PL'),edn=y=>y>2020?`${y-2020}. Top Radia 357 za ${y}`:`${y===1983?0:y-1993}. Top Trójki za ${y}`;
+const razy=n=>n===1?'1 edycja':(n%10>1&&n%10<5&&(n%100<12||n%100>14)?n+' edycje':n+' edycji');
+const utw=n=>n===1?'1 utwór':(n%10>1&&n%10<5&&(n%100<12||n%100>14)?n+' utwory':n+' utworów');
+/* Dwie skale punktów: o = najwyżej oceniane, s = stale obecne */
+const pkt=(p,sc)=>sc==='o'?Math.max(0,101-p):358-p,scale=()=>s.st==='l'?s.sc:s.st==='t'?'o':'s';
+function score(song,ys,sc){let p=0,c=0;for(const y of ys)if(song.m[y]){p+=pkt(song.m[y],sc);c++}return{p,c}}
+function place(rows){rows.sort((a,b)=>b.p-a.p||b.c-a.c||a.name.localeCompare(b.name,'pl'));rows.forEach((r,i)=>r.i=i&&rows[i-1].p===r.p?rows[i-1].i:i+1);return rows}
+const ranking=()=>place(S.map(x=>({s:x,name:x.t,...score(x,ST[s.st].y,scale())})).filter(r=>r.p>0));
+const row=(x,n,r)=>`<li id="s${x.id}"><button class="li" data-song="${x.id}" aria-expanded="false"><span class="n">${n}</span><span><b>${esc(x.t)}</b><small>${esc(x.a)}, ${x.y}</small></span><span class="r">${r}</span></button></li>`;
+
+/* Karta utworu: pięć ostatnich topów, wykres, wszystkie miejsca */
+function card(x){
+ const nr=YR.filter(y=>x.m[y]).length,nt=YT.filter(y=>x.m[y]).length,ys=Object.keys(x.m),best=Math.min(...Object.values(x.m)),by=ys.filter(y=>x.m[y]===best);
+ return `<h2>${esc(x.t)}</h2><p>${esc(x.a)}, ${x.y}${x.al?`. Album: ${esc(x.al)}`:''}</p>
+<div class="five">${YR.map(y=>`<div><span class="n ${x.m[y]?'':'no'}">${x.m[y]||'–'}</span>${y}</div>`).join('')}</div>
+<p>Najwyżej: ${best}. miejsce (${by.length>3?by.length+' razy':by.join(', ')}). Radio 357: ${nr} z 5 topów, Trójka: ${nt} z 27.</p>
+<svg data-id="${x.id}" role="img" aria-label="Miejsca utworu w latach 1983-2025"></svg><p class="read" aria-live="polite">Dotknij wykresu, żeby odczytać rok</p>
+<details><summary>Wszystkie miejsca</summary><div class="all">${ys.map(y=>`<span>${y}<b>${x.m[y]}.</b></span>`).join('')}</div></details>`}
+const X=(y,w)=>40+(y-1983)/42*(w-56),Y=p=>26+(Math.sqrt(p)-1)/(Math.sqrt(357)-1)*166;
+function draw(el){const x=by.get(+el.dataset.id),w=el.clientWidth;if(!w)return;let h='';
+ for(const g of[1,10,50,100,200,357])h+=`<line x1="34" x2="${w}" y1="${Y(g)}" y2="${Y(g)}" stroke="#4453c4"/><text x="28" y="${Y(g)+4}" text-anchor="end">${g}</text>`;
+ for(const[ys,c,n]of[[YT,'var(--tr)','Trójka'],[YR,'var(--r)','357']]){let d='',prev=0,dots='';
+  ys.forEach((y,i)=>{const p=x.m[y];if(p){d+=(prev&&prev===ys[i-1]&&y-prev<2?'L':'M')+X(y,w)+' '+Y(p);dots+=`<circle cx="${X(y,w)}" cy="${Y(p)}" r="4" fill="${c}" stroke="#1c2a9c" stroke-width="1.5"/>`;prev=y}else dots+=`<rect x="${X(y,w)-1}" y="198" width="2" height="6" fill="${c}"/>`});
+  h+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="2"/>${dots}<text x="${X(ys.at(-1),w)+(n==='357'?6:0)}" y="13" text-anchor="end" font-weight="600">${n}</text>`}
+ for(const y of[1983,1994,2007,2021])h+=`<text x="${X(y,w)}" y="224" text-anchor="middle">${y}</text>`;
+ el.setAttribute('viewBox',`0 0 ${w} 230`);el.innerHTML=h+'<line class="cur" y1="20" y2="204" stroke="#fff" visibility="hidden"/>'}
+const ro=new ResizeObserver(es=>es.forEach(e=>draw(e.target)));
+const watch=box=>box.querySelectorAll('svg[data-id]').forEach(e=>{draw(e);ro.observe(e)});
+function read(e){const el=e.target.closest?.('svg[data-id]');if(!el)return;const w=el.clientWidth,px=e.clientX-el.getBoundingClientRect().left,x=by.get(+el.dataset.id);
+ const y=ST.l.y.reduce((a,b)=>Math.abs(X(b,w)-px)<Math.abs(X(a,w)-px)?b:a),p=x.m[y],c=el.querySelector('.cur');
+ c.setAttribute('x1',X(y,w));c.setAttribute('x2',X(y,w));c.setAttribute('visibility','visible');
+ el.nextElementSibling.textContent=`${edn(y)}: ${p?p+'. miejsce':y>2020?'poza listą':`poza ${y===1983?'listą':'setką'}`}`}
+document.addEventListener('pointermove',read);document.addEventListener('pointerdown',read);
+
+function hero(id){s.song=id;$('song').innerHTML=`<div class="card">${card(by.get(id))}</div>`;watch($('song'))}
+function search(all){const q=key($('q').value);s.q=$('q').value;const box=$('res');if(!q){box.hidden=true;return}
+ const w=q.split(' ');const hit=S.filter(x=>w.every(t=>x.k.includes(t))).map(x=>({x,z:(x.kt===q?4:0)+(x.kt.startsWith(q)?2:0)+(x.kt.includes(q)?1:0),p:score(x,ST.l.y,'o').p})).sort((a,b)=>b.z-a.z||b.p-a.p);
+ const cut=all?hit:hit.slice(0,6);box.hidden=false;
+ box.innerHTML=hit.length?`<ol>${cut.map(({x})=>{const y=Math.max(...Object.keys(x.m));return `<li><button class="li" data-pick="${x.id}"><span class="n">${x.m[y]}</span><span><b>${esc(x.t)}</b><small>${esc(x.a)}, ${x.y}</small></span><span class="r"><i>w topie ${y}</i></span></button></li>`}).join('')}</ol>${hit.length>cut.length?`<button class="btn" id="more-res" style="border:0;width:100%">Pokaż wszystkie: ${hit.length}</button>`:''}`:'<p>Nie ma takiego utworu w żadnym z 32 topów. Spróbuj wpisać samo nazwisko albo część tytułu.</p>'}
+
+const seg=(id,o,cur)=>`<div class="seg" role="group">${Object.entries(o).map(([k,n])=>`<button data-set="${id}" data-val="${k}" aria-pressed="${k===cur}">${n}</button>`).join('')}</div>`;
+const scaleCtl=()=>s.st==='l'?seg('sc',{o:'Najwyżej oceniane',s:'Stale obecne'},s.sc):'';
+const scaleNote=()=>({r:'Pierwsze miejsce daje 357 punktów, ostatnie 1. Suma z pięciu topów.',t:'Pierwsze miejsce daje 100 punktów, setne 1. Suma z 27 topów.',l:s.sc==='o'?'Liczą się wysokie miejsca: pierwsze daje 100 punktów, setne 1, dalsze nic. Suma z 32 topów.':'Liczy się obecność: pierwsze miejsce daje 357 punktów, a setne wciąż 258. Wygrywa ten, kto był w topie najczęściej.'}[s.st]);
+const plNote=()=>s.st==='l'?' W Topie Radia 357 nie ma piosenek po polsku, więc zbierają punkty tylko w Trójce.':'';
+const more=(n,t)=>t>n?`<p><button class="btn" id="more">Pokaż kolejne (zostało ${t-n})</button></p>`:'';
+const V={
+ranking(){let R=ranking();if(s.st!=='r'&&s.pl!=='a')R=R.filter(r=>r.s.pl===(s.pl==='p'?1:0));
+ return `<h2>${{r:'Najlepsi w Radiu 357',t:'Najlepsi w Trójce',l:s.sc==='o'?'Najwyżej oceniane w obu radiach':'Stale obecne w obu radiach'}[s.st]}</h2><div class="ctl">${scaleCtl()}${s.st==='r'?'':seg('pl',{a:'Wszystkie',p:'Polskie',z:'Zagraniczne'},s.pl)}</div><p class="note">${scaleNote()}${plNote()}</p><ol>${R.slice(0,s.n).map(r=>row(r.s,r.i,`<b>${fmt(r.p)} pkt</b><i>${razy(r.c)}</i>`)).join('')}</ol>${more(s.n,R.length)}`},
+edycje(){const ys=ST[s.st].y,y=s.ed[s.st],own=y>2020?YR:YT,pi=own.indexOf(y)-1,py=own[pi];
+ const L=S.filter(x=>x.m[y]).sort((a,b)=>a.m[y]-b.m[y]||a.t.localeCompare(b.t,'pl'));
+ const ch=x=>{if(!py)return'';const p=x.m[py];if(p){const d=p-x.m[y];return d?`<b>${d>0?'▲':'▼'} ${Math.abs(d)}</b><i>było ${p}.</i>`:'<i>bez zmian</i>'}return own.slice(0,pi).some(z=>x.m[z])?'<i>powrót</i>':'<i>nowość</i>'};
+ return `<h2>${edn(y)}</h2><div class="ctl"><button class="btn" data-ed="-1" ${y===ys[0]?'disabled':''} aria-label="Wcześniejszy top">←</button><select id="ed" aria-label="Rok topu">${[...ys].reverse().map(z=>`<option ${z===y?'selected':''}>${z}</option>`).join('')}</select><button class="btn" data-ed="1" ${y===ys.at(-1)?'disabled':''} aria-label="Późniejszy top">→</button><input class="num" id="jump" inputmode="numeric" placeholder="Idź do miejsca" aria-label="Idź do miejsca"></div><p class="note">${py?`Zmiana względem topu za ${py}.`:'Pierwszy top tego radia w zestawieniu.'}${new Set(L.map(x=>x.m[y])).size<L.length?' Niektóre utwory dzielą to samo miejsce.':''}</p><ol>${L.map(x=>row(x,x.m[y],ch(x))).join('')}</ol>`},
+wykonawcy(){const A=new Map;for(const r of ranking()){const a=A.get(r.s.a)||{name:r.s.a,p:0,c:0,l:[]};a.p+=r.p;a.c++;a.l.push(r);A.set(r.s.a,a)}const R=place([...A.values()]);
+ return `<h2>Wykonawcy z największą liczbą punktów</h2><div class="ctl">${scaleCtl()}</div><p class="note">${scaleNote()} Nazwy są takie, jak podaje radio, więc duety liczą się osobno.</p><ol>${R.slice(0,s.n).map(a=>`<li><button class="li" data-art aria-expanded="false"><span class="n">${a.i}</span><span><b>${esc(a.name)}</b><small>${utw(a.c)}</small></span><span class="r"><b>${fmt(a.p)} pkt</b></span></button><ol class="sub" hidden>${a.l.map(r=>row(r.s,r.i,`<b>${fmt(r.p)} pkt</b><i>${razy(r.c)}</i>`)).join('')}</ol></li>`).join('')}</ol>${more(s.n,R.length)}`},
+dekady(){const ys=ST[s.st].y,D={},T={};for(const x of S)for(const y of ys)if(x.m[y]){const d=Math.floor(x.y/10)*10;(D[d]??={})[y]=(D[d][y]||0)+1;T[y]=(T[y]||0)+1}
+ const R=ranking(),sh=(d,y)=>100*(D[d][y]||0)/T[y],ds=Object.keys(D),mx=Math.max(...ds.flatMap(d=>ys.map(y=>sh(d,y))));
+ return `<h2>Z których lat są piosenki</h2><p class="note">Słupek to udział utworów z danej dekady w jednym topie. Obok nazwy średnia ze wszystkich topów w tej zakładce.</p><div class="dec">${ds.map(d=>{const b=R.find(r=>Math.floor(r.s.y/10)*10===+d);return `<section><h3>Lata ${d<2000?d%100+'.':d+'–'+(+d+9)}<span>${(ys.reduce((a,y)=>a+sh(d,y),0)/ys.length).toLocaleString('pl-PL',{maximumFractionDigits:1})}%</span></h3><div class="bars">${ys.map(y=>`<i style="height:${100*sh(d,y)/mx}%" title="${y}: ${Math.round(sh(d,y))}% (${utw(D[d][y]||0)})"></i>`).join('')}</div><div class="ax"><span>${ys[0]}</span><span>${ys.at(-1)}</span></div>${b?`<button class="lnk" data-pick="${b.s.id}">Najwyżej: ${esc(b.s.t)}, ${esc(b.s.a)}</button>`:''}</section>`}).join('')}</div>`}};
+const btns=(o,cur,id)=>Object.entries(o).map(([k,n])=>`<button data-set="${id}" data-val="${k}" aria-pressed="${k===cur}">${n.n||n}</button>`).join('');
+function show(){$('st').innerHTML=btns(ST,s.st,'st');$('vw').innerHTML=btns(VW,s.v,'v');$('main').innerHTML=V[s.v]()}
+const top_=()=>{const y=$('main').getBoundingClientRect().top+scrollY-document.querySelector('nav').offsetHeight;if(scrollY>y)scrollTo({top:y,behavior:'instant'})};
+const hash=h=>{if(location.hash.slice(1)!==h)location.hash=h};
+function pick(id){hero(id);$('res').hidden=true;$('q').blur();hash('utwor-'+id);$('song').scrollIntoView({block:'nearest'})}
+function route(){const h=location.hash.slice(1),u=h.match(/^utwor-(\d+)$/);if(u&&by.has(+u[1])){if(s.song!==+u[1])hero(+u[1]);return}
+ for(const k in SLUG)for(const v in VW)if(h===`${SLUG[k]}-${v}`&&(s.st!==k||s.v!==v)){s.st=k;s.v=v;s.n=100;show()}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.set){const f=document.activeElement===b;s[d.set]=d.val;s.n=100;show();if(f)document.querySelector(`[data-set="${d.set}"][data-val="${d.val}"]`)?.focus({preventScroll:true});if(d.set==='st'||d.set==='v'){hash(`${SLUG[s.st]}-${s.v}`);top_()}}
+ else if(d.pick)pick(+d.pick);
+ else if(d.song){const li=b.parentNode,o=li.querySelector('.card');if(o)o.remove();else{li.insertAdjacentHTML('beforeend',`<div class="card">${card(by.get(+d.song))}</div>`);watch(li)}b.setAttribute('aria-expanded',!o)}
+ else if('art'in d){const l=b.nextElementSibling;l.hidden=!l.hidden;b.setAttribute('aria-expanded',!l.hidden)}
+ else if(d.ed){const ys=ST[s.st].y;s.ed[s.st]=ys[ys.indexOf(s.ed[s.st])+ +d.ed];show()}
+ else if(b.id==='more'){s.n+=200;show()}else if(b.id==='more-res')search(true)});
+document.addEventListener('change',e=>{if(e.target.id==='ed'){s.ed[s.st]=+e.target.value;show()}if(e.target.id==='jump'){const n=parseInt(e.target.value),y=s.ed[s.st],x=S.find(x=>x.m[y]===n),li=x&&$('s'+x.id);document.querySelector('.hit')?.classList.remove('hit');if(li){li.classList.add('hit');li.scrollIntoView({block:'start'})}else e.target.value=''}});
+$('q').addEventListener('input',()=>search());$('q').addEventListener('focus',()=>{if($('q').value)search()});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')$('res').querySelector('[data-pick]')?.click();if(e.key==='Escape')$('res').hidden=true});
+addEventListener('hashchange',route);
+const start=d=>{s={...s0,...d};show();hero(by.has(s.song)?s.song:ranking()[0]?.s.id??S[0].id);if(s.q){$('q').value=s.q}route()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>s);hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script></body></html>

@@ -21,6 +21,7 @@ Wymagane: Python 3.14, PostgreSQL 18.
 | `python -m src.scraper.radio357_json --proba` | Pokazuje zmiany bez zapisu do bazy |
 | `python -m src.scraper.radio357_json` | Pobiera dane i aktualizuje bazę |
 | `python -m src.scraper.trojka_import` | Wczytuje 27 edycji Trójki |
+| `python -m src.strona.buduj` | Buduje stronę dla rodziny do `build/index.html` |
 | `python -m pytest` | Testy, na osobnej bazie tymczasowej |
 
 ## Status

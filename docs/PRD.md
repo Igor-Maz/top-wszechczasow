@@ -1,6 +1,6 @@
 # PRD: Top Wszech Czasów Dashboard
 
-Wersja 1.3, 27.12.2026. Status: **zaakceptowany kierunek, poprawki autora naniesione**. Rozwija opis z `Top Wszechczasów dashboard.docx`; przy różnicach obowiązuje ten dokument.
+Wersja 1.4, 27.12.2026. Status: **zaakceptowany kierunek, poprawki autora naniesione**. Rozwija opis z `Top Wszechczasów dashboard.docx`; przy różnicach obowiązuje ten dokument.
 
 ## 1. Cel
 Podczas słuchania Topu Radia 357 za 2026 rok (emisja 1-3.01.2027) słuchacz w kilka sekund sprawdza, jak utwór, wykonawca lub dekada wypadały w pięciu poprzednich edycjach.
@@ -43,7 +43,7 @@ Strona jest niezależna od Power BI: powstaje w kodzie i czyta dane prosto z baz
 
 - Każda edycja ma komplet miejsc. Powtórzone miejsca w 1983 i 2001-2006 to prawdziwe remisy.
 - 1983 to top 85 z remisami (132 utwory).
-- Od 2021 w topie nie ma polskich utworów, a w Trójce były. W zestawieniu łącznym zbierają punkty tylko z Trójki; strona musi to jasno napisać i dać filtr. Polscy wykonawcy mają w bazie `kraj = 'Polska'`.
+- Od 2021 w topie nie ma piosenek po polsku, a w Trójce były. W zestawieniu łącznym zbierają punkty tylko z Trójki; strona musi to jasno napisać i dać filtr. Polscy wykonawcy mają w bazie `kraj = 'Polska'`.
 
 ### Docelowo trzy zakładki
 **Radio 357**, **Trójka** i **Łącznie**, każda z tymi samymi widokami. Do środy powstaje na pewno pierwsza; miejsce na pozostałe przewidujemy od razu.
@@ -54,10 +54,19 @@ Strona jest niezależna od Power BI: powstaje w kodzie i czyta dane prosto z baz
 - Różne nagrania to różne utwory, np. „Layla" Derek And The Dominos i „Layla (Unplugged)" Erica Claptona.
 - Wyszukiwarka pomija nawiasy, wielkość liter i polskie znaki.
 
-### Punktacja łączna: procent listy
-**Punkty = 100 × (długość listy + 1 - miejsce) / długość listy.** Pierwsze miejsce daje 100 punktów na każdej liście, ostatnie prawie zero.
+### Punktacja łączna: dwa widoki
+Zasada: to samo miejsce daje tyle samo punktów na każdej liście, niezależnie od jej długości.
 
-Znana wada: 100. miejsce w 357 daje 72 punkty, a w Trójce 1, więc pięć edycji 357 zbiera 39% wszystkich punktów. W praktyce ranking prawie się nie zmienia: względem wariantu „wspólne top 100" pierwsza czwórka jest ta sama, a w pierwszej setce powtarza się 95 utworów. Dlatego wybieramy wzór autora.
+| Widok | Punkty za miejsce | Co premiuje |
+|---|---|---|
+| **Najwyżej oceniane** (domyślny) | `101 - miejsce`, poniżej setki 0 | Wysokie miejsca |
+| **Stale obecne** (przełącznik) | `358 - miejsce` | Liczbę edycji, w których utwór był na liście |
+
+- W „Stale obecne" między 1. a 100. miejscem jest tylko 28% różnicy, więc o wyniku decyduje głównie obecność (korelacja z liczbą edycji 0,99).
+- Miejsca 101-357 znamy w komplecie tylko dla Radia 357. W „Najwyżej oceniane" widać je w historii utworu, ale nie dają punktów.
+- Zakładka Radio 357 używa `358 - miejsce`, zakładka Trójka `101 - miejsce`, także dla roku 1983 z 85 miejscami.
+- Odrzucone: procent długości listy, bo setne miejsce dawało 72 punkty w 357, a w Trójce 1.
+- Archiwum LPMN ma dłuższe listy dla lat 2008-2017. Możliwe wzbogacenie historii utworów, bez wpływu na punkty.
 
 ## 5. Zasady danych
 | Temat | Zasada |

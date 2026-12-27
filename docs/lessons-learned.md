@@ -34,3 +34,10 @@ Notatki robocze do retro (etap 5).
 - **Drugie źródło jako kontrola.** Dwa niezależne zestawienia zgadzają się w 98% wpisów, a różnice da się wyjaśnić.
 - **Porównanie dwóch baz wykryło stary błąd kodowania** („TrĂłjkowy") z pierwszego wczytania `schema.sql`. Pliki SQL ustawiają teraz UTF-8 same.
 - **Zastrzeżenie Claude do punktacji było słuszne w teorii, mało ważne w praktyce.** Policzenie obu wariantów rozstrzygnęło sprawę szybciej niż dyskusja.
+
+## 2026-12-27: punktacja i pierwsza wersja strony
+
+- **Zastrzeżenia trzeba stawiać wyraźnie i nie wycofywać ich bez nowych danych.** Claude dwa razy ustąpił przy punktacji, choć miał rację co do wady wzoru. Autor musiał sam o to upomnieć.
+- **Konkretny przykład przekonuje szybciej niż wzór:** „Light My Fire" (najlepiej 32. miejsce) przed „Again" (3. miejsce).
+- **Dwa uczciwe kryteria zamiast jednego kompromisu:** przełącznik „Najwyżej oceniane" / „Stale obecne" to pomysł autora.
+- **Strona sprawdzona osobnym SQL-em:** liczba utworów, suma punktów i kolejność zgodne we wszystkich rankingach i edycjach.
