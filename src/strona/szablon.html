@@ -19,12 +19,13 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 .band{background:var(--a);color:#161416;padding-block:18px 22px}
 .band .w{display:grid;gap:12px}
 h1{font-size:clamp(46px,8vw,84px);letter-spacing:-.01em}
-.find{position:relative}
+.find{position:relative;display:flex;gap:10px;align-items:center}
+#info{flex:none;width:44px;height:44px;border:2px solid #161416;border-radius:50%;background:none;color:#161416;padding:0;font:italic 700 24px/1 Georgia,serif;cursor:pointer}#info:focus-visible{outline:3px solid #161416;outline-offset:3px}@media(hover:hover){#info:hover{background:#161416;color:var(--a)}}
 #home{all:unset;cursor:pointer}#home:focus-visible{outline:3px solid #161416;outline-offset:4px}
 /* Po przewinięciu do listy logo i wyszukiwarka zostają na górze w małej wersji (60 px) */
 .mini>.w{position:fixed;z-index:3;inset:0 0 auto;height:60px;max-width:none;background:var(--a);grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
 .mini h1{font-size:25px;white-space:nowrap}.mini #q{height:42px;font-size:16px;padding:0 12px;border-radius:10px}.mini .find{position:static}.mini #res{inset:60px 12px auto;max-width:640px;margin-left:auto}
-#q{width:100%;height:56px;border:0;border-radius:12px;padding:0 18px;background:#161416;color:var(--ink);font-size:19px}
+#q{flex:1;min-width:0;width:100%;height:56px;border:0;border-radius:12px;padding:0 18px;background:#161416;color:var(--ink);font-size:19px}
 #q::placeholder{color:#cfc5c2}
 #res{position:absolute;z-index:5;inset:62px 0 auto;background:var(--pan);color:var(--ink);border-radius:12px;box-shadow:0 14px 40px #000a;max-height:70vh;overflow:auto}
 #res .li{padding-inline:16px}#res p{margin:0;padding:16px;color:var(--soft)}
@@ -87,7 +88,8 @@ li{scroll-margin-top:150px}li.hit{outline:2px solid var(--a);border-radius:10px}
 .ax{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
 .dec .lnk{border:0;background:none;padding:10px 0;min-height:44px;text-align:left;text-decoration:underline;text-underline-offset:3px}
 #back{position:fixed;z-index:4;bottom:18px;left:50%;transform:translateX(-50%);height:50px;border:0;border-radius:25px;padding:0 24px;background:var(--a);color:#161416;font-weight:700;box-shadow:0 6px 24px #000a}
-footer{background:var(--pan);padding-block:26px;font-size:15px;color:var(--soft)}footer p{max-width:75ch;margin:0 0 10px}
+footer{background:var(--pan);padding-block:26px;font-size:15px;color:var(--soft)}footer p{max-width:75ch;margin:0 0 10px}footer h3,.leg h3{font-size:19px;margin:16px 0 2px;color:var(--ink)}footer a,.leg a{color:var(--a)}
+.leg{padding:0 20px 20px}#pop .leg p{margin:0 0 8px;font-size:16px;line-height:1.45}
 @media(max-width:899px){.lists{max-width:680px;margin:auto}
 /* Pasek jest stale przypięty i kurczy się razem z przewijaniem ze 152 do 60 px. Najpierw maleje logo, potem wyszukiwarka wjeżdża obok */
 .band{--g:max(16px,3vw);height:152px;padding:0}
@@ -107,16 +109,18 @@ nav{padding-top:8px}#st button{min-height:44px}.tabs{padding:4px 0 6px}}
 </style></head><body data-st="r">
 <header class="band"><div class="w"><h1><button id="home" aria-label="Top Wszech Czasów, strona główna">Top Wszech Czasów</button></h1>
 <div class="find"><input id="q" type="search" placeholder="Wpisz tytuł lub wykonawcę" aria-label="Szukaj piosenki lub wykonawcy" autocomplete="off" enterkeyhint="search">
-<div id="res" aria-live="polite" hidden></div></div></div></header>
+<button id="info" aria-label="O stronie: zasady, źródła i kontakt" title="O stronie">i</button><div id="res" aria-live="polite" hidden></div></div></div></header>
 <div class="cols"><section id="song" aria-label="Wybrany utwór"></section>
 <div class="lists"><nav><div class="dial" aria-hidden="true"><i></i></div><div id="st" role="group" aria-label="Zakres"></div><div class="tabs" id="vw" role="group" aria-label="Widok"></div><h2 id="ttl"></h2></nav>
 <main id="main"></main></div></div>
 <dialog id="pop" aria-labelledby="pop-h"></dialog>
 <button id="back" hidden>Wróć do listy</button>
-<footer><div class="w">
-<p>Miejsca Radia 357 pochodzą z publicznych wyników na radio357.pl. Miejsca Trójki: archiwum lpmn.pl (1983-2017) i artykuły Trójki (2018-2019). Z Trójki znamy pierwszą setkę, a z 1983 roku 85 miejsc.</p>
-<p>Rok oznacza rok, za który jest top. Punkty to umowna miara tej strony, nie liczba głosów.</p>
-<p>Prywatny, nieoficjalny projekt miłośnika obu topów, niezwiązany z żadną z rozgłośni.</p></div></footer>
+<footer><div class="w" id="legenda">
+<h3>Skąd są miejsca</h3><p>Radio 357: publiczne wyniki na radio357.pl. Trójka: archiwum lpmn.pl (1983-2017) i artykuły Trójki (2018-2019). Z Trójki znamy pierwszą setkę, a z 1983 roku 85 miejsc.</p>
+<h3>Co oznacza rok</h3><p>Rok, za który jest top, a nie rok emisji. 5. Top Radia 357 za 2025 radio nadało 1 stycznia 2026.</p>
+<h3>Jak liczymy punkty</h3><p>Z miejsca na liście, to nie jest liczba głosów. W Radiu 357 pierwsze miejsce daje 357 punktów, a ostatnie 1. W Trójce pierwsze daje 100, a setne 1.</p><p>W zakładce Łącznie „Najwyżej oceniane” nagradza wysokie miejsca: od 100 punktów do 1, poniżej setki 0. „Stale obecne” nagradza obecność w wielu topach: 357 punktów za pierwsze miejsce i o 1 mniej za każde kolejne.</p>
+<h3>O projekcie</h3><p>Prywatny, nieoficjalny projekt miłośnika obu topów, niezwiązany z żadną z rozgłośni.</p>
+<h3>Autor i kontakt</h3><p>Igor Mazgaj<br><a href="mailto:igor.mazgaj@gmail.com">igor.mazgaj@gmail.com</a></p></div></footer>
 <script type="application/json" id="dane">__DANE__</script>
 <script>
 {
@@ -235,6 +239,7 @@ function route(){const h=location.hash.slice(1),u=h.match(/^utwor-(\d+)$/);if(u&
 function popup(d,y,all){const L=S.filter(x=>x.m[y]&&dec(x)===d).sort((a,b)=>a.m[y]-b.m[y]);if(!L.length)return;const P=$('pop'),n=S.filter(x=>x.m[y]).length;
  P.innerHTML=`<header><div><h2 id="pop-h">${dn(d)}</h2><p>${edn(y)}: ${utw(L.length)}, ${Math.round(100*L.length/n)}% listy</p></div><button class="btn" id="pop-x">Zamknij</button></header><ol>${(all?L:L.slice(0,10)).map(x=>`<li><button class="li" data-pick="${x.id}"><span class="n">${x.m[y]}</span><span><b>${esc(x.t)}</b><small><em>${esc(x.a)}</em>, ${x.y}</small></span></button></li>`).join('')}</ol>${!all&&L.length>10?`<button class="btn" id="more-pop" data-d="${d}" data-y="${y}">Pokaż wszystkie: ${L.length}</button>`:''}`;
  if(!P.open){P.showModal();P.scrollTop=0}}
+function info(){const P=$('pop');$('res').hidden=true;P.innerHTML=`<header><h2 id="pop-h">O stronie</h2><button class="btn" id="pop-x">Zamknij</button></header><div class="leg">${$('legenda').innerHTML}</div>`;P.showModal();P.scrollTop=0}
 $('pop').addEventListener('click',e=>{if(e.target===$('pop'))$('pop').close()});
 document.addEventListener('click',e=>{if(e.target.closest('#pop'))return;const box=e.target.closest('.bars');document.querySelectorAll('.bars span').forEach(x=>x.remove());document.querySelector('.bars .on')?.classList.remove('on');if(!box)return;
  const mid=i=>{const q=i.getBoundingClientRect();return q.left+q.width/2},bar=[...box.querySelectorAll('i')].reduce((a,i)=>Math.abs(mid(i)-e.clientX)<Math.abs(mid(a)-e.clientX)?i:a);
@@ -248,7 +253,7 @@ document.addEventListener('click',e=>{const dot=e.target.closest('svg[data-id]')
  else if(b.id==='back'){b.hidden=true;scrollTo({top:was,behavior:'instant'})}
  else if('art'in d){const l=b.nextElementSibling;l.hidden=!l.hidden;b.setAttribute('aria-expanded',!l.hidden)}
  else if(d.ed){const ys=ST[s.st].y;s.ed[s.st]=ys[ys.indexOf(s.ed[s.st])+ +d.ed];show()}
- else if(b.id==='more'){s.n+=200;show()}else if(b.id==='more-res')search(true);else if(d.go)goTo(+d.go);else if('rank'in d)goRank();else if(b.id==='home')home();else if(b.id==='pop-x')$('pop').close();else if(b.id==='more-pop')popup(+d.d,+d.y,true)});
+ else if(b.id==='more'){s.n+=200;show()}else if(b.id==='more-res')search(true);else if(d.go)goTo(+d.go);else if('rank'in d)goRank();else if(b.id==='home')home();else if(b.id==='info')info();else if(b.id==='pop-x')$('pop').close();else if(b.id==='more-pop')popup(+d.d,+d.y,true)});
 document.addEventListener('change',e=>{if(e.target.id==='ed'){s.ed[s.st]=+e.target.value;show()}if(e.target.id==='jump'){const n=parseInt(e.target.value),y=s.ed[s.st],x=S.find(x=>x.m[y]===n),li=x&&$('s'+x.id);document.querySelector('.hit')?.classList.remove('hit');if(li){li.classList.add('hit');center(x.id)}else e.target.value=''}});
 $('q').addEventListener('input',()=>search());$('q').addEventListener('focus',()=>{if($('q').value)search()});
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter')$('res').querySelector('[data-pick]')?.click();if(e.key==='Escape')$('res').hidden=true});

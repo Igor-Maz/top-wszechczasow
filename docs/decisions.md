@@ -20,3 +20,4 @@ Dziennik ważnych decyzji: co wybraliśmy, dlaczego i co odpadło. Szczegółowe
 | D14 | 2026-12-27 | Strona główna to edycja za 2025 | Najczęstsze pytanie podczas audycji: jak było rok temu | Start od rankingu |
 | D15 | 2026-12-27 | Nieaktualne pliki trafiają do `archiwum/` | Autor nie chce trwałego usuwania | Kasowanie |
 | D16 | 2026-12-27 | Wersja 1.0 bez PDF-a | Strona działa na telefonie, więc zapas nie jest dziś potrzebny | PDF w wersji 1.0 |
+| D17 | 2026-12-27 | Przycisk „i" obok wyszukiwarki otwiera zasady, źródła i kontakt do autora | Stopka jest pod długą listą i prawie nikt do niej nie dotrze | Sama stopka |
