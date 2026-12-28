@@ -60,5 +60,7 @@ Dziennik ważnych decyzji: co wybraliśmy, dlaczego i co odpadło. Szczegółowe
 | D54 | 2026-12-28 | Do końca 1.01 link pokazuje 5. Top. Pierwsze miejsca za 2026 wchodzą w nocy z 1 na 2.01 albo 2.01 rano, potem partiami po 10-50 | Mniejsze ryzyko; pierwszego dnia ćwiczymy lokalnie. Niedzielny rytm zależy od zainteresowania | Aktualizacja od pierwszej godziny |
 | D55 | 2026-12-28 | Strona 1.1 dostaje poprawki testerów pod tym samym linkiem, a 1.2 ma osobny szkic | Testerzy widzą zmiany bez nowego linku | Zamrożenie strony 1.1 |
 | D56 | 2026-12-28 | Strażnik to wyjątek: tylko przy ryzyku dla prawdziwej bazy, haseł lub dostępu albo przy dużej wersji z nowym mechanizmem, zawsze po zgodzie autora | Projekt hobbystyczny, bez cudzych danych; kontrola kosztuje czas i tokeny | Strażnik przed każdym pushem i po każdej zmianie w danych |
-| D57 | 2026-12-28 | Od 1.2 strona nazywa się „Top Topów Wszech Czasów" | Własna nazwa, mniej udaje oficjalną audycję | „Top Wszech Czasów", „3top57" |
+| D57 | 2026-12-28 | Strona nazywa się „Top Topów Wszech Czasów" | Własna nazwa, mniej udaje oficjalną audycję | „Top Wszech Czasów", „3top57" |
 | D58 | 2026-12-28 | Lata na wykresie to dwie cyfry: 83, 94 i dalej równo co 2 lata, na telefonie co 3 | Więcej lat w równym rytmie, bez nachodzenia napisów | Pełne lata w nierównych odstępach |
+| D59 | 2026-12-28 | Nazwisko i e-mail autora pokazuje dopiero przycisk „Pokaż dane"; w kodzie strony nie ma ich otwartym tekstem | Odsiewa najprostsze boty, a kontakt dla rekruterów zostaje | Otwarty adres; formularz, bo artefakt blokuje wysyłkę |
+| D60 | 2026-12-28 | Strona 1.1 dostaje też nazwę, oś lat i „Pokaż dane". Tryb na żywo zostaje tylko w szkicu 1.2 | Testerzy widzą to samo, co wejdzie na Top | Osobny wygląd 1.1 i 1.2 |
