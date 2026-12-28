@@ -28,3 +28,5 @@
 | **Korekty** | Pliki `db/korekty/*.csv` ze sprawdzonymi krajami i albumami; poprawki wpisuje się tam, a nie w bazie |
 | **Oś edycji** | Wszystkie topy obu radiów po kolei, 1983-2025; 2021 sąsiaduje z 2019 |
 | **Międzynarodowe** | Duety wykonawców z różnych krajów; w rankingu krajów stoją na końcu bez miejsca |
+| **Motyw** | Jasne albo ciemne tło strony, wybierane przyciskiem w nagłówku |
+| **Ever-present, Top rated** | Angielskie nazwy rankingów „Stale obecne" i „Najwyżej oceniane" |

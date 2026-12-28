@@ -24,3 +24,17 @@ def test_szablon_ma_jedno_miejsce_na_dane():
     assert buduj.zloz(buduj.SZABLON.read_text(encoding="utf-8"), [])
     with pytest.raises(ValueError):
         buduj.zloz("brak", [])
+
+
+def test_kazdy_kraj_ma_nazwe_angielska():
+    """Nowy kraj w korektach bez tłumaczenia pokazałby się po polsku w wersji angielskiej."""
+    import csv
+    import re
+    from pathlib import Path
+
+    szablon = Path("src/strona/szablon.html").read_text(encoding="utf-8")
+    mapa = re.search(r"KRAJE_EN=\{(.*?)\}", szablon).group(1)
+    znane = set(re.findall(r"'([^']+)':'", mapa))
+    with open("db/korekty/kraje.csv", encoding="utf-8-sig", newline="") as f:
+        kraje = {w["kraj"] for w in csv.DictReader(f, delimiter=";") if w["kraj"]}
+    assert kraje <= znane

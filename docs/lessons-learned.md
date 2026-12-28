@@ -95,3 +95,5 @@ Dotyczy tylko wersji 1.0.
 - **Ten sam album ma kilka pisowni.** „Love over Gold" i „Love Over Gold" albo dwa rodzaje apostrofu rozbiłyby jedną płytę na dwie. Z drugiej strony „Live" to dwie różne płyty, TSA i Lombardu, więc sam tytuł nie wystarcza.
 - **Excel tylko z wątpliwościami działa.** 94 pozycje do przejrzenia zamiast 973, z czego 4 do zmiany.
 - **Podświetlenie samego przycisku nie wystarcza.** Przewodnik ma dwie warstwy: co kliknąć i na co patrzeć. Bez jasnego wykresu lub listy dymek opisywał coś, czego nie było widać.
+- **Przewodnik gubił krok na telefonie.** Wykres powstawał dopiero po wyświetleniu karty, więc czasem nie było jeszcze kropki do kliknięcia. Teraz karta rysuje wykres od razu, a przewodnik czeka na brakujący element. Wniosek: test musi liczyć kroki, a nie tylko dojść do końca.
+- **Kolor dobry na czarnym bywa nieczytelny na białym.** Kontrast trzeba policzyć, a nie ocenić na oko.
