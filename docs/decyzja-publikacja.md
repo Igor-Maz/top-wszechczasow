@@ -1,0 +1,72 @@
+# Do decyzji: własna strona internetowa
+
+Stan na 28.12.2026. **Nic nie jest przesądzone i nic tu nie wstrzymuje prac nad 1.2.** Skrypt wysyłki jest gotowy, ale nieużywany.
+
+## W skrócie
+- Na 6. Top wystarczy obecny link do artefaktu: jest publiczny i otwiera się bez logowania.
+- Własna strona ma sens, gdy chcesz ładny adres, statystyki odwiedzin albo wysłać link do Radia 357.
+- Jeśli własna strona, to **Cloudflare Pages**, 0 zł. Hostinger nic tu nie dodaje.
+
+## Opcje
+| | Co zyskujesz | Co tracisz | Koszt |
+|---|---|---|---|
+| **0. Zostaje artefakt Claude** | Działa dziś, zero pracy; Claude aktualizuje go w rozmowie | Długi, przypadkowy adres; nie widzę stąd liczby wejść | 0 zł |
+| **1. Cloudflare Pages** (polecam) | Ruch bez limitu, statystyki, wysyłka jednym poleceniem | Nowe konto; nazwy `*.pages.dev` nie da się potem zmienić | 0 zł |
+| **2. GitHub Pages** | Konto i repo już są; 100 GB miesięcznie, czyli ok. 588 tys. wejść | Nie znalazłem wbudowanych statystyk | 0 zł |
+| **3. Netlify** | Prosty start, przeciągasz plik | 300 kredytów miesięcznie, publikacja kosztuje 15. Po ok. 20 publikacjach strona się wyłącza | 0 zł |
+| **4. Hostinger** | Miejsce na większe projekty: WordPress, baza, sklep | Płacisz za coś, czego jeden plik nie używa | 11,99 zł/mies., ale 575,52 zł z góry za 48 mies.; potem 41,99 zł/mies. |
+
+**Skąd różnica w cenie?** Nasza strona to jeden gotowy plik. Darmowe usługi tylko go podają dalej. Hostinger wynajmuje serwer, na którym mogą działać programy i bazy danych. Przydałby się, gdyby strona miała konta użytkowników lub sklep.
+
+## Dwa scenariusze
+| | Kilka osób | Radio 357 udostępnia link |
+|---|---|---|
+| Artefakt | Wystarczy | Powinien działać, ale limitów nie sprawdziłem, a adres wygląda obco |
+| Cloudflare | Wystarczy | Najbezpieczniej: ruch bez limitu |
+
+Żaden hosting nie sprawi, że ludzie sami trafią na stronę. Przyjdą z linku, który ktoś udostępni.
+
+## Statystyki i prywatność
+Cloudflare pisze, że jego statystyki nie używają cookies ani localStorage. Jeden niezależny tekst (ctrl.blog, starszy) twierdził inaczej. Przed włączeniem sprawdzimy to na naszej stronie i dopiszemy zdanie w „O stronie".
+
+Pod publicznym adresem każdy, także boty, zobaczy Twoje nazwisko i e-mail. Tak jest już dziś w artefakcie. Można założyć osobny adres do kontaktu.
+
+## Nazwa
+Nazwę wybierasz Ty przy zakładaniu projektu. Jak przy mailu: kto pierwszy, ten lepszy. Dostępności nie sprawdziłem.
+
+| Pomysł | Za | Przeciw |
+|---|---|---|
+| `topwszechczasow` | Od razu wiadomo, o co chodzi | To nazwa audycji, więc wygląda na oficjalną |
+| `3top57` | Krótka, sprytna, łączy Trójkę i 357 | „357" i „3" sugerują związek z radiem; trudno podyktować |
+| `toptopow` | Własna, jest już w tekście „O stronie" (top topów) | Bez wyjaśnienia nie mówi o radiu |
+| `historiatopu` | Mówi, co jest w środku | Mniej charakteru |
+| `ktorebylo` | Pytanie, które zadaje słuchacz: „które było rok temu?" | Trzeba dopowiedzieć, czego dotyczy |
+
+**Polecam `toptopow`** jako adres, a „Top Wszech Czasów" zostawić w opisie strony.
+
+**Czy wolno używać „Top Wszech Czasów"?** Nie wiem i nie jestem prawnikiem. Szybkie szukanie nie pokazało informacji o zastrzeżeniu, ale to nie dowód. Co obniża ryzyko:
+1. Wyszukać nazwę w bazie znaków towarowych Urzędu Patentowego RP.
+2. Nie używać logo stacji. Dopisek „nieoficjalna" już jest.
+3. Nie zarabiać na stronie.
+4. Przed szerszym udostępnieniem zapytać Radio 357. To i tak dobry pretekst, żeby pokazać im stronę.
+
+## Co trzeba zrobić, jeśli powiesz „tak"
+| Krok | Kto |
+|---|---|
+| 1. Konto na cloudflare.com | Ty |
+| 2. Wybór nazwy; potem nie da się jej zmienić bez zakładania projektu od nowa | Ty |
+| 3. Logowanie: `npx wrangler@4.177.0 login` | Ty |
+| 4. Utworzenie projektu i próbna wysyłka | Claude, po Twojej zgodzie |
+| 5. Statystyki i zdanie o nich na stronie | Razem |
+| 6. Test na telefonie, dopisek z nowym adresem w artefakcie | Ty, potem Claude |
+
+## Pytania do Ciebie, bez pośpiechu
+1. Czy własny adres jest potrzebny przed Topem, czy może poczekać do stycznia?
+2. Która nazwa?
+3. Czy chcesz pokazać stronę Radiu 357?
+
+## Źródła
+- Cloudflare: [limity](https://developers.cloudflare.com/pages/platform/limits/), [ruch](https://developers.cloudflare.com/pages/functions/pricing/), [stały adres](https://developers.cloudflare.com/pages/platform/known-issues/), [statystyki](https://www.cloudflare.com/web-analytics/)
+- [GitHub Pages: limity](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
+- [Netlify: cennik](https://www.netlify.com/pricing/)
+- [Hostinger: cennik](https://www.hostinger.com/pl/hosting-www), ceny z 28.12.2026

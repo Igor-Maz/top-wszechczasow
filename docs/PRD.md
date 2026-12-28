@@ -101,11 +101,11 @@ Plan: Wikidata, potem iTunes, potem propozycja Claude dla reszty. Autor dostał 
 |---|---|
 | 1. Poprawki testerów: rok 2020 w oknie „O stronie", kolory zmian miejsc, czerwony 1983, podgląd linku | Gotowe |
 | 2. Stały test klikania w przeglądarce | Gotowe |
-| 3. Publiczny adres: Cloudflare Pages, zapas na GitHub Pages | Skrypt gotowy, czeka na konto autora; pierwsza publikacja jeszcze nie sprawdzona |
+| 3. Własna strona internetowa | Do decyzji autora: [decyzja-publikacja.md](decyzja-publikacja.md). Skrypt gotowy, wysyłka niesprawdzona |
 | 4. 6. Top na żywo, każda lista zatwierdzana przez autora | Gotowe, próba na wątku o 5. Topie |
 | 5. „Jeszcze nie zabrzmiały", przydatne od ostatnich 50 miejsc | Gotowe |
 
-**Wersję zamykają kroki 1-3.**
+Kroki 1-2 są od 28.12 na stronie 1.1. **Wersję zamyka przyjęcie szkicu 1.2 przez autora**, krok 3 jej nie wstrzymuje.
 
 ### 6. Top na żywo
 ```
@@ -113,6 +113,7 @@ forum LP3 (co 15 min) ─┐
 wyniki radia (JSON)  ──┼─► do_akceptacji.csv ─► autor ─► zatwierdzone.csv ─► budowa ─► publikacja
 wklejona lista       ──┘
 ```
+- **Rytm (D54):** do końca 1.01 link pokazuje 5. Top, a tryb na żywo ćwiczymy lokalnie. Od nocy z 1 na 2.01 lub 2.01 rano partie po 10-50 miejsc, każda po akceptacji autora. W sobotę wieczorem decyzja, czy w niedzielę aktualizować częściej.
 - Strona startowa zostaje na topie za 2025, a przycisk „Na żywo" prowadzi do 2026.
 - Na żywo działają lista edycji, nowości, powroty, skoki, wykres i „W innych latach". Rankingi, Dekady i trzy ostatnie lata na karcie liczą się bez 2026.
 - Utwór spoza bazy ma kartę bez albumu, a rok tylko wtedy, gdy autor go wpisał.
@@ -190,7 +191,7 @@ Publiczny JSON strony wyników → import w Pythonie → PostgreSQL → strona, 
 | Identyfikator utworu z radia jako klucz w `dim_songs` | Różne utwory mogą mieć ten sam tytuł, np. „One" U2 i Metalliki | Klucz wykonawca + tytuł: psuje się przy zmianie pisowni |
 | Dekada liczona w bazie | Jedna definicja dla obu wersji raportu | Liczenie osobno w Power BI i na stronie: ryzyko różnic |
 | PBIP zamiast PBIX | Model i miary są tekstem w Gicie | PBIX: jeden plik, ale bez czytelnej historii zmian |
-| Strona na zwykłym hostingu (do 1.1: artefakt Claude) | Publiczny adres bez logowania i statystyki (D48) | Zostać przy artefakcie: bez częstych aktualizacji ze skryptu |
+| Strona jako artefakt; własny hosting do decyzji | Działa na telefonie bez instalacji i logowania | Własna strona: ładny adres i statystyki, ale nowe konto |
 
 ## 7. Kryteria ukończenia
 **Dane**
@@ -211,7 +212,7 @@ Publiczny JSON strony wyników → import w Pythonie → PostgreSQL → strona, 
 ## 8. Co dalej
 | Kiedy | Claude | Autor |
 |---|---|---|
-| Do 31.12 | Wersja 1.2: poprawki, publikacja, tryb na żywo | Konto Cloudflare, nazwa adresu, statystyki, test na telefonie |
+| Do 31.12 | Wersja 1.2: poprawki i tryb na żywo | Obejrzenie 1.1 i szkicu 1.2 na telefonie |
 | 1-3.01 | Pomoc przy skrypcie | Link do wątku na forum, akceptacja list |
 | Po 3.01, 22:00 | Import edycji za 2026 i odświeżenie strony | Sprawdzenie wyników |
 | Styczeń | Model i miary Power BI | Układ raportu Power BI |

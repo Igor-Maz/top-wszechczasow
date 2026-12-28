@@ -120,3 +120,4 @@ Pierwsza kontrola strażnika: bez sekretów, 29 z 29 testów, rankingi zgodne z 
 - **Prośba testera bywa w połowie zrobiona.** Strzałki już były, brakowało koloru.
 - **Strażnik obszedł kontrolę drogą, którą opisało README.** Ręczna poprawka w `zatwierdzone.csv` nie była sprawdzana. Wniosek: kontrola ma obejmować cały wynik, a nie tylko nowe wiersze.
 - **Na forum piszą też inni.** Czyjaś lista ulubionych wyglądała jak pewne miejsca. Teraz pewne są tylko wiersze w formacie wątku.
+- **Zgoda na plan nie znaczy „zbuduj wszystko naraz".** Po akceptacji Claude zrobił cztery kroki jednym ciągiem i autor stracił wątek. „Zastanówmy się nad publikacją" potraktował jak decyzję. Wniosek: podsumowanie własnymi słowami autora przed budową, jeden etap, coś do obejrzenia, stop.
