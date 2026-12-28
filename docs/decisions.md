@@ -13,7 +13,7 @@ Dziennik ważnych decyzji: co wybraliśmy, dlaczego i co odpadło. Szczegółowe
 | D07 | 2026-12-27 | Trójka z archiwum lpmn.pl i strony Trójki, Wikipedia tylko do kontroli | Archiwum nie ma luk i podaje rok oraz album | Wikipedia jako główne źródło |
 | D08 | 2026-12-27 | To samo miejsce daje tyle samo punktów na każdej liście | Setne miejsce nie jest gorsze przez to, że lista jest krótsza | Punkty jako procent długości listy |
 | D09 | 2026-12-27 | Łącznie ma dwa widoki: „Najwyżej oceniane" (domyślny) i „Stale obecne" | Skala 100 premiuje miejsca, skala 357 obecność | Jeden kompromisowy wzór |
-| D10 | 2026-12-27 | Strona dla rodziny jako jeden plik HTML udostępniany linkiem | Działa na telefonie bez instalacji i hostingu | .exe, załącznik HTML |
+| D10 | 2026-12-27 | Strona dla rodziny jako jeden plik HTML udostępniany linkiem (hosting: patrz D48) | Działa na telefonie bez instalacji i hostingu | .exe, załącznik HTML |
 | D11 | 2026-12-27 | Strona nie zależy od Power BI, Power BI w styczniu | Strona ma termin 1 stycznia | Budowa obu naraz |
 | D12 | 2026-12-27 | Kolory: 357 pomarańczowy, Trójka różowy, Łącznie fioletowy, tło grafitowe | Skojarzenia z radiami | Pierwsza wersja, granatowa |
 | D13 | 2026-12-27 | Oś miejsc na wykresie dopasowuje się do utworu | Widać zmiany; tracimy porównanie wykresów na oko | Stała oś 1-357 |
@@ -44,10 +44,15 @@ Dziennik ważnych decyzji: co wybraliśmy, dlaczego i co odpadło. Szczegółowe
 | D38 | 2026-12-28 | Dwa języki w jednym pliku: każdy napis stoi w kodzie obok tłumaczenia, `T(polski, angielski)` | Jeden link, przełączanie bez przeładowania, tłumaczenie trudno przeoczyć | Osobna strona angielska; tłumacz przeglądarki |
 | D39 | 2026-12-28 | Przewodnik idzie zawsze na ciemnym tle, a teksty „O stronie" są w pierwszej osobie | Decyzja autora: to projekt jednej osoby | Przewodnik w obu motywach; liczba mnoga |
 | D40 | 2026-12-28 | Okno „O stronie" otwiera się samo raz, przy pierwszym wejściu; przewodnik nadal startuje tylko z przycisku | Nowa osoba od razu wie, co to za strona i gdzie jest przewodnik | Okno tylko pod przyciskiem „i" |
-| D41 | 2026-12-28 | Kolejność wersji: 1.1 zamknięta, 1.2 z poprawkami po testach, 1.3 w styczniu z edycją za 2026 i ewentualnie innymi topami 357 | Pusta edycja przed emisją zaburzałaby wygląd, a wyniki będą dopiero 3.01.2027 | Kod na edycję za 2026 w wersji 1.1 |
+| D41 | 2026-12-28 | (tryb na żywo: patrz D49) Kolejność wersji: 1.1 zamknięta, 1.2 z poprawkami po testach, 1.3 w styczniu z edycją za 2026 i ewentualnie innymi topami 357 | Pusta edycja przed emisją zaburzałaby wygląd, a wyniki będą dopiero 3.01.2027 | Kod na edycję za 2026 w wersji 1.1 |
 | D42 | 2026-12-28 | Filtr nazywa się „Polscy wykonawcy", bo wybiera według kraju, nie języka | Basia śpiewa po angielsku i ma dwa utwory w Radiu 357 | „Tylko polskie" |
 | D43 | 2026-12-28 | `powerbi/` jest do stycznia całe w `.gitignore` | Jedno `git add .` dodałoby prywatne pliki do publicznego repo | Sam zapis w zasadach |
 | D44 | 2026-12-28 | Dużą wersję zaczyna skill `architekt`, zamyka skill `wydanie`, a strażnik działa też po zmianach w danych | Lekcje z 1.1: stare statusy, późne zmiany całości, kontrola dopiero na końcu | Osobny subagent do testów; dotyku i zagubienia nie oceni |
 | D45 | 2026-12-28 | Zmiana miejsca ma kolor: zielony w górę, czerwony w dół, brązowy bez zmian; strzałka i liczba zostają | Uwaga testerki; kolor nie może być jedyną informacją | Pomarańczowy „bez zmian", bo to kolor Radia 357 |
 | D46 | 2026-12-28 | Tylko edycja 1983 jest czerwona zamiast różowej, także jej kropka na wykresie; strona tego nie opisuje | Easter egg dla testerki: dawna Trójka była czerwona | Czerwony dla wszystkich dawnych lat, bo nie znamy daty zmiany koloru |
 | D47 | 2026-12-28 | Stały test klikania w repo: Playwright na Edge zainstalowanym w Windows, 360 px i komputer | Skrypty do klikania ginęły razem z rozmową | Selenium; osobna przeglądarka do pobrania |
+| D48 | 2026-12-28 | Publiczny adres na Cloudflare Pages, zapas na GitHub Pages (branch `gh-pages`); zmienia D10, bo artefakt zostaje na 1.1 | 0 zł, ruch bez limitu, darmowe statystyki; strona to jeden plik | Netlify: ok. 20 publikacji miesięcznie, potem strona znika. Hostinger: 575,52 zł z góry za 48 miesięcy, bez korzyści dla jednego pliku |
+| D49 | 2026-12-28 | 6. Top pokazujemy w trakcie emisji, ale każdą listę zatwierdza autor; częściowo zmienia D41 | JSON radia wychodzi dopiero 3.01 o 22:00, a forum miesza miejsca z tabelą skoków | Pełny automat; automatyczne czytanie Facebooka |
+| D50 | 2026-12-28 | Miejsca na żywo leżą w `data/top6/`, nie w bazie; rankingi ich nie liczą | Niepełny top fałszowałby sumy, a import wymaga kompletu 357 miejsc | Osobny stan „w trakcie" w bazie |
+| D51 | 2026-12-28 | „Pewny" jest tylko dokładny zapis, przy miejscu i utworze, które padły pierwszy raz | W próbie na 5. Topie prostsza reguła dała 16 błędnych „pewnych", ta zero | Automatyczne przyjmowanie podobnych nazw |
+| D52 | 2026-12-28 | Widok „Jeszcze nie zabrzmiały" pojawia się od 50. miejsca w dół | Wcześniej lista byłaby prawie całym topem | Widok od pierwszego dnia |

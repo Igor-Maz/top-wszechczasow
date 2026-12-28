@@ -47,5 +47,8 @@ data/raw/
 #Robocze pliki do ręcznej kontroli
 data/kontrola/
 
+#Lista 6. Topu w trakcie emisji
+data/top6/
+
 #Zbudowana strona (src/strona)
 build/

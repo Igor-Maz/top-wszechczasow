@@ -101,18 +101,31 @@ Plan: Wikidata, potem iTunes, potem propozycja Claude dla reszty. Autor dostał 
 |---|---|
 | 1. Poprawki testerów: rok 2020 w oknie „O stronie", kolory zmian miejsc, czerwony 1983, podgląd linku | Gotowe |
 | 2. Stały test klikania w przeglądarce | Gotowe |
-| 3. Publiczny adres: Cloudflare Pages, zapas na GitHub Pages | W budowie |
-| 4. 6. Top na żywo, każda lista zatwierdzana przez autora | W budowie |
-| 5. „Jeszcze nie zabrzmiały", przydatne od ostatnich 50 miejsc | Jeśli starczy czasu, do 3.01 |
+| 3. Publiczny adres: Cloudflare Pages, zapas na GitHub Pages | Skrypt gotowy, czeka na konto autora; pierwsza publikacja jeszcze nie sprawdzona |
+| 4. 6. Top na żywo, każda lista zatwierdzana przez autora | Gotowe, próba na wątku o 5. Topie |
+| 5. „Jeszcze nie zabrzmiały", przydatne od ostatnich 50 miejsc | Gotowe |
 
-**Wersję zamykają kroki 1-3.** Gdy zabraknie czasu, najpierw wypada krok 5, potem automatyczne czytanie forum, potem reszta kroku 4.
+**Wersję zamykają kroki 1-3.**
+
+### 6. Top na żywo
+```
+forum LP3 (co 15 min) ─┐
+wyniki radia (JSON)  ──┼─► do_akceptacji.csv ─► autor ─► zatwierdzone.csv ─► budowa ─► publikacja
+wklejona lista       ──┘
+```
+- Strona startowa zostaje na topie za 2025, a przycisk „Na żywo" prowadzi do 2026.
+- Na żywo działają lista edycji, nowości, powroty, skoki, wykres i „W innych latach". Rankingi, Dekady i trzy ostatnie lata na karcie liczą się bez 2026.
+- Utwór spoza bazy ma kartę bez albumu, a rok tylko wtedy, gdy autor go wpisał.
+- Gdy edycja za 2026 trafi do bazy (1.3), tryb na żywo sam znika.
+
+**Próba z 28.12 na wątku o 5. Topie:** 309 z 309 miejsc znalezionych, 296 pewnych bez błędu, 14 do sprawdzenia przez autora i 18 fałszywych wierszy z tabeli skoków, wszystkie oznaczone do sprawdzenia. Miejsc 310-357 forum rok temu nie podało.
 
 **Rok 2020:** 1.01.2021 Radio 357 nadało „Top Zerowy", prywatne listy prowadzących bez głosowania (Spider's Web 28.12.2020, Antyweb 29.11.2021). Nie jest edycją w danych.
 
 ## 3c. Następne wersje
 | Wersja | Kiedy | Co zawiera |
 |---|---|---|
-| 1.3 | Po 3.01.2027, 22:00 | Edycja za 2026: import, strona, przewodnik. Ewentualnie inne topy Radia 357 (polskie, metalowe, topy zespołów) jako osobne zakładki, bez doliczania do Łącznie |
+| 1.3 | Po 3.01.2027, 22:00 | Edycja za 2026: import i porównanie z listą na żywo, strona, przewodnik. Ewentualnie inne topy Radia 357 (polskie, metalowe, topy zespołów) jako osobne zakładki, bez doliczania do Łącznie |
 
 ## 4. Kolejność dalszego rozwoju
 1. **Trójka, 27 edycji (1983, 1994-2019):** gotowe w wersji 1.0.
@@ -120,7 +133,7 @@ Plan: Wikidata, potem iTunes, potem propozycja Claude dla reszty. Autor dostał 
 3. **Albumy i kraje:** gotowe w 1.1. Potem **gatunki**. Wytwórnie: niepewne.
 4. **Rozdzielanie duetów** na osobnych wykonawców.
 
-**Poza projektem:** podział na solistów i zespoły, długość utworu; hosting, konta użytkowników, aktualizacja na żywo, odtwarzanie muzyki.
+**Poza projektem:** podział na solistów i zespoły, długość utworu; konta użytkowników, odtwarzanie muzyki (prawa autorskie; ewentualnie kiedyś osadzony odtwarzacz).
 
 ### Trójka: źródła
 | Lata | Źródło |
@@ -198,7 +211,8 @@ Publiczny JSON strony wyników → import w Pythonie → PostgreSQL → strona, 
 ## 8. Co dalej
 | Kiedy | Claude | Autor |
 |---|---|---|
-| Do 31.12 | Wersja 1.2: poprawki po uwagach testerów | Włączenie udostępniania, test bez logowania, wysyłka, zebranie uwag |
+| Do 31.12 | Wersja 1.2: poprawki, publikacja, tryb na żywo | Konto Cloudflare, nazwa adresu, statystyki, test na telefonie |
+| 1-3.01 | Pomoc przy skrypcie | Link do wątku na forum, akceptacja list |
 | Po 3.01, 22:00 | Import edycji za 2026 i odświeżenie strony | Sprawdzenie wyników |
 | Styczeń | Model i miary Power BI | Układ raportu Power BI |
 
@@ -213,4 +227,6 @@ Publiczny JSON strony wyników → import w Pythonie → PostgreSQL → strona, 
 |---|---|
 | Radio zmieni lub wyłączy publiczny JSON | Zapisujemy surowe odpowiedzi lokalnie przy pierwszym imporcie |
 | Link trafi dalej, niż planowano | Na stronie są tylko publiczne wyniki, bez danych osobowych |
+| Forum nie założy wątku albo zmieni format | Lista wklejona do pliku, dalej to samo |
+| Zepsuta strona trafi do sieci | Skrypt sprawdza plik przed wysyłką; przy błędzie zostaje poprzednia wersja |
 | Zmiana psuje dane | Kopia bazy z 27.12 sprawdzona próbnym odtworzeniem |

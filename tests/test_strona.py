@@ -15,9 +15,9 @@ def test_dane_strony_maja_wszystkie_miejsca(baza):
 
 
 def test_dane_nie_moga_zamknac_skryptu():
-    html = buduj.zloz("<script>__DANE__</script>", [[1, "</script><b>Zażółć"]])
+    html = buduj.zloz("<script>__DANE__</script>__NA_ZYWO__", [[1, "</script><b>Zażółć"]])
     assert html.count("</script>") == 1
-    assert json.loads(html[8:-9]) == [[1, "</script><b>Zażółć"]]
+    assert json.loads(html[8:-13]) == [[1, "</script><b>Zażółć"]]
 
 
 def test_szablon_ma_jedno_miejsce_na_dane():

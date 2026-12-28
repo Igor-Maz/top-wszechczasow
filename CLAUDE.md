@@ -20,7 +20,9 @@ Na końcu odpowiedzi napisz jednym zdaniem, które dokumenty się zmieniły.
 - Python: `./venv/Scripts/python.exe`
 - Testy: `python -m pytest`
 - Budowa strony: `python -m src.strona.buduj` (szablon `src/strona/szablon.html`, wynik `build/index.html`)
-- Po budowie zaktualizuj stronę 1.1 w Claude, nie twórz nowej: https://claude.ai/artifact/4iA7XF3PfB16vHEkPJ7wgu
+- Publikacja: `python -m src.strona.publikuj` (Cloudflare), zapas `--zapas` (GitHub Pages). Tylko po zgodzie autora
+- 6. Top na żywo: `python -m src.top6.sprawdz`, potem `python -m src.top6.zatwierdz`. Listę zatwierdza autor, nie Claude
+- Strona 1.1 w Claude zostaje bez zmian, dostanie tylko link do nowego adresu: https://claude.ai/artifact/4iA7XF3PfB16vHEkPJ7wgu
 - Strony 1.0 nie zmieniaj, służy do porównania: https://claude.ai/artifact/6bszqKu5UsFhBk8zNaA8g1 (kopia: `archiwum/strona-1.0.html`)
 
 ## Granice

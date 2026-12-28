@@ -84,7 +84,7 @@ ol{list-style:none;margin:0;padding:0}
 .li{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 10px 8px 6px;min-height:62px}
 .li .n{font-size:36px;color:var(--a2)}.li b{font-weight:700;display:block;line-height:1.2}
 .li small,.li i{font-size:15px;font-style:normal;color:var(--soft)}.li small em{color:var(--ink)}
-.li .r .up{color:var(--up)}.li .r .dn{color:var(--dn)}.li .r .eq{color:var(--eq)}.li .r{text-align:right}.li .r b{font-variant-numeric:tabular-nums}
+.zy{color:var(--ink)}.zy>b,.zy .btn b{color:var(--a2);margin-right:4px}.li .r .up{color:var(--up)}.li .r .dn{color:var(--dn)}.li .r .eq{color:var(--eq)}.li .r{text-align:right}.li .r b{font-variant-numeric:tabular-nums}
 @media(hover:hover){.li:hover{background:var(--pan)}}
 .li[aria-pressed=true]{background:var(--a);color:#161416;border-radius:10px;border-color:#0000}.li[aria-pressed=true] :is(.n,small,i,em,.up,.dn,.eq){color:#161416}
 /* Nawigacja edycji: jeden rząd, zawsze pod zakładkami */
@@ -183,6 +183,7 @@ try{const h=document.documentElement;h.dataset.m=localStorage.getItem('twc-motyw
 <section><h3>How do I calculate the rankings?</h3><ul><li><b>Places, not votes.</b> I don’t know the number of votes, so every ranking is based on places in each year’s chart.</li><li><b>Top rated</b> – what counts is how high. Only the top hundred scores: 100 points for first place, 1 for hundredth.</li><li><b>Ever-present</b> – what counts is how often. First place gives 357 points and hundredth still gives 258, so the winner is whoever keeps coming back.</li></ul></section></div>
 <h3>Author and contact</h3><p>Igor Mazgaj<br><a href="mailto:igor.mazgaj@gmail.com">igor.mazgaj@gmail.com</a></p></template>
 <script type="application/json" id="dane">__DANE__</script>
+<script type="application/json" id="zywo">__NA_ZYWO__</script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
@@ -191,11 +192,16 @@ let EN=document.documentElement.lang==='en';const T=(p,e)=>EN?e:p;
 const KRAJE_EN={'Wielka Brytania':'United Kingdom','Stany Zjednoczone':'United States','Polska':'Poland','Międzynarodowe':'International','Irlandia':'Ireland','Australia':'Australia','Niemcy':'Germany','Francja':'France','Kanada':'Canada','Szwecja':'Sweden','Norwegia':'Norway','Włochy':'Italy','Węgry':'Hungary','Kuba':'Cuba','Jamajka':'Jamaica','Islandia':'Iceland','Holandia':'Netherlands','Grecja':'Greece','Czechy':'Czechia','Austria':'Austria'};
 const key=s=>s.toLowerCase().replace(/ł/g,'l').replace(/&/g,' and ').normalize('NFKD').replace(/[\u0300-\u036f'’`.]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const S=JSON.parse($('dane').textContent).map(([id,t,a,y,al,kr,m])=>({id,t,a,y,al,kr,pl:kr==='Polska',m,kt:key(t),k:key(t+' '+a)}));
+/* Top w trakcie emisji: miejsca zatwierdzone przez autora. Rankingi liczą się bez niego (YR), edycje i wykres z nim (YE).
+   Utwór spoza bazy dostaje numer od 900000 i nie ma albumu ani kraju */
+const ZY=JSON.parse($('zywo').textContent);
+if(ZY)for(const[id,p,t,a,y]of ZY.m){let x=id&&S.find(x=>x.id===id);if(!x)S.push(x={id:900000+p,t,a,y,al:'',kr:'',pl:false,m:{},kt:key(t),k:key(t+' '+a)});x.m[ZY.rok]=p}
 const by=new Map(S.map(s=>[s.id,s]));
-const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),YR=range(2021,2025),YT=[1983,...range(1994,2019)];
+const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),YR=range(2021,2025),YT=[1983,...range(1994,2019)],YE=ZY?[...YR,ZY.rok]:YR,OS=[...YT,...YE];
+const OD=ZY?Math.min(...ZY.m.map(z=>z[1])):0,DO=50;/* DO: od tego miejsca pokazujemy „Jeszcze nie” */
 const ST={r:{n:'Radio 357',y:YR},t:{n:'Trójka',y:YT},l:{get n(){return T('Łącznie','Combined')},y:[...YT,...YR]}};
 /* Poziom 2 i 3. Klucze widoków są w adresie strony, więc ich nie zmieniamy */
-const GR={rankingi:{get n(){return T('Rankingi','Rankings')},get v(){return{ranking:T('Piosenki','Songs'),wykonawcy:T('Wykonawcy','Artists'),kraje:T('Kraje','Countries'),albumy:T('Albumy','Albums'),dekady:T('Dekady','Decades')}}},edycje:{get n(){return T('Edycje','Charts')},get v(){return{edycje:T('Lista','List'),nowosci:T('Nowości','New'),powroty:T('Powroty','Returns'),skoki:T('Skoki','Moves')}}}};
+const GR={rankingi:{get n(){return T('Rankingi','Rankings')},get v(){return{ranking:T('Piosenki','Songs'),wykonawcy:T('Wykonawcy','Artists'),kraje:T('Kraje','Countries'),albumy:T('Albumy','Albums'),dekady:T('Dekady','Decades')}}},edycje:{get n(){return T('Edycje','Charts')},get v(){return{edycje:T('Lista','List'),nowosci:T('Nowości','New'),powroty:T('Powroty','Returns'),skoki:T('Skoki','Moves'),...(ZY&&OD>1&&OD<=DO?{czekamy:T('Jeszcze nie','Not yet')}:{})}}}};
 const VW=Object.assign({},...Object.values(GR).map(g=>g.v)),grp=v=>v in GR.edycje.v?'edycje':'rankingi';
 const SLUG={r:'radio357',t:'trojka',l:'lacznie'};
 const s0={st:'r',v:'edycje',sc:'o',pl:'a',sk:'a',last:{rankingi:'ranking',edycje:'edycje'},ed:{r:2025,t:2019},n:100,q:'',nr:'',song:null,karta:false,os:'r'};let s=s0;
@@ -206,13 +212,13 @@ const utw=n=>EN?ile(n,'song','songs'):n===1?'1 utwór':(n%10>1&&n%10<5&&(n%100<1
 const lat=n=>EN?ile(n,'year','years'):n===1?'1 rok':(n%10>1&&n%10<5&&(n%100<12||n%100>14)?n+' lata':n+' lat');
 /* Ile lat od premiery. Strona powstała na emisję 1-3 stycznia 2027, więc liczymy co najmniej do 2027 */
 const DZIS=Math.max(2027,new Date().getFullYear());
-const wiek=x=>{const n=DZIS-x.y;return n>0?`${lat(n)} ${T('od premiery','since release')}`:T('premiera w tym roku','released this year')};
+const wiek=x=>{if(!x.y)return'–';const n=DZIS-x.y;return n>0?`${lat(n)} ${T('od premiery','since release')}`:T('premiera w tym roku','released this year')};
 /* Dwie skale punktów: o = najwyżej oceniane, s = stale obecne */
 const pkt=(p,sc)=>sc==='o'?Math.max(0,101-p):358-p,scale=()=>s.st==='l'?s.sc:s.st==='t'?'o':'s';
 function score(song,ys,sc){let p=0,c=0;for(const y of ys)if(song.m[y]){p+=pkt(song.m[y],sc);c++}return{p,c}}
 function place(rows){rows.sort((a,b)=>b.p-a.p||b.c-a.c||a.name.localeCompare(b.name,'pl'));rows.forEach((r,i)=>r.i=i&&rows[i-1].p===r.p?rows[i-1].i:i+1);return rows}
 const ranking=()=>place(S.map(x=>({s:x,name:x.t,...score(x,ST[s.st].y,scale())})).filter(r=>r.p>0));
-const row=(x,n,r)=>`<li id="s${x.id}"><button class="li" data-song="${x.id}" aria-pressed="${s.song===x.id}"><span class="n">${n}</span><span><b>${esc(x.t)}</b><small><em>${esc(x.a)}</em>, ${x.y}</small></span><span class="r">${r}</span></button></li>`;
+const row=(x,n,r)=>`<li id="s${x.id}"><button class="li" data-song="${x.id}" aria-pressed="${s.song===x.id}"><span class="n">${n}</span><span><b>${esc(x.t)}</b><small><em>${esc(x.a)}</em>${x.y?', '+x.y:''}</small></span><span class="r">${r}</span></button></li>`;
 
 /* Panel utworu: trzy ostatnie topy 357, najwyższe miejsca, ranking łączny, wykres */
 const HINT=()=>T('Wskaż rok na wykresie','Point at a year on the chart');
@@ -222,14 +228,14 @@ const fig=(n,l,c,go)=>{const k=n?'button':'div';return `<${k} class="f" ${n?go:'
 function naj(x,ys,gdzie,c){const w=ys.filter(y=>x.m[y]),b=Math.min(...w.map(y=>x.m[y])),k=w.filter(y=>x.m[y]===b);
  return fig(w.length?b:0,`${T('najwyżej','best')}<br>${gdzie}${w.length?'<br>'+(k.length>2?k.length+T(' razy',' times'):k.join(', ')):''}`,c,`data-go="${k.at(-1)}" title="${T('Pokaż w topie za','Show in the chart for')} ${k.at(-1)}"`)}
 function card(x){
- const nr=YR.filter(y=>x.m[y]).length,nt=YT.filter(y=>x.m[y]).length,ys=Object.keys(x.m),best=Math.min(...Object.values(x.m)),top=ys.filter(y=>x.m[y]===best);
- return `<h2>${esc(x.t)} <span>–</span> <i>${esc(x.a)}</i></h2><dl class="meta"><dt>${T('Rok','Year')}:</dt><dd>${x.y}</dd>${x.al?`<dt>Album:</dt><dd><i>${esc(x.al==='singiel'?T('singiel','single'):x.al)}</i></dd>`:''}<dt>${T('Aktualnie','Now')}:</dt><dd>${wiek(x)}</dd></dl>
-<div class="figs"><div class="best">${naj(x,YR,T('w 357','on 357'),'r')}${naj(x,YT,T('w Trójce','on Trójka'),'t')}${fig(LACZ.get(x.id),LACZ.has(x.id)?T('ranking łącznie w obu radiach','combined ranking, both stations'):T('poza rankingiem łącznym','not in the combined ranking'),'l',`data-rank title="${T('Pokaż w rankingu łącznym','Show in the combined ranking')}"`)}</div><div class="five">${YR.slice(-3).map(y=>fig(x.m[y],y,'r',`data-go="${y}" title="${T('Pokaż w topie za','Show in the chart for')} ${y}"`)).join('')}</div></div>
-<p class="sum">${T(`Najwyżej: ${best}. miejsce`,`Best: no. ${best}`)} (${top.length>3?top.length+T(' razy',' times'):top.join(', ')}). ${T(`Radio 357: ${nr} z 5 topów, Trójka: ${nt} z 27.`,`Radio 357: ${nr} of 5 charts, Trójka: ${nt} of 27.`)}</p>
-<svg data-id="${x.id}" role="img" aria-label="${T('Miejsca utworu w latach','Places of the song,')} 1983-2025"></svg><p class="read" aria-live="polite">${HINT()}</p>
+ const nr=YR.filter(y=>x.m[y]).length,nt=YT.filter(y=>x.m[y]).length,wz=ZY&&x.m[ZY.rok],ys=Object.keys(x.m),best=Math.min(...Object.values(x.m)),top=ys.filter(y=>x.m[y]===best);
+ return `<h2>${esc(x.t)} <span>–</span> <i>${esc(x.a)}</i></h2><dl class="meta"><dt>${T('Rok','Year')}:</dt><dd>${x.y||'–'}</dd>${x.al?`<dt>Album:</dt><dd><i>${esc(x.al==='singiel'?T('singiel','single'):x.al)}</i></dd>`:''}<dt>${T('Aktualnie','Now')}:</dt><dd>${wiek(x)}</dd></dl>
+<div class="figs"><div class="best">${naj(x,YE,T('w 357','on 357'),'r')}${naj(x,YT,T('w Trójce','on Trójka'),'t')}${fig(LACZ.get(x.id),LACZ.has(x.id)?T('ranking łącznie w obu radiach','combined ranking, both stations'):T('poza rankingiem łącznym','not in the combined ranking'),'l',`data-rank title="${T('Pokaż w rankingu łącznym','Show in the combined ranking')}"`)}</div><div class="five">${YR.slice(-3).map(y=>fig(x.m[y],y,'r',`data-go="${y}" title="${T('Pokaż w topie za','Show in the chart for')} ${y}"`)).join('')}</div></div>
+<p class="sum">${T(`Najwyżej: ${best}. miejsce`,`Best: no. ${best}`)} (${top.length>3?top.length+T(' razy',' times'):top.join(', ')}). ${T(`Radio 357: ${nr} z 5 topów, Trójka: ${nt} z 27.`,`Radio 357: ${nr} of 5 charts, Trójka: ${nt} of 27.`)}${wz?` <b>${T(`6. Top, na żywo: ${wz}. miejsce.`,`6th Top, live: no. ${wz}.`)}</b>`:''}</p>
+<svg data-id="${x.id}" role="img" aria-label="${T('Miejsca utworu w latach','Places of the song,')} 1983-${YE.at(-1)}"></svg><p class="read" aria-live="polite">${HINT()}</p>
 <details><summary>${T('Wszystkie miejsca','All places')}</summary><div class="all">${ys.map(y=>`<span>${y}<b>${x.m[y]}.</b></span>`).join('')}</div></details>`}
 /* Oś czasu: rok 1983 stoi tuż przed 1994, przerwę oznacza znak // */
-const U=y=>y===1983?0:y-1992,X=(y,w)=>46+U(y)/33*(w-66);
+const U=y=>y===1983?0:y-1992,X=(y,w)=>46+U(y)/U(YE.at(-1))*(w-66);
 /* Oś miejsc dopasowana do utworu: jego zakres plus 20% z każdej strony. Pominięte miejsca oznacza // */
 function axis(x){const m=Object.values(x.m),lo=Math.min(...m),hi=Math.max(...m),pad=Math.max(2,Math.round((hi-lo)*.2));
  let a=Math.max(1,lo-pad),b=Math.min(357,hi+pad);if(b-a<10){b=Math.min(357,a+10);a=Math.max(1,b-10)}if(a<4)a=1;if(b>345)b=357;
@@ -238,15 +244,15 @@ function axis(x){const m=Object.values(x.m),lo=Math.min(...m),hi=Math.max(...m),
  return{Y,T:[[1,28],...T,[357,248]],cut:[a>1&&28,b<357&&248-28].filter(Boolean)}}
 function draw(el){const x=by.get(+el.dataset.id),w=el.clientWidth;if(!w)return;const{Y,T,cut}=axis(x);let h=cut.map(y=>`<text x="26" y="${y+18}" text-anchor="end">//</text>`).join('');
  for(const[g,y]of T)h+=`<line x1="36" x2="${w}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="29" y="${y+4}" text-anchor="end">${g}</text>`;
- for(const[ys,c,n]of[[YT,'var(--t2)','Trójka'],[YR,'var(--r2)','357']]){let d='',prev=0,dots='';
+ for(const[ys,c,n]of[[YT,'var(--t2)','Trójka'],[YE,'var(--r2)','357']]){let d='',prev=0,dots='';
   ys.forEach((y,i)=>{const p=x.m[y];if(p){d+=(prev&&prev===ys[i-1]&&y-prev<2?'L':'M')+X(y,w)+' '+Y(p);dots+=`<circle data-dot="${y}" cx="${X(y,w)}" cy="${Y(p)}" r="4.5" fill="${y===1983?'var(--z2)':c}" stroke="var(--pan)" stroke-width="1.5"/>`;prev=y}else dots+=`<rect x="${X(y,w)-1}" y="254" width="2" height="7" fill="${c}"/>`});
   h+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="2.5"/>${dots}<text x="${X(ys.at(-1),w)+(n==='357'?6:0)}" y="13" text-anchor="end" font-weight="700">${n}</text>`}
  h+=`<text x="${(X(1983,w)+X(1994,w))/2}" y="264" text-anchor="middle">//</text>`;
- for(const y of w<520?[1983,1998,2009,2021]:[1983,1996,2001,2007,2013,2021,2025])h+=`<text x="${X(y,w)}" y="283" text-anchor="middle">${y}</text>`;
+ for(const y of w<520?[1983,1998,2009,2021]:[1983,1996,2001,2007,2013,2021,YE.at(-1)])h+=`<text x="${X(y,w)}" y="283" text-anchor="middle">${y}</text>`;
  el.setAttribute('viewBox',`0 0 ${w} 290`);el.innerHTML=h+'<line class="cur" y1="22" y2="261" stroke="var(--ink)" visibility="hidden"/>'}
 const ro=new ResizeObserver(es=>es.forEach(e=>draw(e.target)));
 function read(e){const el=e.target.closest?.('svg[data-id]');if(!el)return;const w=el.clientWidth,px=e.clientX-el.getBoundingClientRect().left,x=by.get(+el.dataset.id);
- const y=ST.l.y.reduce((a,b)=>Math.abs(X(b,w)-px)<Math.abs(X(a,w)-px)?b:a),p=x.m[y],c=el.querySelector('.cur');
+ const y=OS.reduce((a,b)=>Math.abs(X(b,w)-px)<Math.abs(X(a,w)-px)?b:a),p=x.m[y],c=el.querySelector('.cur');
  c.setAttribute('x1',X(y,w));c.setAttribute('x2',X(y,w));c.setAttribute('visibility','visible');
  el.nextElementSibling.innerHTML=`<span>${edn(y)}: ${p?T(p+'. miejsce','no. '+p):y>2020||y===1983?T('poza listą','not on the chart'):T('poza setką','outside the top 100')}</span>${p?`<button data-go="${y}">${T('Pokaż w tym topie','Show in this chart')}</button>`:''}`;
  /* Kursor albo palec na kropce? Wtedy kliknięcie przenosi do tego topu */
@@ -264,7 +270,7 @@ function hero(id){s.song=id;$('song').innerHTML=card(by.get(id));$('song').scrol
 function search(all){const q=key($('q').value);s.q=$('q').value;const box=$('res');if(!q){box.hidden=true;return}
  const w=q.split(' ');const hit=S.filter(x=>w.every(t=>x.k.includes(t))).map(x=>({x,z:(x.kt===q?4:0)+(x.kt.startsWith(q)?2:0)+(x.kt.includes(q)?1:0),p:score(x,ST.l.y,'o').p})).sort((a,b)=>b.z-a.z||b.p-a.p);
  const cut=all?hit:hit.slice(0,6);box.hidden=false;
- box.innerHTML=hit.length?`<ol>${cut.map(({x})=>{const y=Math.max(...Object.keys(x.m));return `<li><button class="li" data-pick="${x.id}"><span class="n">${x.m[y]}</span><span><b>${esc(x.t)}</b><small><em>${esc(x.a)}</em>, ${x.y}</small></span><span class="r"><i>${T('w topie','in')} ${y}</i></span></button></li>`}).join('')}</ol>${hit.length>cut.length?`<button class="btn" id="more-res" style="border:0;width:100%">${T('Pokaż wszystkie','Show all')}: ${hit.length}</button>`:''}`:`<p>${T('Nie ma takiego utworu w żadnym z 32 topów. Spróbuj wpisać samo nazwisko albo część tytułu.','No such song in any of the 32 charts. Try just the surname or part of the title.')}</p>`}
+ box.innerHTML=hit.length?`<ol>${cut.map(({x})=>{const y=Math.max(...Object.keys(x.m));return `<li><button class="li" data-pick="${x.id}"><span class="n">${x.m[y]}</span><span><b>${esc(x.t)}</b><small><em>${esc(x.a)}</em>${x.y?`, ${x.y}`:""}</small></span><span class="r"><i>${T('w topie','in')} ${y}</i></span></button></li>`}).join('')}</ol>${hit.length>cut.length?`<button class="btn" id="more-res" style="border:0;width:100%">${T('Pokaż wszystkie','Show all')}: ${hit.length}</button>`:''}`:`<p>${T('Nie ma takiego utworu w żadnym z 32 topów. Spróbuj wpisać samo nazwisko albo część tytułu.','No such song in any of the 32 charts. Try just the surname or part of the title.')}</p>`}
 
 const seg=(id,o,cur)=>`<div class="seg" role="group">${Object.entries(o).map(([k,n])=>`<button data-set="${id}" data-val="${k}" aria-pressed="${k===cur}">${n}</button>`).join('')}</div>`;
 const scaleCtl=()=>s.st==='l'?seg('sc',{o:T('Najwyżej oceniane','Top rated'),s:T('Stale obecne','Ever-present')},s.sc):'';
@@ -274,12 +280,12 @@ const more=(n,t)=>t>n?`<p><button class="btn" id="more">${T('Pokaż kolejne (zos
 const dec=x=>Math.floor(x.y/10)*10,dn=d=>EN?`The ${d}s`:`Lata ${d<2000?d%100+'.':d+'–'+(+d+9)}`;
 /* Wspólne dla widoków jednej edycji: rok, poprzedni top tego samego radia, lista utworów */
 const PIERWSZY=()=>T('Pierwszy top tego radia w zestawieniu.','The first chart of this station here.'),BEZ=()=>PIERWSZY()+T(' Nie ma z czym go porównać.',' There is nothing to compare it with.');
-function edycja(){const y=s.ed[s.st],own=y>2020?YR:YT,pi=own.indexOf(y)-1;return{y,own,pi,py:own[pi],L:S.filter(x=>x.m[y]).sort((a,b)=>a.m[y]-b.m[y]||a.t.localeCompare(b.t,'pl'))}}
+function edycja(){const y=s.ed[s.st],own=y>2020?YE:YT,pi=own.indexOf(y)-1;return{y,own,pi,py:own[pi],L:S.filter(x=>x.m[y]).sort((a,b)=>a.m[y]-b.m[y]||a.t.localeCompare(b.t,'pl'))}}
 const bylo=(x,own,pi)=>own.slice(0,Math.max(0,pi)).some(z=>x.m[z]);
 const zakres=y=>y>2020?'':T(' Liczy się pierwsza setka.',' Only the top hundred counts.');
 /* Edycje obu radiów to jedna oś lat: 2021 sąsiaduje z 2019, a kolor i skala idą za rokiem */
 const opcje=(ys,y)=>[...ys].reverse().map(z=>`<option ${z===y?'selected':''}>${z}</option>`).join('');
-function edCtl(extra=''){const ys=ST.l.y,y=s.ed[s.st];return `<div class="ctl"><button class="btn" data-ed="-1" ${y===ys[0]?'disabled':''} aria-label="${T('Wcześniejszy top','Earlier chart')}">←</button><select id="ed" aria-label="${T('Rok topu','Chart year')}"><optgroup label="Radio 357">${opcje(YR,y)}</optgroup><optgroup label="Trójka">${opcje(YT,y)}</optgroup></select><button class="btn" data-ed="1" ${y===ys.at(-1)?'disabled':''} aria-label="${T('Późniejszy top','Later chart')}">→</button>${extra}</div>`}
+function edCtl(extra=''){const ys=OS,y=s.ed[s.st];return `<div class="ctl"><button class="btn" data-ed="-1" ${y===ys[0]?'disabled':''} aria-label="${T('Wcześniejszy top','Earlier chart')}">←</button><select id="ed" aria-label="${T('Rok topu','Chart year')}"><optgroup label="Radio 357">${opcje(YE,y)}</optgroup><optgroup label="Trójka">${opcje(YT,y)}</optgroup></select><button class="btn" data-ed="1" ${y===ys.at(-1)?'disabled':''} aria-label="${T('Późniejszy top','Later chart')}">→</button>${extra}</div>`}
 const GDZIE=()=>({r:T('w Radiu 357','on Radio 357'),t:T('w Trójce','on Trójka'),l:T('w obu radiach','on both stations')}[s.st]),MN='Międzynarodowe';
 const wyk=n=>EN?ile(n,'artist','artists'):n===1?'1 wykonawca':n+' wykonawców';
 /* Rozwijany wiersz: wykonawca, kraj albo album. Długą listę piosenek pokazujemy po 10 */
@@ -290,19 +296,24 @@ const grupa=(i,n,op,p,l)=>`<li><button class="li" data-art aria-expanded="false"
 const SCIEZKI=new Set(['dirty dancing']),osoby=a=>a.split(/ & | feat\. |, /).map(key);
 const PLYTA=(()=>{const G=[],W=new Map;for(const x of S){if(!x.al)continue;const t=key(x.al),o=osoby(x.a),g=G.find(g=>g.t===t&&(SCIEZKI.has(t)||o.some(z=>g.o.has(z))));if(g){o.forEach(z=>g.o.add(z));W.set(x.id,g)}else{const n={t,o:new Set(o)};G.push(n);W.set(x.id,n)}}return W})();
 const czyj=w=>{const k=[...w].sort((a,b)=>a.length-b.length);return k.length===1||k.every(a=>osoby(a).includes(key(k[0])))?k[0]:T('różni wykonawcy','various artists')};
+/* Podpis trwającego Topu, a w topie za poprzedni rok przycisk do niego */
+const zywo=y=>{if(!ZY)return'';const d=new Date(ZY.stan),k=d.toLocaleString(T('pl-PL','en-GB'),{weekday:'long',hour:'2-digit',minute:'2-digit'});
+ return y===ZY.rok?`<p class="note zy"><b>${T('Na żywo','Live')}</b> ${T(`Stan: ${k}. Znamy ${ZY.m.length} z 357 miejsc, najwyższe to ${OD}.`,`As of ${k}. ${ZY.m.length} of 357 places known, the highest is no. ${OD}.`)}</p>`:y===YR.at(-1)?`<p class="note zy"><button class="btn" data-rok="${ZY.rok}"><b>${T('Na żywo','Live')}</b> ${T(`6. Top, już od miejsca ${OD}`,`6th Top, down to no. ${OD}`)}</button></p>`:''};
 const zmiana=d=>`<b class="${d>0?'up':'dn'}">${d>0?'▲':'▼'} ${Math.abs(d)}</b>`;
 const V={
 ranking(){let R=ranking();if(s.st!=='r'&&s.pl==='p')R=R.filter(r=>r.s.pl);
  return `<h2>${{r:T('Najlepsi w Radiu 357','Best on Radio 357'),t:T('Najlepsi w Trójce','Best on Trójka'),l:s.sc==='o'?T('Najwyżej oceniane w obu radiach','Top rated on both stations'):T('Stale obecne w obu radiach','Ever-present on both stations')}[s.st]}</h2><div class="ctl">${scaleCtl()}${s.st==='r'?'':seg('pl',{a:T('Wszystkie','All'),p:T('Polscy wykonawcy','Polish artists')},s.pl)}</div><p class="note">${scaleNote()}</p>${plNote()}<ol>${R.slice(0,s.n).map(r=>row(r.s,r.i,`<b>${fmt(r.p)} ${T('pkt','pts')}</b><i>${razy(r.c)}</i>`)).join('')}</ol>${more(s.n,R.length)}`},
 edycje(){const{y,py,L,own,pi}=edycja();
  const ch=x=>{if(!py)return'';const p=x.m[py];if(p){const d=p-x.m[y];return d?zmiana(d)+`<i>${T(`było ${p}.`,`was ${p}`)}</i>`:`<i class="eq">${T('bez zmian','no change')}</i>`}return`<i>${bylo(x,own,pi)?T('powrót','return'):T('nowość','new')}</i>`};
- return `<h2>${edn(y)}</h2>${edCtl(`<input class="num" id="jump" inputmode="numeric" enterkeyhint="go" placeholder="${T('Nr','No.')}" value="${esc(s.nr)}" maxlength="3" autocomplete="off" aria-label="${T('Numer miejsca','Place number')}"><button class="btn" id="jump-go" aria-label="${T('Idź do miejsca','Go to place')}">${T('Idź','Go')}</button><button class="btn" id="jump-all" aria-label="${T('To miejsce w innych latach','This place in other years')}"><span>${T('W innych latach','In other years')}</span><span class="kr">${T('Inne lata','Other yrs')}</span></button>`)}<p class="note">${py?T(`Zmiana względem topu za ${py}.`,`Change from the ${py} chart.`):PIERWSZY()}${new Set(L.map(x=>x.m[y])).size<L.length?T(' Niektóre utwory dzielą to samo miejsce.',' Some songs share the same place.'):''}</p><ol>${L.map(x=>row(x,x.m[y],ch(x))).join('')}</ol>`},
+ return `<h2>${edn(y)}</h2>${edCtl(`<input class="num" id="jump" inputmode="numeric" enterkeyhint="go" placeholder="${T('Nr','No.')}" value="${esc(s.nr)}" maxlength="3" autocomplete="off" aria-label="${T('Numer miejsca','Place number')}"><button class="btn" id="jump-go" aria-label="${T('Idź do miejsca','Go to place')}">${T('Idź','Go')}</button><button class="btn" id="jump-all" aria-label="${T('To miejsce w innych latach','This place in other years')}"><span>${T('W innych latach','In other years')}</span><span class="kr">${T('Inne lata','Other yrs')}</span></button>`)}${zywo(y)}<p class="note">${py?T(`Zmiana względem topu za ${py}.`,`Change from the ${py} chart.`):PIERWSZY()}${new Set(L.map(x=>x.m[y])).size<L.length?T(' Niektóre utwory dzielą to samo miejsce.',' Some songs share the same place.'):''}</p><ol>${L.map(x=>row(x,x.m[y],ch(x))).join('')}</ol>`},
 nowosci(){const{y,py,L,own,pi}=edycja(),N=py?L.filter(x=>!x.m[py]&&!bylo(x,own,pi)):[];
- return `<h2>${T('Nowości, top za','New entries,')} ${y}</h2>${edCtl()}<p class="note">${py?`${utw(N.length)} ${T('w tym topie pierwszy raz.','on this chart for the first time.')}${zakres(y)}`:BEZ()}</p><ol>${N.map(x=>row(x,x.m[y],'')).join('')}</ol>`},
+ return `<h2>${T('Nowości, top za','New entries,')} ${y}</h2>${edCtl()}${zywo(y===2025?0:y)}<p class="note">${py?`${utw(N.length)} ${T('w tym topie pierwszy raz.','on this chart for the first time.')}${zakres(y)}`:BEZ()}</p><ol>${N.map(x=>row(x,x.m[y],'')).join('')}</ol>`},
 powroty(){const{y,py,L,own,pi}=edycja(),N=py?L.filter(x=>!x.m[py]&&bylo(x,own,pi)):[];
- return `<h2>${T('Powroty, top za','Returns,')} ${y}</h2>${edCtl()}<p class="note">${py?`${utw(N.length)} ${T(`po przerwie: nie było ich w topie za ${py}, ale były wcześniej.`,`back after a break: not on the ${py} chart, but there before.`)}${zakres(y)}`:BEZ()}</p><ol>${N.map(x=>{const o=own.slice(0,pi).filter(z=>x.m[z]).at(-1);return row(x,x.m[y],`<b>${x.m[o]}${T('.','')}</b><i>${T('w','in')} ${o}</i>`)}).join('')}</ol>`},
+ return `<h2>${T('Powroty, top za','Returns,')} ${y}</h2>${edCtl()}${zywo(y===2025?0:y)}<p class="note">${py?`${utw(N.length)} ${T(`po przerwie: nie było ich w topie za ${py}, ale były wcześniej.`,`back after a break: not on the ${py} chart, but there before.`)}${zakres(y)}`:BEZ()}</p><ol>${N.map(x=>{const o=own.slice(0,pi).filter(z=>x.m[z]).at(-1);return row(x,x.m[y],`<b>${x.m[o]}${T('.','')}</b><i>${T('w','in')} ${o}</i>`)}).join('')}</ol>`},
 skoki(){const{y,py,L}=edycja(),k=s.sk==='a'?1:-1,N=py?L.filter(x=>x.m[py]&&(x.m[py]-x.m[y])*k>0).sort((a,b)=>k*((b.m[py]-b.m[y])-(a.m[py]-a.m[y]))||a.m[y]-b.m[y]):[];
- return `<h2>${k>0?T('Awanse','Climbers'):T('Spadki','Fallers')}, ${T('top za ','')}${y}</h2>${edCtl(seg('sk',{a:T('Awanse','Climbers'),s:T('Spadki','Fallers')},s.sk))}<p class="note">${py?T(`Od największej zmiany względem topu za ${py}.`,`Biggest change from the ${py} chart first.`):BEZ()}</p><ol>${N.slice(0,s.n).map(x=>row(x,x.m[y],zmiana(x.m[py]-x.m[y])+`<i>${T(`było ${x.m[py]}.`,`was ${x.m[py]}`)}</i>`)).join('')}</ol>${more(s.n,N.length)}`},
+ return `<h2>${k>0?T('Awanse','Climbers'):T('Spadki','Fallers')}, ${T('top za ','')}${y}</h2>${edCtl(seg('sk',{a:T('Awanse','Climbers'),s:T('Spadki','Fallers')},s.sk))}${zywo(y===2025?0:y)}<p class="note">${py?T(`Od największej zmiany względem topu za ${py}.`,`Biggest change from the ${py} chart first.`):BEZ()}</p><ol>${N.slice(0,s.n).map(x=>row(x,x.m[y],zmiana(x.m[py]-x.m[y])+`<i>${T(`było ${x.m[py]}.`,`was ${x.m[py]}`)}</i>`)).join('')}</ol>${more(s.n,N.length)}`},
+czekamy(){const p=YR.at(-1),N=S.filter(x=>x.m[p]<=100&&!x.m[ZY.rok]).sort((a,b)=>a.m[p]-b.m[p]);
+ return `<h2>${T('Jeszcze nie zabrzmiały','Not played yet')}</h2>${zywo(ZY.rok)}<p class="note">${T(`Do końca zostało ${OD-1} miejsc. To piosenki z pierwszej setki topu za ${p}, których w tym roku jeszcze nie było. Część mogła wypaść z topu.`,`${OD-1} places to go. These songs were in the top hundred for ${p} and have not been played this year yet. Some may have dropped out.`)}</p><ol>${N.map(x=>row(x,x.m[p],`<i>${T('w','in')} ${p}</i>`)).join('')}</ol>`},
 kraje(){const M=new Map;for(const r of ranking()){const k=r.s.kr||T('Bez kraju','No country'),a=M.get(k)||{name:k,p:0,c:0,l:[],w:new Set};a.p+=r.p;a.c++;a.l.push(r);a.w.add(r.s.a);M.set(k,a)}
  /* Duety z różnych krajów nie są krajem, więc stoją na końcu bez miejsca */
  const obok=[...M.values()].filter(k=>k.name===MN),R=[...place([...M.values()].filter(k=>k.name!==MN)),...obok];
@@ -317,7 +328,7 @@ dekady(){const ys=ST[s.st].y,D={},ILE={};for(const x of S)for(const y of ys)if(x
  const R=ranking(),sh=(d,y)=>100*(D[d][y]||0)/ILE[y],ds=Object.keys(D),mx=Math.max(...ds.flatMap(d=>ys.map(y=>sh(d,y))));
  return `<h2>${T('Dekady','Decades')} ${GDZIE()}</h2><p class="note">${T('Każdy słupek to jeden top. Im wyższy, tym więcej w nim piosenek z tej dekady. Kliknij słupek, żeby zobaczyć jakich.','Each bar is one chart. The taller it is, the more songs from that decade. Click a bar to see which.')}</p><div class="dec">${ds.map(d=>{const b=[...R,...place(S.map(x=>({s:x,name:x.t,...score(x,ys,'s')})).filter(r=>r.p>0))].find(r=>dec(r.s)===+d);return `<section><h3>${dn(d)}<span>${T('średnio','avg')} ${(ys.reduce((a,y)=>a+sh(d,y),0)/ys.length).toLocaleString(T('pl-PL','en-GB'),{maximumFractionDigits:1})}%</span></h3><div class="bars" data-dec="${d}">${ys.map(y=>`<i data-y="${y}" style="height:${100*sh(d,y)/mx}%" title="${y}: ${Math.round(sh(d,y))}% (${utw(D[d][y]||0)})"></i>`).join('')}</div><div class="ax"><span>${ys[0]}</span><span>${ys.at(-1)}</span></div>${b?`<button class="lnk" data-pick="${b.s.id}">${T('Najwyżej','Best')}: ${esc(b.s.t)}, ${esc(b.s.a)}</button>`:''}</section>`}).join('')}</div>`}};
 const btns=(o,cur,id)=>Object.entries(o).map(([k,n])=>`<button data-set="${id}" data-val="${k}" aria-pressed="${k===cur}">${n.n||n}</button>`).join('');
-function show(){const g=grp(s.v);s.last[g]=s.v;if(s.st!=='l')s.os=s.st;else if(g==='edycje')s.st=s.os;document.body.dataset.st=s.st;$('gr').innerHTML=btns(GR,g,'g');$('st').innerHTML=btns(ST,s.st,'st');$('vw').innerHTML=btns(GR[g].v,s.v,'v');$('main').innerHTML=V[s.v]();document.body.dataset.g=g;document.body.dataset.rok=g==='edycje'?s.ed[s.st]:'';
+function show(){if(s.v==='czekamy'){s.st='r';s.ed.r=ZY.rok}const g=grp(s.v);s.last[g]=s.v;if(s.st!=='l')s.os=s.st;else if(g==='edycje')s.st=s.os;document.body.dataset.st=s.st;$('gr').innerHTML=btns(GR,g,'g');$('st').innerHTML=btns(ST,s.st,'st');$('vw').innerHTML=btns(GR[g].v,s.v,'v');$('main').innerHTML=V[s.v]();document.body.dataset.g=g;document.body.dataset.rok=g==='edycje'?s.ed[s.st]:'';
  const h=$('main').querySelector('h2'),c=g==='edycje'&&$('main').querySelector('.ctl');$('ttl').textContent=h.textContent;h.className='tm';$('nc').replaceChildren(...(c?[c]:[]))}
 /* Zmiana roku w środku listy: zostajemy przy tym samym miejscu */
 function rok(y){const t=head(),li=scrollY>$('main').offsetTop-t&&[...$('main').querySelectorAll('ol>li')].find(e=>e.getBoundingClientRect().bottom>t+20),n=li&&s.v==='edycje'&&by.get(+li.id.slice(1)).m[s.ed[s.st]],top=li&&li.getBoundingClientRect().top;
@@ -358,13 +369,13 @@ function route(){const h=location.hash.slice(1),u=h.match(/^utwor-(\d+)$/);if(u&
  for(const k in SLUG)for(const v in VW)if(h===`${SLUG[k]}-${v}`&&(s.st!==k||s.v!==v)){s.st=k;s.v=v;s.n=100;show()}}
 /* Dekady: dotknięcie słupka pokazuje ten sam opis, co najechanie myszą */
 function popup(d,y,all){const L=S.filter(x=>x.m[y]&&dec(x)===d).sort((a,b)=>a.m[y]-b.m[y]);if(!L.length)return;const P=$('pop'),n=S.filter(x=>x.m[y]).length;
- P.innerHTML=`<header><div><h2 id="pop-h">${dn(d)}</h2><p>${edn(y)}: ${utw(L.length)}, ${Math.round(100*L.length/n)}% ${T('listy','of the chart')}</p></div><button class="btn" id="pop-x">${T('Zamknij','Close')}</button></header><ol>${(all?L:L.slice(0,10)).map(x=>`<li><button class="li" data-pick="${x.id}"><span class="n">${x.m[y]}</span><span><b>${esc(x.t)}</b><small><em>${esc(x.a)}</em>, ${x.y}</small></span></button></li>`).join('')}</ol>${!all&&L.length>10?`<button class="btn" id="more-pop" data-d="${d}" data-y="${y}">${T('Pokaż wszystkie','Show all')}: ${L.length}</button>`:''}`;
+ P.innerHTML=`<header><div><h2 id="pop-h">${dn(d)}</h2><p>${edn(y)}: ${utw(L.length)}, ${Math.round(100*L.length/n)}% ${T('listy','of the chart')}</p></div><button class="btn" id="pop-x">${T('Zamknij','Close')}</button></header><ol>${(all?L:L.slice(0,10)).map(x=>`<li><button class="li" data-pick="${x.id}"><span class="n">${x.m[y]}</span><span><b>${esc(x.t)}</b><small><em>${esc(x.a)}</em>${x.y?`, ${x.y}`:""}</small></span></button></li>`).join('')}</ol>${!all&&L.length>10?`<button class="btn" id="more-pop" data-d="${d}" data-y="${y}">${T('Pokaż wszystkie','Show all')}: ${L.length}</button>`:''}`;
  if(!P.open){P.showModal();P.scrollTop=0}}
 /* Co było na tym miejscu: jeden numer, wszystkie topy obu radiów */
 const maxM=357;
 function miejsce(n){const P=$('pop'),was=P.open;n=Math.max(1,Math.min(maxM,n));
  const f=document.activeElement?.dataset?.d;
- P.innerHTML=`<header><div><h2 id="pop-h">${T('Miejsce','No.')} ${n}</h2></div><button class="btn" id="pop-x">${T('Zamknij','Close')}</button><div class="step"><button class="btn" data-m="${n-1}" data-d="-" ${n===1?'disabled':''} aria-label="${T('Wyższe miejsce','Higher place')}">← ${n-1||''}</button><button class="btn" data-m="${n+1}" data-d="+" ${n===maxM?'disabled':''} aria-label="${T('Niższe miejsce','Lower place')}">${n<maxM?n+1:''} →</button></div><p class="say">${T('Oba radia, od najnowszego topu','Both stations, newest first')}${n>100?T('. Z Trójki mam tylko pierwszą setkę','. For Trójka I only have the top hundred'):''}</p></header><ol>${[...(n>100?YR:ST.l.y)].reverse().map(y=>{const L=S.filter(x=>x.m[y]===n);return L.length?L.map(x=>`<li style="--a2:var(--${y>2020?'r':y===1983?'z':'t'}2)"><button class="li" data-pick="${x.id}"><span class="n yr">${y}</span><span><b>${esc(x.t)}</b><small><em>${esc(x.a)}</em>, ${x.y}</small></span></button></li>`).join(''):`<li><p class="none"><span class="n yr">${y}</span>${T('lista miała 85 miejsc','the chart had 85 places')}</p></li>`}).join('')}</ol>`;
+ P.innerHTML=`<header><div><h2 id="pop-h">${T('Miejsce','No.')} ${n}</h2></div><button class="btn" id="pop-x">${T('Zamknij','Close')}</button><div class="step"><button class="btn" data-m="${n-1}" data-d="-" ${n===1?'disabled':''} aria-label="${T('Wyższe miejsce','Higher place')}">← ${n-1||''}</button><button class="btn" data-m="${n+1}" data-d="+" ${n===maxM?'disabled':''} aria-label="${T('Niższe miejsce','Lower place')}">${n<maxM?n+1:''} →</button></div><p class="say">${T('Oba radia, od najnowszego topu','Both stations, newest first')}${n>100?T('. Z Trójki mam tylko pierwszą setkę','. For Trójka I only have the top hundred'):''}</p></header><ol>${[...(n>100?YE:OS)].reverse().map(y=>{const L=S.filter(x=>x.m[y]===n);return L.length?L.map(x=>`<li style="--a2:var(--${y>2020?'r':y===1983?'z':'t'}2)"><button class="li" data-pick="${x.id}"><span class="n yr">${y}</span><span><b>${esc(x.t)}</b><small><em>${esc(x.a)}</em>${x.y?`, ${x.y}`:""}</small></span></button></li>`).join(''):`<li><p class="none"><span class="n yr">${y}</span>${ZY&&y===ZY.rok?T('jeszcze nie znamy','not known yet'):T('lista miała 85 miejsc','the chart had 85 places')}</p></li>`}).join('')}</ol>`;
  if(!was)P.showModal();P.scrollTop=0;if(was&&f)P.querySelector(`[data-d="${f}"]`)?.focus({preventScroll:true})}
 function numer(max){const i=$('jump'),n=parseInt(i.value);if(n>=1&&n<=max)return n;s.nr=i.value='';i.placeholder=`1-${max}`;i.focus();return 0}
 /* Na telefonie najpierw chowamy klawiaturę i czekamy, aż ekran przestanie się ruszać. Dopiero potem przewijamy albo otwieramy okienko */
@@ -383,14 +394,15 @@ document.addEventListener('click',e=>{if(e.target.closest('#pop'))return;const b
  l.style.left=Math.max(0,Math.min(box.clientWidth-l.offsetWidth,mid(bar)-box.getBoundingClientRect().left-l.offsetWidth/2))+'px';popup(+box.dataset.dec,+bar.dataset.y)});
 document.addEventListener('click',e=>{const dot=e.target.closest('svg[data-id]')&&read(e);if(dot)return goTo(dot);
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.set){const f=document.activeElement===b;if(d.set==='g')s.v=s.last[d.val];else s[d.set]=d.val;/* Łącznie to tylko rankingi, bo edycja należy do jednego radia */if(d.set==='st'&&d.val==='l')s.v=grp(s.v)==='edycje'?s.last.rankingi:s.v;s.n=100;show();if(f)document.querySelector(`[data-set="${d.set}"][data-val="${d.val}"]`)?.focus({preventScroll:true});if(['st','g','v'].includes(d.set)){hash(`${SLUG[s.st]}-${s.v}`);top_()}}
+ if(d.set){const f=document.activeElement===b;if(d.set==='g')s.v=s.last[d.val];else s[d.set]=d.val;if(d.set==='st'&&s.v==='czekamy')s.v='edycje';/* Łącznie to tylko rankingi, bo edycja należy do jednego radia */if(d.set==='st'&&d.val==='l')s.v=grp(s.v)==='edycje'?s.last.rankingi:s.v;s.n=100;show();if(f)document.querySelector(`[data-set="${d.set}"][data-val="${d.val}"]`)?.focus({preventScroll:true});if(['st','g','v'].includes(d.set)){hash(`${SLUG[s.st]}-${s.v}`);top_()}}
  else if(d.pick)pick(+d.pick);
  else if(d.m)miejsce(+d.m);else if(b.id==='jump-go')skocz();else if(b.id==='jump-all'){const n=numer(maxM);if(n)poKlaw(()=>miejsce(n))}
  else if(d.song)pick(+d.song);
  else if(b.id==='back'){karta(false);hash(`${SLUG[s.st]}-${s.v}`)}
  else if('art'in d){const l=b.nextElementSibling;l.hidden=!l.hidden;b.setAttribute('aria-expanded',!l.hidden)}
  else if(d.reszta){const l=d.reszta.split(',').map(z=>{const[id,i,p,c]=z.split(':').map(Number);return{s:by.get(id),i,p,c}}),o=b.previousElementSibling,n=o.children.length;o.insertAdjacentHTML('beforeend',piosenki(l));b.remove();o.children[n].firstChild.focus({preventScroll:true})}
- else if(d.ed){const ys=ST.l.y;const f=document.activeElement===b;rok(ys[ys.indexOf(s.ed[s.st])+ +d.ed]);if(f)document.querySelector(`[data-ed="${d.ed}"]`)?.focus({preventScroll:true})}
+ else if(d.rok)rok(+d.rok);
+ else if(d.ed){const ys=OS;const f=document.activeElement===b;rok(ys[ys.indexOf(s.ed[s.st])+ +d.ed]);if(f)document.querySelector(`[data-ed="${d.ed}"]`)?.focus({preventScroll:true})}
  else if(b.id==='more'){s.n+=200;show()}else if(b.id==='more-res')search(true);else if(d.go)goTo(+d.go);else if('rank'in d)goRank();else if(b.id==='home')home();else if(b.id==='info')info();else if(b.id==='jezyk')jezyk();else if(b.id==='motyw'){const m=jasny()?'dark':'light';zapis('twc-motyw',m);motyw(m)}else if(b.id==='tur-go'||b.id==='tur-i')turStart();else if(b.id==='tur-x'){pamiec(1);$('zapr').hidden=true;size()}else if(b.id==='pop-x')$('pop').close();else if(b.id==='more-pop')popup(+d.d,+d.y,true)});
 document.addEventListener('change',e=>{if(e.target.id==='ed')rok(+e.target.value)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='jump'){e.preventDefault();skocz()}});

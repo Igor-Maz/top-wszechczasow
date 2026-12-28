@@ -112,3 +112,9 @@ Pierwsza kontrola strażnika: bez sekretów, 29 z 29 testów, rankingi zgodne z 
 - **Test strony za każdym razem powstawał od nowa.** Skrypty do klikania ginęły razem z rozmową. Wniosek: jeden stały test w repo, najlepiej w 1.2.
 - **Rysunek na zrzucie jest szybszy niż opis** przy odstępach i położeniu. Dopiski umieszczać na pustym tle.
 - **Co powtórzyć:** krótkie rundy z jedną stroną do obejrzenia, Excel tylko z wątpliwościami, próba na kopii bazy, liczenie zamiast oceny na oko.
+## 2026-12-28: budowa wersji 1.2
+
+- **Próba na zeszłorocznych danych znalazła błąd, którego nie było widać w formacie.** Na końcu wątku forum jest tabela skoków, w której pierwsza liczba to skok, a nie miejsce. Dała 16 błędnych „pewnych" wierszy.
+- **Data publikacji była w danych, które już mieliśmy.** JSON radia mówi, że wyniki 6. Topu wyjdą 3.01 o 22:00. Pytanie go co 10 minut nic by nie dało.
+- **„Topu nie było" okazało się nieścisłe.** 1.01.2021 był „Top Zerowy" bez głosowania. Pamięć autora warto sprawdzać tak samo jak źródła.
+- **Prośba testera bywa w połowie zrobiona.** Strzałki już były, brakowało koloru.

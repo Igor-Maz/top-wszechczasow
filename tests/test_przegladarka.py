@@ -3,6 +3,7 @@
 Dane pochodzą z właściwej bazy, tylko do odczytu.
 """
 import re
+from datetime import datetime
 
 import pytest
 from playwright.sync_api import expect, sync_playwright
@@ -14,16 +15,26 @@ EKRANY = {"telefon": (360, 740), "komputer": (1280, 850)}
 CZERWONY, ROZOWY, POMARANCZOWY = "rgb(255, 75, 75)", "rgb(255, 95, 174)", "rgb(255, 122, 26)"
 
 
+NOWY = {"miejsce": "41", "wykonawca": "Zespół Testowy", "tytul": "Nowa Piosenka", "rok": ""}
+
+
 @pytest.fixture(scope="module")
-def adres(tmp_path_factory):
+def adresy(tmp_path_factory):
+    """Zwykła strona i strona w trakcie Topu: udajemy, że znamy miejsca 41-357, ułożone jak w 2024."""
     conn = connect()
     try:
-        html = buduj.zloz(buduj.SZABLON.read_text(encoding="utf-8"), buduj.pobierz(conn))
+        utwory = buduj.pobierz(conn)
     finally:
         conn.close()
-    plik = tmp_path_factory.mktemp("strona") / "index.html"
-    plik.write_text(html, encoding="utf-8")
-    return plik.as_uri()
+    lista = [{"miejsce": str(u[6]["2024"]), "wykonawca": u[2], "tytul": u[1], "rok": str(u[3])}
+             for u in utwory if u[6].get("2024", 0) > 41]
+    zywo = buduj.na_zywo(utwory, [*lista, NOWY], datetime(2027, 1, 3, 14, 10))
+    szablon, folder, wynik = buduj.SZABLON.read_text(encoding="utf-8"), tmp_path_factory.mktemp("strona"), {}
+    for nazwa, z in (("zwykla", None), ("zywo", zywo)):
+        plik = folder / f"{nazwa}.html"
+        plik.write_text(buduj.zloz(szablon, utwory, z), encoding="utf-8")
+        wynik[nazwa] = plik.as_uri()
+    return wynik
 
 
 @pytest.fixture(scope="module")
@@ -35,7 +46,16 @@ def przegladarka():
 
 
 @pytest.fixture(params=EKRANY)
-def strona(request, przegladarka, adres):
+def strona(request, przegladarka, adresy):
+    yield from otworz(request, przegladarka, adresy["zwykla"])
+
+
+@pytest.fixture(params=EKRANY)
+def na_zywo(request, przegladarka, adresy):
+    yield from otworz(request, przegladarka, adresy["zywo"])
+
+
+def otworz(request, przegladarka, adres):
     w, h = EKRANY[request.param]
     ctx = przegladarka.new_context(viewport={"width": w, "height": h}, reduced_motion="reduce")
     ctx.route(re.compile("^https?://"), lambda r: r.abort())  # test nie zależy od internetu
@@ -131,3 +151,65 @@ def test_przewodnik_przechodzi_wszystkie_kroki(strona):
         expect(strona.locator("#tb span")).to_have_text(f"{nr} z {ile}")
         strona.locator("#tb-n").click()
     expect(strona.locator("#tb")).to_contain_text("To wszystko")
+# ---------- 6. Top na żywo ----------
+
+def test_bez_danych_nie_ma_sladu_trybu_na_zywo(strona):
+    zamknij_powitanie(strona)
+    assert strona.locator(".zy").count() == 0
+    assert strona.locator('#ed option', has_text="2026").count() == 0
+
+
+def test_na_zywo_start_zostaje_na_2025_i_prowadzi_do_2026(na_zywo):
+    zamknij_powitanie(na_zywo)
+    expect(na_zywo.locator("#ed")).to_have_value("2025")
+    na_zywo.locator('[data-rok="2026"]').click()
+    expect(na_zywo.locator("#ed")).to_have_value("2026")
+    expect(na_zywo.locator(".zy")).to_contain_text("niedziela, 14:10")
+    expect(na_zywo.locator(".zy")).to_contain_text("317 z 357 miejsc, najwyższe to 41")
+    assert na_zywo.locator("#main ol > li").count() == 317
+    assert na_zywo.locator("#main .up").count() and na_zywo.locator("#main .dn").count()
+
+
+def test_nieznany_utwor_ma_karte_bez_roku(na_zywo):
+    zamknij_powitanie(na_zywo)
+    na_zywo.locator("#q").fill("nowa piosenka")
+    na_zywo.locator("#res [data-pick]").first.click()
+    karta = na_zywo.locator("#song")
+    expect(karta).to_contain_text("6. Top, na żywo: 41. miejsce")
+    assert "null" not in karta.inner_text() and "undefined" not in karta.inner_text()
+
+
+def test_jeszcze_nie_zabrzmialy(na_zywo):
+    zamknij_powitanie(na_zywo)
+    na_zywo.locator('#vw [data-val="czekamy"]').click()
+    expect(na_zywo.locator("#main")).to_contain_text("Do końca zostało 40 miejsc")
+    expect(na_zywo.locator("#main li").first).to_contain_text("Nothing Compares 2 U")
+    assert na_zywo.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    na_zywo.locator('#st [data-val="t"]').click()
+    expect(na_zywo.locator("#ed")).to_have_value("2019")
+
+
+def test_to_samo_miejsce_w_trwajacym_topie(na_zywo):
+    zamknij_powitanie(na_zywo)
+    na_zywo.locator("#jump").fill("5")
+    na_zywo.locator("#jump-all").click()
+    expect(na_zywo.locator("#pop li").first).to_contain_text("jeszcze nie znamy")
+
+
+def test_rankingi_nie_licza_trwajacego_topu(przegladarka, adresy):
+    wyniki = []
+    for adres in adresy.values():
+        ctx = przegladarka.new_context(viewport={"width": 1280, "height": 850})
+        ctx.route(re.compile("^https?://"), lambda r: r.abort())
+        page = ctx.new_page()
+        page.goto(adres)
+        teksty = []
+        for radio in ("radio357", "trojka", "lacznie"):
+            for widok in ("ranking", "wykonawcy", "kraje", "albumy", "dekady"):
+                page.evaluate("h => { location.hash = h }", f"{radio}-{widok}")
+                page.wait_for_function("h => document.querySelector(`#vw [data-val=${h}]`)?.ariaPressed === 'true'", arg=widok)
+                teksty.append(page.locator("#main").inner_text())
+        ctx.close()
+        wyniki.append(teksty)
+    assert len(set(wyniki[0])) == 15
+    assert wyniki[0] == wyniki[1]

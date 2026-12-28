@@ -35,3 +35,7 @@
 | **Strażnik** | Subagent do niezależnej kontroli: sprawdza i raportuje, niczego nie zmienia |
 | **Architekt** | Skill do rozmowy projektowej, zanim powstanie kod |
 | **Wydanie** | Zamknięcie wersji: kontrola, dokumenty, tag, push, link dla odbiorców i retro; prowadzi je skill `wydanie` |
+| **Na żywo** | Tryb strony w trakcie emisji 6. Topu: niepełna edycja 2026 z miejsc zatwierdzonych przez autora |
+| **Do akceptacji** | Lista miejsc znalezionych przez skrypt (`data/top6/do_akceptacji.csv`); bez zgody autora nie trafia na stronę |
+| **Top Zerowy** | Audycja Radia 357 z 1.01.2021: prywatne listy prowadzących, bez głosowania; nie jest edycją |
+| **Hosting statyczny** | Serwer, który tylko podaje gotowe pliki, bez bazy i logowania; wystarcza dla naszej strony |
