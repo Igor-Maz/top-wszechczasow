@@ -42,6 +42,10 @@ Strona jest niezależna od Power BI: powstaje w kodzie i czyta dane prosto z baz
 | Rankingi | Piosenki, Wykonawcy, Kraje, Albumy, Dekady |
 | Edycje | Lista, Nowości, Powroty, Skoki (awanse i spadki) |
 
+**Edycje to jedna oś lat obu radiów:** od 2025 strzałką w lewo do 1983. Kolor i skala radia idą za rokiem (2021-2025 Radio 357, 1983-2019 Trójka). Kliknięcie „Radio 357" lub „Trójka" przenosi do ostatnio oglądanego topu tego radia. „Łącznie" ma tylko rankingi, więc z Edycji prowadzi do nich. Zmiany miejsc, nowości i powroty nadal liczymy w obrębie jednego radia. „W innych latach" pokazuje zawsze oba radia.
+
+**Kraje:** punkty i piosenki według kraju wykonawcy; „Międzynarodowe" na końcu, bez miejsca. **Albumy:** tylko płyty z co najmniej dwiema piosenkami w topach danej zakładki, według sumy punktów; „singiel" się nie liczy. Wiersz kraju, albumu i wykonawcy rozwija listę piosenek, po 10.
+
 Strona startowa i przypięty nagłówek zostają jak w 1.0. Na telefonie skala radia chowa się przy przewijaniu.
 
 **Nawigacja edycji** (strzałki, rok, numer miejsca, „Idź", „W innych latach") jest przypięta i mieści się w jednym rzędzie. Na telefonie zajmuje miejsce tytułu listy, a tytuł przewija się z listą. Zmiana roku w środku listy zostawia nas przy tym samym miejscu.
@@ -52,17 +56,16 @@ Strona startowa i przypięty nagłówek zostają jak w 1.0. Na telefonie skala r
 
 | Krok | Status |
 |---|---|
-| 1. Nowy układ zakładek | Gotowe, do oceny autora. Kraje i Albumy to na razie puste zakładki |
+| 1. Nowy układ zakładek | Gotowe |
 | 2. „Co było na tym miejscu": przycisk „W innych latach" przy numerze miejsca | Poprawione po błędzie na telefonie, sprawdzone przez autora na telefonie |
 | 3. Nowości, powroty, awanse i spadki każdej edycji | Gotowe, do oceny autora |
 | 4. Wiek utworu na jego karcie | Gotowe, do oceny autora |
 | 5. Tekst okna „i" i stopki, 2-3 propozycje | Odłożone, autor zastanowi się nad treścią |
-| 6. Kraje: źródło, lista do ręcznej kontroli, ranking | Dane zebrane, wątpliwe pozycje u autora w Excelu |
-| 7. Albumy: źródło, poprawa obecnych 360, panel i ranking | Dane zebrane, wątpliwe pozycje u autora w Excelu |
+| 6. Kraje: źródło, lista do ręcznej kontroli, ranking | Gotowe, 324 wykonawców, do oceny autora |
+| 7. Albumy: źródło, poprawa obecnych 360, panel i ranking | Gotowe, 649 utworów, w tym 9 singli, do oceny autora |
 | 8. Kod gotowy na edycję za 2026 | Przed 1.01 |
-| 9. Interaktywny przewodnik | Podstawowa wersja gotowa, do oceny autora; krok z albumami po ich dodaniu |
-
-Puste zakładki muszą zniknąć lub zostać wypełnione, zanim link trafi do rodziny.
+| 9. Interaktywny przewodnik | Gotowy, z krokiem o albumach; po dodaniu edycji za 2026 do sprawdzenia |
+| 10. Wspólna oś edycji obu radiów | Gotowe, do oceny autora |
 
 **Zasady:**
 - Nowość: utworu nie było w żadnym wcześniejszym topie tego samego radia. Powrót: był wcześniej, ale nie w poprzednim topie. W Trójce liczy się pierwsza setka.
@@ -73,7 +76,7 @@ Puste zakładki muszą zniknąć lub zostać wypełnione, zanim link trafi do ro
 ### Przewodnik
 Zaproszenie „Pokaż mi, jak to działa" nad zakładkami i przycisk w oknie „i", bez automatycznego startu. Ekran ciemnieje, świeci jeden element, obok dymek z „Zakończ", „Wstecz" i „Dalej". „Wstecz" odtwarza ekran sprzed kroku. Po przejściu lub zamknięciu zaproszenie znika na tym urządzeniu; przewodnik zostaje w oknie „i".
 
-Trasa: Again w topie za 2025 → kropka 2019 na wykresie → rok wcześniej → (telefon: karta) → ranking łączny → pokazanie 24. miejsca → Stale obecne → Wykonawcy → Pink Floyd → Another Brick in the Wall → wyszukiwarka → logo. 12 kroków na telefonie, 11 na komputerze. Liczby w dymkach pochodzą z danych. Po dodaniu edycji za 2026 trasę trzeba sprawdzić ponownie.
+Trasa: Again w topie za 2025 → kropka 2019 na wykresie → rok wcześniej → (telefon: karta) → ranking łączny → pokazanie 24. miejsca → Stale obecne → Albumy → najlepsza płyta → Wykonawcy → Pink Floyd → Another Brick in the Wall → wyszukiwarka → logo. 14 kroków na telefonie, 13 na komputerze. Liczby w dymkach pochodzą z danych. Po dodaniu edycji za 2026 trasę trzeba sprawdzić ponownie.
 
 ### Źródła krajów i albumów, próba z 28.12
 | Źródło | Kraje (324 wykonawców) | Albumy |
@@ -82,14 +85,14 @@ Trasa: Again w topie za 2025 → kropka 2019 na wykresie → rok wcześniej → 
 | iTunes, próbka 17 ze 121 bez wyniku | nie dotyczy | Właściwy album ok. co drugi raz, reszta to składanki lub brak |
 | MusicBrainz | nie użyto | Większość zapytań odrzucona, odpada |
 
-Plan: Wikidata, potem iTunes, potem propozycja Claude dla reszty. Autor dostaje plik tylko z wątpliwymi pozycjami. Nic nie trafia do bazy przed jego kontrolą.
+Plan: Wikidata, potem iTunes, potem propozycja Claude dla reszty. Autor dostał plik z 94 wątpliwymi pozycjami i zmienił 4 (U8, „Jolka, Jolka pamiętasz", „Take My Breath Away", „GoldenEye"). Wynik leży w `db/korekty/*.csv` i jest źródłem prawdy; import Trójki go nie nadpisuje. 136 albumów pochodzi tylko z archiwum LPMN, bez drugiego źródła.
 
 **Styczeń:** edycja za 2026, potem ewentualnie inne topy Radia 357 jako osobne zakładki, bez doliczania do Łącznie.
 
 ## 4. Kolejność dalszego rozwoju
 1. **Trójka, 27 edycji (1983, 1994-2019):** gotowe w wersji 1.0.
 2. **Power BI i edycja za 2026:** styczeń.
-3. **Albumy** (360 z 649 utworów już ma album z archiwum LPMN), potem **kraje**, potem **gatunki**. Wytwórnie: niepewne.
+3. **Albumy i kraje:** gotowe w 1.1. Potem **gatunki**. Wytwórnie: niepewne.
 4. **Rozdzielanie duetów** na osobnych wykonawców.
 
 **Poza projektem:** podział na solistów i zespoły, długość utworu, topy polskie, metalowe i tematyczne; hosting, konta użytkowników, aktualizacja na żywo, odtwarzanie muzyki.

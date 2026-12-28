@@ -15,11 +15,11 @@ ZNACZNIK = "__DANE__"
 
 
 def pobierz(conn) -> list[list]:
-    """Wiersz na utwór: [id, tytuł, wykonawca, rok, album, czy polski, {rok edycji: miejsce}]."""
+    """Wiersz na utwór: [id, tytuł, wykonawca, rok, album, kraj wykonawcy, {rok edycji: miejsce}]."""
     with conn.cursor() as cur:
         cur.execute("""
             SELECT s.song_id, s.title, a.artist_name, s.rok_wydania, COALESCE(s.album, ''),
-                   (a.kraj IS NOT DISTINCT FROM 'Polska')::int,
+                   COALESCE(a.kraj, ''),
                    json_object_agg(n.rok, fp.pozycja ORDER BY n.rok)
             FROM fact_positions fp
             JOIN dim_notowania n USING (notowanie_id)

@@ -2,7 +2,7 @@
 
 Analiza Topu Radia 357 (2021-2025) i Trójkowego Topu Wszech Czasów (1983, 1994-2019). Projekt nieoficjalny.
 
-Dane: publiczne [wyniki Radia 357](https://radio357.pl/top/wyniki/), archiwum audycji Marka Niedźwieckiego (lpmn.pl) i strona Trójki. Dokumentacja: [PRD](docs/PRD.md), [decyzje](docs/decisions.md), [słownik](docs/glossary.md), [wnioski](docs/lessons-learned.md).
+Dane: publiczne [wyniki Radia 357](https://radio357.pl/top/wyniki/), archiwum audycji Marka Niedźwieckiego (lpmn.pl) i strona Trójki. Kraje i albumy: Wikidata, iTunes i ręczna kontrola. Dokumentacja: [PRD](docs/PRD.md), [decyzje](docs/decisions.md), [słownik](docs/glossary.md), [wnioski](docs/lessons-learned.md).
 
 ## Instalacja (PowerShell)
 Wymagane: Python 3.14, PostgreSQL 18.
@@ -14,6 +14,7 @@ Wymagane: Python 3.14, PostgreSQL 18.
 5. Utwórz bazę `top_wszechczasow` i wczytaj do niej `db/schema.sql`.
 6. `python -m src.scraper.radio357_json`
 7. `python -m src.scraper.trojka_import`
+8. `python -m src.scraper.kraje_albumy`
 
 ## Najczęstsze polecenia
 | Polecenie | Działanie |
@@ -21,6 +22,7 @@ Wymagane: Python 3.14, PostgreSQL 18.
 | `python -m src.scraper.radio357_json --proba` | Pokazuje zmiany bez zapisu do bazy |
 | `python -m src.scraper.radio357_json` | Pobiera dane i aktualizuje bazę |
 | `python -m src.scraper.trojka_import` | Wczytuje 27 edycji Trójki |
+| `python -m src.scraper.kraje_albumy` | Wpisuje kraje i albumy z `db/korekty/*.csv`; wypisuje, czego brakuje |
 | `python -m src.strona.buduj` | Buduje stronę dla rodziny do `build/index.html` |
 | `python -m pytest` | Testy, na osobnej bazie tymczasowej |
 
@@ -28,5 +30,5 @@ Wymagane: Python 3.14, PostgreSQL 18.
 - [x] Schemat i import 5 edycji: 471 utworów, 256 wykonawców, lata wydania
 - [x] Import Trójki: 27 edycji, 182 utwory wspólne z 357, 178 nowych
 - [x] Strona, wersja 1.0 (27.12.2026): Radio 357, Trójka i Łącznie
-- [ ] Strona, wersja 1.1 (branch `wersja-1.1`): gotowe trzy poziomy zakładek, nowości, powroty, skoki, „co było na tym miejscu" i wiek utworu i podstawowy przewodnik; kraje i albumy czekają na ręczną kontrolę
+- [ ] Strona, wersja 1.1 (branch `wersja-1.1`): gotowe trzy poziomy zakładek, nowości, powroty, skoki, „co było na tym miejscu", wiek utworu, przewodnik, rankingi krajów i albumów, wspólna oś edycji obu radiów; zostają teksty okna „i" i kod na edycję za 2026
 - [ ] Power BI i edycja za 2026

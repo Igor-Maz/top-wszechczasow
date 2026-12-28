@@ -116,10 +116,11 @@ def zapisz(conn, utwory: dict[int, dict]) -> dict[str, int]:
                     zmiany["polaczone_z_357"] += 1
 
             if z_357:
-                # Tytuł, wykonawca i rok pochodzą z radia. Z LPMN bierzemy tylko album.
+                # Tytuł, wykonawca i rok pochodzą z radia. Z LPMN bierzemy tylko brakujący album,
+                # bo albumy w bazie są sprawdzone ręcznie (kraje_albumy.py).
                 cur.execute("""
-                    UPDATE dim_songs SET lpmn_id = %s, album = %s WHERE song_id = %s
-                    AND (lpmn_id, album) IS DISTINCT FROM (%s, %s)""",
+                    UPDATE dim_songs SET lpmn_id = %s, album = COALESCE(album, %s) WHERE song_id = %s
+                    AND (lpmn_id, album) IS DISTINCT FROM (%s, COALESCE(album, %s))""",
                     (lpmn_id, u["album"], song_id, lpmn_id, u["album"]))
             else:
                 wykonawca = nazwa_wykonawcy(u["wykonawca"], znani)
@@ -140,9 +141,10 @@ def zapisz(conn, utwory: dict[int, dict]) -> dict[str, int]:
                     zmiany["nowe"] += 1
                 else:
                     cur.execute("""
-                        UPDATE dim_songs SET title = %s, rok_wydania = %s, album = %s
-                        WHERE song_id = %s
-                        AND (title, rok_wydania, album) IS DISTINCT FROM (%s, %s, %s)""",
+                        UPDATE dim_songs SET title = %s, rok_wydania = %s,
+                            album = COALESCE(album, %s)
+                        WHERE song_id = %s AND (title, rok_wydania, album)
+                            IS DISTINCT FROM (%s, %s, COALESCE(album, %s))""",
                         (*pola, song_id, *pola))
                     zmiany["poprawione"] += cur.rowcount
 

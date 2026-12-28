@@ -35,4 +35,7 @@ Dziennik ważnych decyzji: co wybraliśmy, dlaczego i co odpadło. Szczegółowe
 | D29 | 2026-12-28 | Wiek utworu liczymy względem najnowszego topu (zastąpiona przez D30) | Jedna zasada dla wszystkich utworów, uzupełnia D22 | Ostatni top, w którym był utwór |
 | D30 | 2026-12-28 | Wiek utworu liczymy na 2027 | Strona będzie używana 1-3.01.2027 | Najnowszy top (D29, zastąpiona przez D30) |
 | D31 | 2026-12-28 | Na telefonie karta utworu to osobny ekran po wybraniu piosenki | Strona startowa od razu pokazuje listę | Karta nad listą, jak w 1.0 |
-| D32 | 2026-12-28 | Przewodnik zaczyna się od przycisku, ma 11-12 kroków i pokazuje wyszukiwarkę | Dłuższej trasy mało kto dokończy, a wyszukiwarka jest najważniejsza podczas audycji | Trasa z 14-15 kliknięć, automatyczny start |
+| D32 | 2026-12-28 | Przewodnik zaczyna się od przycisku, ma 13-14 kroków i pokazuje wyszukiwarkę | Dłuższej trasy mało kto dokończy, a wyszukiwarka jest najważniejsza podczas audycji | Trasa z 14-15 kliknięć, automatyczny start |
+| D33 | 2026-12-28 | Edycje obu radiów to jedna oś lat, a kolor idzie za rokiem; Łącznie ma tylko rankingi | Strzałką przechodzi się od 2025 do 1983 bez zmiany zakładki | Osobne osie Radia 357, Trójki i fioletowe Łącznie |
+| D34 | 2026-12-28 | Sprawdzone kraje i albumy leżą w `db/korekty/*.csv`, a import Trójki uzupełnia tylko puste albumy | Poprawki autora przetrwają ponowny import i są w historii Gita | Poprawki tylko w bazie |
+| D35 | 2026-12-28 | Ranking albumów obejmuje płyty z co najmniej dwiema piosenkami, bez singli | Jedna piosenka to ranking piosenek, nie płyt | Wszystkie albumy; średnia punktów |

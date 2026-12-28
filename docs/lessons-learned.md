@@ -88,3 +88,9 @@ Dotyczy tylko wersji 1.0.
 - **Kodu nie sprawdził nikt niezależny.** Testy pisał ten sam Claude, który pisał kod. Wniosek: subagent `straznik` przed wydaniem wersji i po zmianach w bazie lub hasłach.
 - **Osobny deweloper jest zbędny.** Budowanie wymaga całego kontekstu, a ten ma główna rozmowa. Skill pasuje do rozmowy z autorem, subagent do niezależnej kontroli.
 - **Co powtórzyć:** krótkie rundy uwag po teście na telefonie, próba na kopii bazy, porównanie z drugim źródłem oraz decyzje i słownik w osobnych plikach.
+
+## 2026-12-28: kraje, albumy i wspólna oś
+
+- **Ponowny import mógł skasować ręczne poprawki.** Import Trójki wpisywał album z archiwum przy każdym uruchomieniu. Wniosek: przed ręczną poprawką sprawdzić, kto jeszcze zapisuje to samo pole.
+- **Ten sam album ma kilka pisowni.** „Love over Gold" i „Love Over Gold" albo dwa rodzaje apostrofu rozbiłyby jedną płytę na dwie. Z drugiej strony „Live" to dwie różne płyty, TSA i Lombardu, więc sam tytuł nie wystarcza.
+- **Excel tylko z wątpliwościami działa.** 94 pozycje do przejrzenia zamiast 973, z czego 4 do zmiany.
