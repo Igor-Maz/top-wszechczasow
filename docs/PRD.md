@@ -74,7 +74,7 @@ Strona startowa i przypięty nagłówek zostają jak w 1.0. Na telefonie skala r
 - Album: pierwszy album studyjny z tym utworem. „Singiel" tylko wtedy, gdy żadnego albumu nie ma.
 
 ### Przewodnik
-Zaproszenie „Pokaż mi, jak to działa" nad zakładkami i przycisk w oknie „i", bez automatycznego startu. Ekran ciemnieje, świeci jeden element, obok dymek z „Zakończ", „Wstecz" i „Dalej". „Wstecz" odtwarza ekran sprzed kroku. Po przejściu lub zamknięciu zaproszenie znika na tym urządzeniu; przewodnik zostaje w oknie „i".
+Zaproszenie „Pokaż mi, jak to działa" nad zakładkami i przycisk w oknie „i", bez automatycznego startu. Ekran ciemnieje poza fragmentem, o którym mowa (karta utworu, kawałek listy, wyniki wyszukiwania). Obwoluta świeci wokół tego, co kliknąć, obok stoi dymek z „Zakończ", „Wstecz" i „Dalej". „Wstecz" odtwarza ekran sprzed kroku. Po przejściu lub zamknięciu zaproszenie znika na tym urządzeniu; przewodnik zostaje w oknie „i".
 
 Trasa: Again w topie za 2025 → kropka 2019 na wykresie → rok wcześniej → (telefon: karta) → ranking łączny → pokazanie 24. miejsca → Stale obecne → Albumy → najlepsza płyta → Wykonawcy → Pink Floyd → Another Brick in the Wall → wyszukiwarka → logo. 14 kroków na telefonie, 13 na komputerze. Liczby w dymkach pochodzą z danych. Po dodaniu edycji za 2026 trasę trzeba sprawdzić ponownie.
 

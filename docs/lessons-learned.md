@@ -94,3 +94,4 @@ Dotyczy tylko wersji 1.0.
 - **Ponowny import mógł skasować ręczne poprawki.** Import Trójki wpisywał album z archiwum przy każdym uruchomieniu. Wniosek: przed ręczną poprawką sprawdzić, kto jeszcze zapisuje to samo pole.
 - **Ten sam album ma kilka pisowni.** „Love over Gold" i „Love Over Gold" albo dwa rodzaje apostrofu rozbiłyby jedną płytę na dwie. Z drugiej strony „Live" to dwie różne płyty, TSA i Lombardu, więc sam tytuł nie wystarcza.
 - **Excel tylko z wątpliwościami działa.** 94 pozycje do przejrzenia zamiast 973, z czego 4 do zmiany.
+- **Podświetlenie samego przycisku nie wystarcza.** Przewodnik ma dwie warstwy: co kliknąć i na co patrzeć. Bez jasnego wykresu lub listy dymek opisywał coś, czego nie było widać.

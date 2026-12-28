@@ -24,7 +24,7 @@ h1{font-size:clamp(46px,8vw,84px);letter-spacing:-.01em}
 #home{all:unset;cursor:pointer}#home:focus-visible{outline:3px solid #161416;outline-offset:4px}
 /* Po przewinięciu do listy logo i wyszukiwarka zostają na górze w małej wersji (60 px) */
 .mini>.w{position:fixed;z-index:3;inset:0 0 auto;height:60px;max-width:none;background:var(--a);grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
-.mini h1{font-size:25px;white-space:nowrap}.mini #q{height:42px;font-size:16px;padding:0 12px;border-radius:10px}.mini .find{position:static}.mini #res{inset:60px 12px auto;max-width:640px;margin-left:auto}
+.mini h1{font-size:25px;white-space:nowrap}.mini #q{height:42px;font-size:16px;padding:0 12px;border-radius:10px}.mini #res{inset:52px 0 auto}
 #q{flex:1;min-width:0;width:100%;height:56px;border:0;border-radius:12px;padding:0 18px;background:#161416;color:var(--ink);font-size:19px}
 #q::placeholder{color:#cfc5c2}
 #res{position:absolute;z-index:5;inset:62px 0 auto;background:var(--pan);color:var(--ink);border-radius:12px;box-shadow:0 14px 40px #000a;max-height:70vh;overflow:auto}
@@ -129,9 +129,9 @@ html:has(#pop[open]),html:has(body.karta){overflow:hidden}
 /* Przewodnik: ekran ciemnieje, świeci jeden element, obok dymek */
 #zapr{display:flex;align-items:center;gap:4px;margin:12px 0 2px}#tur-go{flex:1;display:flex;align-items:center;gap:12px;text-align:left;min-height:54px;border:0;border-radius:12px;padding:6px 14px;background:var(--ink);color:#161416;font-weight:700;line-height:1.2}#tur-go small{display:block;font-weight:400;font-size:14px}#tur-go svg{flex:none;width:30px;height:30px}#tur-x{flex:none;width:44px;height:44px;border:0;background:none;color:var(--soft);font-size:26px}
 .leg .btn{margin-bottom:4px;background:var(--ink);color:#161416;font-weight:700}
-#tur{position:fixed;inset:0;z-index:20;touch-action:none}#tl{position:fixed;border-radius:12px;box-shadow:0 0 0 3px var(--ink),0 0 0 300vmax #000b;pointer-events:none}
+#tur{position:fixed;inset:0;z-index:20;touch-action:none}#tl{position:fixed;border-radius:12px;box-shadow:0 0 0 3px var(--ink);pointer-events:none}#tc{position:absolute;inset:0;width:100%;height:100%}
 #tb{position:fixed;width:min(340px,calc(100vw - 24px));background:var(--ink);color:#161416;border-radius:14px;padding:14px 16px 8px;box-shadow:0 10px 40px #000}#tb p{margin:0 0 6px;font-size:17px;line-height:1.35}#tb div{display:flex;align-items:center;gap:6px;font-size:14px}#tb span{flex:1;color:#5d5452}#tb button{min-height:44px;border:0;background:none;color:#161416;padding:0 8px;font-size:16px}#tb #tb-n{font-weight:700;text-decoration:underline;text-underline-offset:3px}#tb :focus-visible{outline-color:#161416}
-@media(prefers-reduced-motion:no-preference){#tl{animation:puls 1.4s ease-in-out infinite alternate}@keyframes puls{to{box-shadow:0 0 0 7px var(--a),0 0 0 300vmax #000b}}.dial i{transition:left .25s}.band{transition:background .25s}}
+@media(prefers-reduced-motion:no-preference){#tl{animation:puls 1.4s ease-in-out infinite alternate}@keyframes puls{to{box-shadow:0 0 0 7px var(--a)}}.dial i{transition:left .25s}.band{transition:background .25s}}
 </style></head><body data-st="r">
 <header class="band"><div class="w"><h1><button id="home" aria-label="Top Wszech Czasów, strona główna">Top Wszech Czasów</button></h1>
 <div class="find"><input id="q" type="search" placeholder="Wpisz tytuł lub wykonawcę" aria-label="Szukaj piosenki lub wykonawcy" autocomplete="off" enterkeyhint="search">
@@ -140,7 +140,7 @@ html:has(#pop[open]),html:has(body.karta){overflow:hidden}
 <div class="lists"><div id="zapr" hidden><button id="tur-go"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15"/><path d="M12 9l9 6-9 6z" fill="#f8f3ee"/></svg><span>Pokaż mi, jak to działa<small>Krótki spacer po stronie</small></span></button><button id="tur-x" aria-label="Ukryj zaproszenie">×</button></div><nav><div class="dial" aria-hidden="true"><i></i></div><div id="st" role="group" aria-label="Zakres"></div><div class="grp" id="gr" role="group" aria-label="Rankingi albo edycje"></div><div class="tabs" id="vw" role="group" aria-label="Widok"></div><h2 id="ttl"></h2><div id="nc"></div></nav>
 <main id="main"></main></div></div>
 <dialog id="pop" aria-labelledby="pop-h"></dialog>
-<div id="tur" hidden><div id="tl"></div><div id="tb" role="dialog" aria-label="Przewodnik" aria-live="polite"></div></div>
+<div id="tur" hidden><svg id="tc" aria-hidden="true"><mask id="tm"><rect width="100%" height="100%" fill="#fff"/><g id="tg"></g></mask><rect width="100%" height="100%" fill-opacity=".73" mask="url(#tm)"/></svg><div id="tl"></div><div id="tb" role="dialog" aria-label="Przewodnik" aria-live="polite"></div></div>
 <button id="back" hidden>Wróć do listy</button>
 <footer><div class="w" id="legenda">
 <h3>Skąd są miejsca</h3><p>Radio 357: publiczne wyniki na radio357.pl. Trójka: archiwum lpmn.pl (1983-2017) i artykuły Trójki (2018-2019). Z Trójki znamy pierwszą setkę, a z 1983 roku 85 miejsc.</p>
@@ -353,24 +353,29 @@ $('q').addEventListener('input',()=>search());$('q').addEventListener('focus',()
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter')$('res').querySelector('[data-pick]')?.click();if(e.key==='Escape')$('res').hidden=true});
 addEventListener('hashchange',route);
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.find'))$('res').hidden=true});
-/* Przewodnik. Liczby w dymkach pochodzą z danych. t: element, x: tekst, go: co zrobić zamiast kliknięcia, gdy: warunek */
+/* Przewodnik. Liczby w dymkach pochodzą z danych. t: element, x: tekst, go: co zrobić zamiast kliknięcia, gdy: warunek.
+   Obwoluta pokazuje, co kliknąć, a okno: jaki fragment strony zostaje jasny. bok: na komputerze dymek stoi obok okna, pod: na telefonie pod tym elementem */
 const AG=S.find(x=>x.t==='Again'&&x.a==='Archive'),AB=S.find(x=>x.t.startsWith('Another Brick in the Wall')&&x.a==='Pink Floyd');
 const $q=c=>document.querySelector(c),mce=()=>ranking().find(r=>r.s===AG).i;
+const ramka=e=>{const b=e.getBoundingClientRect();return{l:b.left,t:b.top,w:b.width,h:b.height}};
+/* Lista od tytułu (na telefonie w Edycjach od nawigacji) do trzeciego wiersza za wybranym */
+const lista=id=>{const L=[...document.querySelectorAll('#main>ol>li')],e=L[Math.min(L.length-1,(id?L.indexOf($('s'+id)):0)+3)],m=ramka($('main')),g=$('ttl').offsetHeight?$('ttl'):$('nc'),t=g.getBoundingClientRect().top;return[{l:m.l-6,t,w:m.w+12,h:Math.min(innerHeight-6,e.getBoundingClientRect().bottom)-t}]};
+const wAG=()=>$('s'+AG.id);
 const KROKI=[
 {t:()=>$('s'+AG.id)?.firstChild,x:()=>`Każdą piosenkę na liście można otworzyć. Zobacz „Again”, ${AG.m[2025]}. miejsce w topie za 2025.`},
-{t:()=>$q('#song [data-dot="2019"]'),go:()=>goTo(2019),x:()=>'Wykres pokazuje historię piosenki od 1983 roku. W 2019 „Again” mocno spadło. Kliknij tę kropkę.'},
-{t:()=>$q('[data-ed="-1"]'),x:()=>`To Top Trójki za 2019, „Again” jest na ${AG.m[2019]}. miejscu. Strzałka w lewo cofa o rok.`},
-{t:()=>$('s'+AG.id)?.firstChild,gdy:()=>!wide.matches,x:()=>`W topie za 2018 „Again” było na ${AG.m[2018]}. miejscu. Kliknij, żeby wrócić do karty piosenki.`},
+{t:()=>$q('#song [data-dot="2019"]'),okno:()=>[ramka($('song'))],bok:-1,pod:()=>$q('#song svg'),go:()=>goTo(2019),x:()=>'Wykres pokazuje historię piosenki od 1983 roku. W 2019 „Again” mocno spadło. Kliknij tę kropkę.'},
+{t:()=>$q('[data-ed="-1"]'),okno:()=>lista(AG.id),bok:1,pod:wAG,x:()=>`To Top Trójki za 2019, „Again” jest na ${AG.m[2019]}. miejscu. Strzałka w lewo cofa o rok.`},
+{t:()=>$('s'+AG.id)?.firstChild,gdy:()=>!wide.matches,okno:()=>lista(AG.id),x:()=>`W topie za 2018 „Again” było na ${AG.m[2018]}. miejscu. Kliknij, żeby wrócić do karty piosenki.`},
 {t:()=>$q('#song [data-rank]'),x:()=>'Fioletowa liczba to miejsce w rankingu obu radiów razem. Kliknij ją.'},
-{t:()=>$('s'+AG.id)?.firstChild,go:()=>{},x:()=>`Oto ranking obu radiów. „Again” jest na ${mce()}. miejscu, gdy liczą się najwyższe pozycje. Kliknij „Dalej”.`},
+{t:()=>$('s'+AG.id)?.firstChild,go:()=>{},okno:()=>lista(AG.id),bok:1,x:()=>`Oto ranking obu radiów. „Again” jest na ${mce()}. miejscu, gdy liczą się najwyższe pozycje. Kliknij „Dalej”.`},
 {t:()=>$q('[data-set="sc"][data-val="s"]'),x:()=>'Ranking można też ułożyć inaczej: według tego, kto był w topach najczęściej. Kliknij „Stale obecne”.'},
-{t:()=>$q('#vw [data-val="albumy"]'),przed:()=>center(AG.id),x:()=>`Tutaj „Again” jest dopiero ${mce()}. Rankingi mają też kraje i albumy. Kliknij „Albumy”.`},
-{t:()=>$q('#main [data-art]'),x:()=>`Tu są płyty, z których w topach były co najmniej dwie piosenki. Kliknij „${$q('#main [data-art] b').textContent}”, żeby zobaczyć jakie.`},
+{t:()=>$q('#vw [data-val="albumy"]'),przed:()=>center(AG.id),okno:()=>lista(AG.id),bok:1,pod:wAG,x:()=>`Tutaj „Again” jest dopiero ${mce()}. Rankingi mają też kraje i albumy. Kliknij „Albumy”.`},
+{t:()=>$q('#main [data-art]'),okno:()=>lista(),bok:1,x:()=>`Tu są płyty, z których w topach były co najmniej dwie piosenki. Kliknij „${$q('#main [data-art] b').textContent}”, żeby zobaczyć jakie.`},
 {t:()=>$q('#vw [data-val="wykonawcy"]'),x:()=>'Tak samo rozwija się kraje i wykonawców. Zajrzyj teraz do wykonawców.'},
 {t:()=>[...document.querySelectorAll('[data-art]')].find(b=>b.querySelector('b').textContent==='Pink Floyd'),x:()=>'Kliknij wykonawcę, żeby rozwinąć jego piosenki.'},
 {t:()=>$('s'+AB.id)?.firstChild,x:()=>'Każda z nich też prowadzi do swojej karty. Otwórz „Another Brick in the Wall”.'},
 {t:()=>$('q'),go:()=>{$('q').value='hey jude';search()},x:()=>'Słyszysz coś w radiu? Najszybciej znajdziesz to tutaj. Kliknij, a wpiszę przykład.'},
-{t:()=>$('home'),nisko:1,x:()=>'Wystarczy fragment tytułu lub nazwisko. A kliknięcie w logo zawsze czyści ekran i wraca na początek.'}];
+{t:()=>$('home'),okno:()=>[ramka($('q')),ramka($('res'))],pod:()=>$('res'),x:()=>'Wystarczy fragment tytułu lub nazwisko. A kliknięcie w logo zawsze czyści ekran i wraca na początek.'}];
 let kr=[],slady=[],nr=0,cel=null,stoi=true,klatka=0;
 const pamiec=v=>{try{if(v)localStorage.setItem('twc-przewodnik','1');return localStorage.getItem('twc-przewodnik')}catch{return null}};
 /* „Wstecz” odtwarza ekran sprzed kroku */
@@ -383,15 +388,19 @@ function turStop(){$('tur').hidden=true;cel=null;cancelAnimationFrame(klatka);pa
 function dymek(x,koniec){$('tb').innerHTML=`<p>${x}</p><div><span>${koniec?'':`${nr+1} z ${kr.length}`}</span>${koniec?'<button id="tb-x">Zamknij</button>':`<button id="tb-x">Zakończ</button>${nr?'<button id="tb-w">Wstecz</button>':''}<button id="tb-n">Dalej</button>`}</div>`}
 /* Przewija do elementu, jeśli leży na liście albo w karcie. Pasek i zakładki są przypięte */
 function doCelu(e){const b=e.getBoundingClientRect(),P=$('song');
- if(P.contains(e)){const q=P.getBoundingClientRect();if(b.top<q.top+20||b.bottom>Math.min(q.bottom,innerHeight)-190)P.scrollTop+=b.top-q.top-q.height*.35}
+ if(P.contains(e)){const q=P.getBoundingClientRect(),v=!wide.matches&&e.closest('svg');if(v)P.scrollTop+=v.getBoundingClientRect().bottom-innerHeight+175;else if(b.top<q.top+20||b.bottom>Math.min(q.bottom,innerHeight)-190)P.scrollTop+=b.top-q.top-q.height*.35}
  else if($('main').contains(e)&&(b.top<head()+6||b.bottom>innerHeight-170))scrollBy({top:b.top-head()-Math.min(90,(innerHeight-head())*.2),behavior:'instant'})}
-function krok(){stoi=true;cel=null;$('tl').style.cssText='width:0;height:0;left:50%;top:-50px';$('tb').style.visibility='hidden';const k=kr[nr];slady[nr]=slad();
+function krok(){stoi=true;cel=null;$('tl').style.cssText='width:0;height:0;left:50%;top:-50px';$('tb').style.visibility='hidden';$('tg').innerHTML='';const k=kr[nr];slady[nr]=slad();
  if(!k){dymek('To wszystko. Miłego słuchania!',1);$('tb').style.cssText=`left:${(innerWidth-$('tb').offsetWidth)/2}px;top:38%`;$('tb-x').focus({preventScroll:true});return}
  setTimeout(()=>{if($('tur').hidden)return;k.przed?.();const e=k.t();if(!e){nr++;return krok()}doCelu(e);cel=k;dymek(k.x());$('tb-n').focus({preventScroll:true});cancelAnimationFrame(klatka);rysuj();$('tb').style.visibility='';stoi=false},60)}
 /* Pole do kliknięcia ma co najmniej 44 px, także dla kropki na wykresie */
 function pole(){const e=cel?.t();if(!e)return null;const b=e.getBoundingClientRect(),dx=Math.max(4,(44-b.width)/2),dy=Math.max(4,(44-b.height)/2);return{l:b.left-dx,t:b.top-dy,w:b.width+2*dx,h:b.height+2*dy}}
 function rysuj(){const p=pole();if(!p)return;Object.assign($('tl').style,{left:p.l+'px',top:p.t+'px',width:p.w+'px',height:p.h+'px'});
- const B=$('tb'),bh=B.offsetHeight,bw=B.offsetWidth,dol=p.t+p.h+14;B.style.left=Math.max(12,Math.min(innerWidth-bw-12,p.l+p.w/2-bw/2))+'px';B.style.top=(cel.nisko?innerHeight-bh-40:dol+bh<innerHeight-8?dol:Math.max(8,p.t-bh-14))+'px';klatka=requestAnimationFrame(rysuj)}
+ const O=cel.okno?.()||[],m=[p,...O].map(o=>`<rect x="${o.l}" y="${o.t}" width="${Math.max(0,o.w)}" height="${Math.max(0,o.h)}" rx="12"/>`).join('');if($('tg').dataset.m!==m||!$('tg').firstChild){$('tg').dataset.m=m;$('tg').innerHTML=m}
+ const B=$('tb'),bh=B.offsetHeight,bw=B.offsetWidth,bok=wide.matches&&cel.bok,e=!bok&&cel.pod?.(),q=e?ramka(e):p,dol=q.t+q.h+14;
+ let x=q.l+q.w/2-bw/2,y=dol+bh<innerHeight-8?dol:e?innerHeight-bh-8:Math.max(8,p.t-bh-14);
+ if(bok){x=bok>0?O[0].l+O[0].w+20:O[0].l-bw-20;y=Math.max(70,Math.min(innerHeight-bh-12,p.t+p.h/2-bh/2))}
+ B.style.left=Math.max(12,Math.min(innerWidth-bw-12,x))+'px';B.style.top=y+'px';klatka=requestAnimationFrame(rysuj)}
 function wykonaj(){if(stoi||!cel)return;const k=cel,e=k.t();stoi=true;cel=null;if(k.go)k.go();else e?.click();nr++;setTimeout(()=>{if(!$('tur').hidden)krok()},350)}
 $('tur').addEventListener('pointerdown',e=>e.stopPropagation());
 $('tur').addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(b)return b.id==='tb-x'?turStop():b.id==='tb-w'?wstecz():wykonaj();
