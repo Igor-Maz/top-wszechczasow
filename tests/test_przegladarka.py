@@ -162,10 +162,11 @@ def test_bez_danych_nie_ma_sladu_trybu_na_zywo(strona):
 def test_na_zywo_start_zostaje_na_2025_i_prowadzi_do_2026(na_zywo):
     zamknij_powitanie(na_zywo)
     expect(na_zywo.locator("#ed")).to_have_value("2025")
+    expect(na_zywo.locator("button.swieci")).to_contain_text("już do miejsca 41")
     na_zywo.locator('[data-rok="2026"]').click()
     expect(na_zywo.locator("#ed")).to_have_value("2026")
-    expect(na_zywo.locator(".zy")).to_contain_text("niedziela, 14:10")
-    expect(na_zywo.locator(".zy")).to_contain_text("317 z 357 miejsc, najwyższe to 41")
+    expect(na_zywo.locator(".zy").first).to_contain_text("niedziela, 14:10")
+    expect(na_zywo.locator(".zy").first).to_contain_text("317 z 357 miejsc, najwyższe to 41")
     assert na_zywo.locator("#main ol > li").count() == 317
     assert na_zywo.locator("#main .up").count() and na_zywo.locator("#main .dn").count()
 
@@ -213,3 +214,30 @@ def test_rankingi_nie_licza_trwajacego_topu(przegladarka, adresy):
         wyniki.append(teksty)
     assert len(set(wyniki[0])) == 15
     assert wyniki[0] == wyniki[1]
+def test_przycisk_w_2026_prowadzi_do_jeszcze_nie(na_zywo):
+    zamknij_powitanie(na_zywo)
+    na_zywo.locator("#ed").select_option("2026")
+    na_zywo.locator("button.swieci").click()
+    expect(na_zywo.locator('#vw [data-val="czekamy"]')).to_have_attribute("aria-pressed", "true")
+    assert na_zywo.locator("button.swieci").count() == 0
+
+
+def test_podpisy_lat(strona):
+    sprawdz_podpisy_lat(strona, "25")
+
+
+def test_podpisy_lat_na_zywo(na_zywo):
+    sprawdz_podpisy_lat(na_zywo, "26")
+
+
+def sprawdz_podpisy_lat(page, ostatni):
+    """Zaczynają się od 83 i 94, kończą na ostatnim topie i nie nachodzą na siebie."""
+    zamknij_powitanie(page)
+    page.locator("#q").fill("brothers in arms")
+    page.locator("#res [data-pick]").first.click()
+    lata = page.locator('#song svg[data-id] text[y="283"]').evaluate_all(
+        "L => L.map(e => { const b = e.getBoundingClientRect(); return [e.textContent, b.left, b.right] })")
+    assert [t for t, *_ in lata][:2] == ["83", "94"]
+    assert lata[-1][0] == ostatni
+    assert len(lata) >= 12
+    assert all(b[1] - a[2] >= 4 for a, b in zip(lata, lata[1:]))

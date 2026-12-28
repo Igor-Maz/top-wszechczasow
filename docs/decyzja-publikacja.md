@@ -29,9 +29,23 @@ Stan na 28.12.2026. **Nic nie jest przesądzone i nic tu nie wstrzymuje prac nad
 ## Statystyki i prywatność
 Cloudflare pisze, że jego statystyki nie używają cookies ani localStorage. Jeden niezależny tekst (ctrl.blog, starszy) twierdził inaczej. Przed włączeniem sprawdzimy to na naszej stronie i dopiszemy zdanie w „O stronie".
 
-Pod publicznym adresem każdy, także boty, zobaczy Twoje nazwisko i e-mail. Tak jest już dziś w artefakcie. Można założyć osobny adres do kontaktu.
+## Kontakt i e-mail
+Dziś adres stoi na stronie otwartym tekstem i jest też w publicznym repo na GitHubie. Nazwisko może zostać, skoro strona ma być Twoją wizytówką. Ryzyko dotyczy adresu: głównie spam i podszywanie się, a nie włamanie na skrzynkę.
+
+| Sposób | Co daje | Co tracimy | Kiedy |
+|---|---|---|---|
+| **A. Przycisk „Pokaż adres"** (polecam na teraz) | Adresu nie ma w kodzie w całości, składa się po kliknięciu. Proste boty go nie znajdą | Uparty bot nadal może kliknąć; jedno kliknięcie więcej dla człowieka | Od razu, działa w artefakcie |
+| **B. Osobny adres tylko do strony** | Gdy przyjdzie spam, wyłączasz go, a główna skrzynka jest czysta | Druga skrzynka lub przekierowanie do pilnowania | Od razu, zakładasz Ty |
+| **C. Link do LinkedIn** | Naturalna droga dla rekruterów, bez e-maila | Trzeba mieć tam konto | Od razu |
+| **D. Formularz** | Adresu nie widać wcale | Wiadomości idą przez obcą firmę; formularz też dostaje spam; trzeba dopisać informację o danych nadawcy | Dopiero na własnej stronie: artefakt blokuje wysyłkę |
+
+**Formularz nie wymaga własnej bazy danych.** Gotowa usługa przyjmuje wiadomość i przesyła ją na maila. Web3Forms podaje w cenniku 250 wiadomości miesięcznie za darmo i ochronę przed spamem. Nie sprawdziłem, gdzie trzyma dane i jak wygląda RODO.
+
+**Polecam:** teraz A i C, a formularz razem z własną stroną. Zmiana na stronie nie usunie adresu z historii repo, więc jeśli spam zacznie przeszkadzać, pomoże dopiero B.
 
 ## Nazwa
+**Decyzja z 28.12:** strona nazywa się „Top Topów Wszech Czasów". Adres pozostaje do wyboru, pasuje `toptopow`. Nazwa nadal zawiera „Top Wszech Czasów", więc jest wyraźniej Twoja, ale pytanie o prawa nie znika.
+
 Nazwę wybierasz Ty przy zakładaniu projektu. Jak przy mailu: kto pierwszy, ten lepszy. Dostępności nie sprawdziłem.
 
 | Pomysł | Za | Przeciw |
@@ -68,5 +82,6 @@ Nazwę wybierasz Ty przy zakładaniu projektu. Jak przy mailu: kto pierwszy, ten
 ## Źródła
 - Cloudflare: [limity](https://developers.cloudflare.com/pages/platform/limits/), [ruch](https://developers.cloudflare.com/pages/functions/pricing/), [stały adres](https://developers.cloudflare.com/pages/platform/known-issues/), [statystyki](https://www.cloudflare.com/web-analytics/)
 - [GitHub Pages: limity](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
+- E-mail i formularze: [test ukrywania adresów](https://spencermortensen.com/articles/email-obfuscation/), [Web3Forms: cennik](https://web3forms.com/pricing)
 - [Netlify: cennik](https://www.netlify.com/pricing/)
 - [Hostinger: cennik](https://www.hostinger.com/pl/hosting-www), ceny z 28.12.2026

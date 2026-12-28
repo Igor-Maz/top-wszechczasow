@@ -1,6 +1,6 @@
 # PRD: Top Wszech Czasów Dashboard
 
-Wersja 2.3, 28.12.2026. Status: **wersja 1.2 w budowie** (sekcja 3b), 1.1 gotowa i przyjęta przez autora. Powody wyborów: [decisions.md](decisions.md), pojęcia: [glossary.md](glossary.md). Rozwija opis z `Top Wszechczasów dashboard.docx`; przy różnicach obowiązuje ten dokument.
+Wersja 2.3, 28.12.2026. Nazwa strony od 1.2: „Top Topów Wszech Czasów" (D57). Status: **wersja 1.2 w budowie** (sekcja 3b), 1.1 gotowa i przyjęta przez autora. Powody wyborów: [decisions.md](decisions.md), pojęcia: [glossary.md](glossary.md). Rozwija opis z `Top Wszechczasów dashboard.docx`; przy różnicach obowiązuje ten dokument.
 
 ## 1. Cel
 Podczas słuchania Topu Radia 357 za 2026 rok (emisja 1-3.01.2027) słuchacz w kilka sekund sprawdza, jak utwór, wykonawca lub dekada wypadały w pięciu poprzednich edycjach.

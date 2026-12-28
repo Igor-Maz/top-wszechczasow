@@ -38,5 +38,8 @@ Na końcu odpowiedzi napisz jednym zdaniem, które dokumenty się zmieniły.
 - Zanim powiesz „działa", sprawdź: testy, liczby porównane z bazą, strona na szerokości 360 px i komputera.
 - Słaby pomysł kwestionuj wyraźnie i na liczbach. Nie wycofuj zastrzeżenia bez nowych danych.
 - Nową dużą wersję zaczynaj skillem `architekt`, a zamykaj skillem `wydanie`.
-- Po zmianach w bazie, imporcie, hasłach lub dostępie uruchom subagenta `straznik`, także w środku wersji.
+- Subagent `straznik` to wyjątek, nie rutyna. To projekt hobbystyczny, bez cudzych danych, a kontrola kosztuje czas i tokeny. Zaproponuj go jednym zdaniem i poczekaj na zgodę tylko, gdy:
+  - zmiana może trwale zepsuć prawdziwą bazę albo dotyczy haseł lub dostępu,
+  - wychodzi duża wersja z nowym mechanizmem, nie same poprawki.
+  W pozostałych przypadkach, także przy małym pushu, wystarczą testy.
 - Gdy prośba łamie ustaloną kolejność planu, przypomnij o tym jednym zdaniem, zanim zaczniesz.

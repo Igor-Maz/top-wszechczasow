@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Top Wszech Czasów</title>
+<title>Top Topów Wszech Czasów</title>
 <meta name="description" content="Historia Topu Wszech Czasów: Radio 357 i Trójka od 1983 roku. Wpisz piosenkę i sprawdź jej miejsca w każdej edycji.">
-<meta property="og:type" content="website"><meta property="og:locale" content="pl_PL"><meta property="og:title" content="Top Wszech Czasów"><meta property="og:description" content="Historia Topu Wszech Czasów: Radio 357 i Trójka od 1983 roku. Wpisz piosenkę i sprawdź jej miejsca w każdej edycji.">
+<meta property="og:type" content="website"><meta property="og:locale" content="pl_PL"><meta property="og:title" content="Top Topów Wszech Czasów"><meta property="og:description" content="Historia Topu Wszech Czasów: Radio 357 i Trójka od 1983 roku. Wpisz piosenkę i sprawdź jej miejsca w każdej edycji.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:ital,wght@0,500;0,700;0,900;1,500;1,600&family=Sofia+Sans:wght@400;500;700&display=swap">
 <style>
 /* Zapas o podobnej szerokości, gdy pismo z sieci się nie wczyta */
@@ -84,7 +84,7 @@ ol{list-style:none;margin:0;padding:0}
 .li{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 10px 8px 6px;min-height:62px}
 .li .n{font-size:36px;color:var(--a2)}.li b{font-weight:700;display:block;line-height:1.2}
 .li small,.li i{font-size:15px;font-style:normal;color:var(--soft)}.li small em{color:var(--ink)}
-.zy{color:var(--ink)}.zy>b,.zy .btn b{color:var(--a2);margin-right:4px}.li .r .up{color:var(--up)}.li .r .dn{color:var(--dn)}.li .r .eq{color:var(--eq)}.li .r{text-align:right}.li .r b{font-variant-numeric:tabular-nums}
+.zy{color:var(--ink)}.zy .swieci{border-color:var(--a)}.zy>b,.zy .btn b{color:var(--a2);margin-right:4px}.li .r .up{color:var(--up)}.li .r .dn{color:var(--dn)}.li .r .eq{color:var(--eq)}.li .r{text-align:right}.li .r b{font-variant-numeric:tabular-nums}
 @media(hover:hover){.li:hover{background:var(--pan)}}
 .li[aria-pressed=true]{background:var(--a);color:#161416;border-radius:10px;border-color:#0000}.li[aria-pressed=true] :is(.n,small,i,em,.up,.dn,.eq){color:#161416}
 /* Nawigacja edycji: jeden rząd, zawsze pod zakładkami */
@@ -111,7 +111,7 @@ footer{background:var(--pan);padding-block:26px;font-size:15px;color:var(--soft)
 /* Pasek jest stale przypięty i kurczy się razem z przewijaniem ze 152 do 60 px. Najpierw maleje logo, potem wyszukiwarka wjeżdża obok */
 .band{--g:max(16px,3vw);height:152px;padding:0}
 .band .w{position:fixed;z-index:3;inset:0 0 auto;height:calc(152px - 92px*var(--p,0));display:block;background:var(--a)}
-.band h1{position:absolute;left:var(--g);top:20px;font-size:36px;white-space:nowrap;transform-origin:0 0;transform:scale(calc(1 - .306*var(--k,0)))}
+.band h1{position:absolute;left:var(--g);top:24px;font-size:min(36px,7.6vw);white-space:nowrap;transform-origin:0 0;transform:scale(calc(1 - .306*var(--k,0)))}
 .band .find{position:absolute;right:var(--g);left:calc(var(--g) + (var(--tw,150px) + 14px)*var(--k,0));top:calc(74px - 65px*var(--p,0))}
 .band #q{height:calc(56px - 14px*var(--p,0));padding:0 14px;font-size:17px}
 .band #res{position:fixed;inset:calc(158px - 92px*var(--p,0)) 12px auto}
@@ -139,7 +139,7 @@ html:has(#pop[open]),html:has(body.karta){overflow:hidden}
 #tl::before,#tl::after{content:"";position:absolute;inset:-4px;border:3px solid var(--klik);border-radius:inherit;opacity:0}#tl svg{position:absolute;left:min(66%,calc(100% - 13px));top:60%;width:32px;height:38px;margin:-4px 0 0 -11px;filter:drop-shadow(0 2px 5px #000)}#tl:not(.kolo) svg{top:46%}#tl.patrz :is(svg),#tl.patrz::before,#tl.patrz::after{display:none}
 #tc{position:absolute;inset:0;width:100%;height:100%}
 #tb{position:fixed;width:min(340px,calc(100vw - 24px));background:var(--ink);color:#161416;border-radius:14px;padding:14px 16px 8px;box-shadow:0 10px 40px #000}#tb p{margin:0 0 6px;font-size:17px;line-height:1.35}#tb div{display:flex;align-items:center;gap:6px;font-size:14px}#tb span{flex:1;color:#5d5452}#tb button{min-height:44px;border:0;background:none;color:#161416;padding:0 8px;font-size:16px}#tb p b{display:block;margin-top:4px}#tb.dalej #tb-n{background:var(--klik);border-radius:10px;text-decoration:none;padding:0 14px}#tb #tb-n{font-weight:700;text-decoration:underline;text-underline-offset:3px}#tb :focus-visible{outline-color:#161416}
-@media(prefers-reduced-motion:no-preference){#tl::before,#tl::after{animation:fala 1.8s ease-out infinite}#tl::after{animation-delay:.9s}@keyframes fala{0%{inset:-4px;opacity:1}100%{inset:-26px;opacity:0}}#tl svg{animation:stuk 1.8s ease-in-out infinite}@keyframes stuk{0%,30%,100%{transform:translate(7px,9px)}12%{transform:none}}.dial i{transition:left .25s}.band{transition:background .25s}}
+@media(prefers-reduced-motion:no-preference){#tl::before,#tl::after{animation:fala 1.8s ease-out infinite}#tl::after{animation-delay:.9s}@keyframes fala{0%{inset:-4px;opacity:1}100%{inset:-26px;opacity:0}}/* Delikatne światło wokół przycisków trwającego Topu */.swieci{animation:swiatlo 2.4s ease-out infinite}.swieci b{animation:napis 2.4s ease-in-out infinite}@keyframes swiatlo{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--a) 65%,transparent)}70%,100%{box-shadow:0 0 0 10px transparent}}@keyframes napis{50%{color:var(--ink)}}#tl svg{animation:stuk 1.8s ease-in-out infinite}@keyframes stuk{0%,30%,100%{transform:translate(7px,9px)}12%{transform:none}}.dial i{transition:left .25s}.band{transition:background .25s}}
 .ops{display:flex;gap:8px}.ops button{width:44px;height:44px;flex:none;border:2px solid #161416;border-radius:50%;background:none;color:#161416;padding:0;font-weight:700;font-size:15px;display:grid;place-items:center}.ops svg{width:22px;height:22px}.ops :focus-visible{outline:3px solid #161416;outline-offset:3px}@media(hover:hover){.ops button:hover{background:#161416;color:var(--a)}}
 .leg ul{margin:4px 0 8px;padding-left:20px}.leg li{color:var(--soft);margin:0 0 8px;font-size:16px;line-height:1.45}footer ul{max-width:75ch;margin:4px 0 10px;padding-left:20px}footer li{margin-bottom:6px}footer li b,.leg li b{color:var(--ink)}
 .kur{font-style:italic}:is(footer,#pop .leg) :is(p.kur,.male){margin-top:32px}.ser{color:#e5264b;font-style:normal}:is(footer,.leg) .male h3{font-size:16px;margin-top:12px}footer .male :is(p,li),#pop .leg .male :is(p,li){font-size:13px;line-height:1.4;margin-bottom:5px}
@@ -153,7 +153,7 @@ html:has(#pop[open]),html:has(body.karta){overflow:hidden}
 @media(min-width:900px){.band:not(.mini) .find{margin-left:38px}}
 </style><script>/* Motyw i język ustawiamy przed narysowaniem strony, żeby nie mignęła */
 try{const h=document.documentElement;h.dataset.m=localStorage.getItem('twc-motyw')==='light'?'light':'dark';h.lang=localStorage.getItem('twc-jezyk')==='en'?'en':'pl'}catch{}</script></head><body data-st="r">
-<header class="band"><div class="w"><h1><button id="home" aria-label="Top Wszech Czasów, strona główna">Top Wszech Czasów</button></h1>
+<header class="band"><div class="w"><h1><button id="home" aria-label="Top Topów Wszech Czasów, strona główna">Top Topów Wszech Czasów</button></h1>
 <div class="find"><input id="q" type="search" placeholder="Wpisz tytuł lub wykonawcę" aria-label="Szukaj piosenki lub wykonawcy" autocomplete="off" enterkeyhint="search">
 <button id="info" aria-label="O stronie: zasady, źródła i kontakt" title="O stronie">i</button><div id="res" aria-live="polite" hidden></div></div>
 <div class="ops"><button id="motyw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><button id="jezyk"></button></div></div></header>
@@ -235,7 +235,9 @@ function card(x){
 <svg data-id="${x.id}" role="img" aria-label="${T('Miejsca utworu w latach','Places of the song,')} 1983-${YE.at(-1)}"></svg><p class="read" aria-live="polite">${HINT()}</p>
 <details><summary>${T('Wszystkie miejsca','All places')}</summary><div class="all">${ys.map(y=>`<span>${y}<b>${x.m[y]}.</b></span>`).join('')}</div></details>`}
 /* Oś czasu: rok 1983 stoi tuż przed 1994, przerwę oznacza znak // */
-const U=y=>y===1983?0:y-1992,X=(y,w)=>46+U(y)/U(YE.at(-1))*(w-66);
+const U=y=>y===1983?0:y-1991,X=(y,w)=>46+U(y)/U(YE.at(-1))*(w-66);
+/* Podpisy lat to dwie cyfry: 83, 94 i dalej równo co 2 lata, a na telefonie co 3. Ostatni top zawsze ma podpis */
+const podpisy=waski=>[1983,...range(1994,2019).filter(y=>(y-1994)%(waski?3:2)===0),2021,...(waski?[]:[2023]),YE.at(-1)];
 /* Oś miejsc dopasowana do utworu: jego zakres plus 20% z każdej strony. Pominięte miejsca oznacza // */
 function axis(x){const m=Object.values(x.m),lo=Math.min(...m),hi=Math.max(...m),pad=Math.max(2,Math.round((hi-lo)*.2));
  let a=Math.max(1,lo-pad),b=Math.min(357,hi+pad);if(b-a<10){b=Math.min(357,a+10);a=Math.max(1,b-10)}if(a<4)a=1;if(b>345)b=357;
@@ -248,7 +250,7 @@ function draw(el){const x=by.get(+el.dataset.id),w=el.clientWidth;if(!w)return;c
   ys.forEach((y,i)=>{const p=x.m[y];if(p){d+=(prev&&prev===ys[i-1]&&y-prev<2?'L':'M')+X(y,w)+' '+Y(p);dots+=`<circle data-dot="${y}" cx="${X(y,w)}" cy="${Y(p)}" r="4.5" fill="${y===1983?'var(--z2)':c}" stroke="var(--pan)" stroke-width="1.5"/>`;prev=y}else dots+=`<rect x="${X(y,w)-1}" y="254" width="2" height="7" fill="${c}"/>`});
   h+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="2.5"/>${dots}<text x="${X(ys.at(-1),w)+(n==='357'?6:0)}" y="13" text-anchor="end" font-weight="700">${n}</text>`}
  h+=`<text x="${(X(1983,w)+X(1994,w))/2}" y="264" text-anchor="middle">//</text>`;
- for(const y of w<520?[1983,1998,2009,2021]:[1983,1996,2001,2007,2013,2021,YE.at(-1)])h+=`<text x="${X(y,w)}" y="283" text-anchor="middle">${y}</text>`;
+ for(const y of podpisy(w<520))h+=`<text x="${X(y,w)}" y="283" text-anchor="middle">${String(y).slice(2)}</text>`;
  el.setAttribute('viewBox',`0 0 ${w} 290`);el.innerHTML=h+'<line class="cur" y1="22" y2="261" stroke="var(--ink)" visibility="hidden"/>'}
 const ro=new ResizeObserver(es=>es.forEach(e=>draw(e.target)));
 function read(e){const el=e.target.closest?.('svg[data-id]');if(!el)return;const w=el.clientWidth,px=e.clientX-el.getBoundingClientRect().left,x=by.get(+el.dataset.id);
@@ -296,9 +298,10 @@ const grupa=(i,n,op,p,l)=>`<li><button class="li" data-art aria-expanded="false"
 const SCIEZKI=new Set(['dirty dancing']),osoby=a=>a.split(/ & | feat\. |, /).map(key);
 const PLYTA=(()=>{const G=[],W=new Map;for(const x of S){if(!x.al)continue;const t=key(x.al),o=osoby(x.a),g=G.find(g=>g.t===t&&(SCIEZKI.has(t)||o.some(z=>g.o.has(z))));if(g){o.forEach(z=>g.o.add(z));W.set(x.id,g)}else{const n={t,o:new Set(o)};G.push(n);W.set(x.id,n)}}return W})();
 const czyj=w=>{const k=[...w].sort((a,b)=>a.length-b.length);return k.length===1||k.every(a=>osoby(a).includes(key(k[0])))?k[0]:T('różni wykonawcy','various artists')};
+const zostalo=()=>{const n=OD-1;return T(n===1?'zostało 1 miejsce':n%10>1&&n%10<5&&(n<10||n>20)?`zostały ${n} miejsca`:`zostało ${n} miejsc`,`${n} ${n===1?'place':'places'} to go`)};
 /* Podpis trwającego Topu, a w topie za poprzedni rok przycisk do niego */
 const zywo=y=>{if(!ZY)return'';const d=new Date(ZY.stan),k=d.toLocaleString(T('pl-PL','en-GB'),{weekday:'long',hour:'2-digit',minute:'2-digit'});
- return y===ZY.rok?`<p class="note zy"><b>${T('Na żywo','Live')}</b> ${T(`Stan: ${k}. Znamy ${ZY.m.length} z 357 miejsc, najwyższe to ${OD}.`,`As of ${k}. ${ZY.m.length} of 357 places known, the highest is no. ${OD}.`)}</p>`:y===YR.at(-1)?`<p class="note zy"><button class="btn" data-rok="${ZY.rok}"><b>${T('Na żywo','Live')}</b> ${T(`6. Top, już od miejsca ${OD}`,`6th Top, down to no. ${OD}`)}</button></p>`:''};
+ return y===ZY.rok?`<p class="note zy"><b>${T('Na żywo','Live')}</b> ${T(`Stan: ${k}. Znamy ${ZY.m.length} z 357 miejsc, najwyższe to ${OD}.`,`As of ${k}. ${ZY.m.length} of 357 places known, the highest is no. ${OD}.`)}</p>${s.v!=='czekamy'&&'czekamy'in GR.edycje.v?`<p class="note zy"><button class="btn swieci" data-set="v" data-val="czekamy"><b>${T('Jeszcze nie zabrzmiały','Not played yet')}</b> ${zostalo()}</button></p>`:''}`:y===YR.at(-1)?`<p class="note zy"><button class="btn swieci" data-rok="${ZY.rok}"><b>${T('Na żywo','Live')}</b> ${T(`6. Top, już do miejsca ${OD}`,`6th Top, down to no. ${OD}`)}</button></p>`:''};
 const zmiana=d=>`<b class="${d>0?'up':'dn'}">${d>0?'▲':'▼'} ${Math.abs(d)}</b>`;
 const V={
 ranking(){let R=ranking();if(s.st!=='r'&&s.pl==='p')R=R.filter(r=>r.s.pl);
@@ -312,8 +315,8 @@ powroty(){const{y,py,L,own,pi}=edycja(),N=py?L.filter(x=>!x.m[py]&&bylo(x,own,pi
  return `<h2>${T('Powroty, top za','Returns,')} ${y}</h2>${edCtl()}${zywo(y===2025?0:y)}<p class="note">${py?`${utw(N.length)} ${T(`po przerwie: nie było ich w topie za ${py}, ale były wcześniej.`,`back after a break: not on the ${py} chart, but there before.`)}${zakres(y)}`:BEZ()}</p><ol>${N.map(x=>{const o=own.slice(0,pi).filter(z=>x.m[z]).at(-1);return row(x,x.m[y],`<b>${x.m[o]}${T('.','')}</b><i>${T('w','in')} ${o}</i>`)}).join('')}</ol>`},
 skoki(){const{y,py,L}=edycja(),k=s.sk==='a'?1:-1,N=py?L.filter(x=>x.m[py]&&(x.m[py]-x.m[y])*k>0).sort((a,b)=>k*((b.m[py]-b.m[y])-(a.m[py]-a.m[y]))||a.m[y]-b.m[y]):[];
  return `<h2>${k>0?T('Awanse','Climbers'):T('Spadki','Fallers')}, ${T('top za ','')}${y}</h2>${edCtl(seg('sk',{a:T('Awanse','Climbers'),s:T('Spadki','Fallers')},s.sk))}${zywo(y===2025?0:y)}<p class="note">${py?T(`Od największej zmiany względem topu za ${py}.`,`Biggest change from the ${py} chart first.`):BEZ()}</p><ol>${N.slice(0,s.n).map(x=>row(x,x.m[y],zmiana(x.m[py]-x.m[y])+`<i>${T(`było ${x.m[py]}.`,`was ${x.m[py]}`)}</i>`)).join('')}</ol>${more(s.n,N.length)}`},
-czekamy(){const p=YR.at(-1),n=OD-1,ile_=n===1?'zostało 1 miejsce':n%10>1&&n%10<5&&(n<10||n>20)?`zostały ${n} miejsca`:`zostało ${n} miejsc`,N=S.filter(x=>x.m[p]<=100&&!x.m[ZY.rok]).sort((a,b)=>a.m[p]-b.m[p]);
- return `<h2>${T('Jeszcze nie zabrzmiały','Not played yet')}</h2>${zywo(ZY.rok)}<p class="note">${T(`Do końca ${ile_}. To piosenki z pierwszej setki topu za ${p}, których nie ma na liście znanych mi miejsc. Część mogła wypaść z topu.`,`${n} ${n===1?'place':'places'} to go. These songs were in the top hundred for ${p} and are not among the places I know so far. Some may have dropped out.`)}</p><ol>${N.map(x=>row(x,x.m[p],`<i>${T('w','in')} ${p}</i>`)).join('')}</ol>`},
+czekamy(){const p=YR.at(-1),N=S.filter(x=>x.m[p]<=100&&!x.m[ZY.rok]).sort((a,b)=>a.m[p]-b.m[p]);
+ return `<h2>${T('Jeszcze nie zabrzmiały','Not played yet')}</h2>${zywo(ZY.rok)}<p class="note">${T(`Do końca ${zostalo()}. To piosenki z pierwszej setki topu za ${p}, których nie ma na liście znanych mi miejsc. Część mogła wypaść z topu.`,`${zostalo()}. These songs were in the top hundred for ${p} and are not among the places I know so far. Some may have dropped out.`)}</p><ol>${N.map(x=>row(x,x.m[p],`<i>${T('w','in')} ${p}</i>`)).join('')}</ol>`},
 kraje(){const M=new Map;for(const r of ranking()){const k=r.s.kr||T('Bez kraju','No country'),a=M.get(k)||{name:k,p:0,c:0,l:[],w:new Set};a.p+=r.p;a.c++;a.l.push(r);a.w.add(r.s.a);M.set(k,a)}
  /* Duety z różnych krajów nie są krajem, więc stoją na końcu bez miejsca */
  const obok=[...M.values()].filter(k=>k.name===MN),R=[...place([...M.values()].filter(k=>k.name!==MN)),...obok];
@@ -355,7 +358,7 @@ addEventListener('scroll',bar,{passive:true});function size(){band.classList.rem
 addEventListener('resize',size);document.fonts?.ready.then(size);
 /* Napisy, które nie powstają przy każdym rysowaniu widoku */
 function stale(){document.documentElement.lang=T('pl','en');const A=(i,t,k='aria-label')=>$(i).setAttribute(k,t);
- $('legenda').innerHTML=$(T('leg-pl','leg-en')).innerHTML;A('home',T('Top Wszech Czasów, strona główna','Top Wszech Czasów, home page'));A('q',T('Szukaj piosenki lub wykonawcy','Search for a song or an artist'));A('info',T('O stronie: zasady, źródła i kontakt','About: rules, sources and contact'));A('info',T('O stronie','About'),'title');A('song',T('Wybrany utwór','Selected song'));
+ $('legenda').innerHTML=$(T('leg-pl','leg-en')).innerHTML;A('home',T('Top Topów Wszech Czasów, strona główna','Top Topów Wszech Czasów, home page'));A('q',T('Szukaj piosenki lub wykonawcy','Search for a song or an artist'));A('info',T('O stronie: zasady, źródła i kontakt','About: rules, sources and contact'));A('info',T('O stronie','About'),'title');A('song',T('Wybrany utwór','Selected song'));
  $('tur-go').lastChild.innerHTML=T('Pokaż mi, jak to działa<small>Krótki spacer po stronie</small>','Show me how it works<small>A short walk around the site</small>');A('tur-x',T('Ukryj zaproszenie','Hide invitation'));A('st',T('Zakres','Station'));A('gr',T('Rankingi albo edycje','Rankings or charts'));A('vw',T('Widok','View'));A('tb',T('Przewodnik','Guide'));$('back').textContent=T('Wróć do listy','Back to the list');
  $('jezyk').textContent=T('EN','PL');A('jezyk',T('Switch to English','Przełącz na polski'));A('jezyk',T('Switch to English','Przełącz na polski'),'title');const m=jasny()?T('Ciemne tło','Dark background'):T('Jasne tło','Light background');A('motyw',m);A('motyw',m,'title');hint(krotko)}
 const jasny=()=>document.documentElement.dataset.m==='light',zapis=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
