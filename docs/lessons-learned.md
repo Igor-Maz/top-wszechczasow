@@ -77,3 +77,14 @@ Notatki robocze do retro (etap 5).
 - **„Jednoznaczny" wynik też bywa błędny.** Dla Turbo Wikidata wskazała zespół z USA, a wykrył to dopiero kraj zapisany już w bazie. Nowe dane zawsze porównujemy z tymi, które mamy.
 - **Pisownia nazw decyduje o trafieniach.** „Kings Of Leon" i „Kings of Leon" to dla Wikidata dwa różne napisy. Pytanie o kilka wariantów zmniejszyło liczbę wykonawców bez wyniku z 37 do 26.
 - **W przewodniku ekran nie może przesuwać się sam.** Automatyczny zjazd od 24. miejsca do przełącznika gubił użytkownika. Każda zmiana widoku potrzebuje kliknięcia.
+
+## 2026-12-28: retro wersji 1.0
+
+Dotyczy tylko wersji 1.0.
+
+- **Zabrakło rozmowy o używaniu.** Etap „Architekt" był w prompcie, ale Claude pytał o zakres i dane, a nie o to, kto i w jakiej chwili otworzy stronę. Kolory, strona startowa i rezygnacja z PDF-a wyszły dopiero w trakcie. Wniosek: zaczynać od 3-5 konkretnych sytuacji użycia.
+- **Autor chce partnera do pomysłu, nie tylko wykonawcy.** Szkic trzeba rozwinąć, ocenić (realne, ryzykowne, królicza nora) i raz pomyśleć bez ograniczeń. Wniosek: robi to skill `architekt`.
+- **Tłumaczenie decyzji zniknęło w trakcie budowania.** Prompt prosił o „dlaczego tak" i diagramy, ale nie miały stałego miejsca. Wniosek: sekcja „Pod maską" po każdym etapie.
+- **Kodu nie sprawdził nikt niezależny.** Testy pisał ten sam Claude, który pisał kod. Wniosek: subagent `straznik` przed wydaniem wersji i po zmianach w bazie lub hasłach.
+- **Osobny deweloper jest zbędny.** Budowanie wymaga całego kontekstu, a ten ma główna rozmowa. Skill pasuje do rozmowy z autorem, subagent do niezależnej kontroli.
+- **Co powtórzyć:** krótkie rundy uwag po teście na telefonie, próba na kopii bazy, porównanie z drugim źródłem oraz decyzje i słownik w osobnych plikach.
