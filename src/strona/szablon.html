@@ -130,7 +130,7 @@ html:has(#pop[open]),html:has(body.karta){overflow:hidden}
 #zapr{display:flex;align-items:center;gap:4px;margin:12px 0 2px}#tur-go{flex:1;display:flex;align-items:center;gap:12px;text-align:left;min-height:54px;border:0;border-radius:12px;padding:6px 14px;background:var(--ink);color:#161416;font-weight:700;line-height:1.2}#tur-go small{display:block;font-weight:400;font-size:14px}#tur-go svg{flex:none;width:30px;height:30px}#tur-x{flex:none;width:44px;height:44px;border:0;background:none;color:var(--soft);font-size:26px}
 .leg .btn{margin-bottom:4px;background:var(--ink);color:#161416;font-weight:700}
 #tur{position:fixed;inset:0;z-index:20;touch-action:none}#tl{position:fixed;border-radius:12px;box-shadow:0 0 0 3px var(--ink),0 0 0 300vmax #000b;pointer-events:none}
-#tb{position:fixed;width:min(340px,calc(100vw - 24px));background:var(--ink);color:#161416;border-radius:14px;padding:14px 16px 8px;box-shadow:0 10px 40px #000}#tb p{margin:0 0 6px;font-size:17px;line-height:1.35}#tb div{display:flex;align-items:center;gap:6px;font-size:14px}#tb span{flex:1;color:#5d5452}#tb button{min-height:44px;border:0;background:none;color:#161416;padding:0 10px;font-size:16px}#tb #tb-n{font-weight:700;text-decoration:underline;text-underline-offset:3px}#tb :focus-visible{outline-color:#161416}
+#tb{position:fixed;width:min(340px,calc(100vw - 24px));background:var(--ink);color:#161416;border-radius:14px;padding:14px 16px 8px;box-shadow:0 10px 40px #000}#tb p{margin:0 0 6px;font-size:17px;line-height:1.35}#tb div{display:flex;align-items:center;gap:6px;font-size:14px}#tb span{flex:1;color:#5d5452}#tb button{min-height:44px;border:0;background:none;color:#161416;padding:0 8px;font-size:16px}#tb #tb-n{font-weight:700;text-decoration:underline;text-underline-offset:3px}#tb :focus-visible{outline-color:#161416}
 @media(prefers-reduced-motion:no-preference){#tl{animation:puls 1.4s ease-in-out infinite alternate}@keyframes puls{to{box-shadow:0 0 0 7px var(--a),0 0 0 300vmax #000b}}.dial i{transition:left .25s}.band{transition:background .25s}}
 </style></head><body data-st="r">
 <header class="band"><div class="w"><h1><button id="home" aria-label="Top Wszech Czasów, strona główna">Top Wszech Czasów</button></h1>
@@ -335,43 +335,49 @@ $('q').addEventListener('input',()=>search());$('q').addEventListener('focus',()
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter')$('res').querySelector('[data-pick]')?.click();if(e.key==='Escape')$('res').hidden=true});
 addEventListener('hashchange',route);
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.find'))$('res').hidden=true});
-/* Przewodnik. Liczby w dymkach pochodzą z danych. t: element, x: tekst, go: co zrobić zamiast kliknięcia, w: ile czekać, zanim ekran się przesunie, gdy: warunek */
-const AG=S.find(x=>x.t==='Again'&&x.a==='Archive'),HH=S.find(x=>x.t==='High Hopes'&&x.a==='Pink Floyd');
+/* Przewodnik. Liczby w dymkach pochodzą z danych. t: element, x: tekst, go: co zrobić zamiast kliknięcia, gdy: warunek */
+const AG=S.find(x=>x.t==='Again'&&x.a==='Archive'),AB=S.find(x=>x.t.startsWith('Another Brick in the Wall')&&x.a==='Pink Floyd');
 const $q=c=>document.querySelector(c),mce=()=>ranking().find(r=>r.s===AG).i;
 const KROKI=[
 {t:()=>$('s'+AG.id)?.firstChild,x:()=>`Każdą piosenkę na liście można otworzyć. Zobacz „Again”, ${AG.m[2025]}. miejsce w topie za 2025.`},
 {t:()=>$q('#song [data-dot="2019"]'),go:()=>goTo(2019),x:()=>'Wykres pokazuje historię piosenki od 1983 roku. W 2019 „Again” mocno spadło. Kliknij tę kropkę.'},
 {t:()=>$q('[data-ed="-1"]'),x:()=>`To Top Trójki za 2019, „Again” jest na ${AG.m[2019]}. miejscu. Strzałka w lewo cofa o rok.`},
-{t:()=>$('s'+AG.id)?.firstChild,gdy:()=>!wide.matches,x:()=>`Rok wcześniej było ${AG.m[2018]}. Wróć do karty piosenki.`},
-{t:()=>$q('#song [data-rank]'),x:()=>`${wide.matches?`Rok wcześniej było ${AG.m[2018]}. `:''}Fioletowa liczba to miejsce w rankingu obu radiów razem. Kliknij ją.`},
-{t:()=>$q('[data-set="sc"][data-val="s"]'),w:1500,x:()=>`${mce()}. miejsce, gdy liczą się najwyższe pozycje. A gdy liczy się sama obecność w topach?`},
+{t:()=>$('s'+AG.id)?.firstChild,gdy:()=>!wide.matches,x:()=>`W topie za 2018 „Again” było na ${AG.m[2018]}. miejscu. Kliknij, żeby wrócić do karty piosenki.`},
+{t:()=>$q('#song [data-rank]'),x:()=>'Fioletowa liczba to miejsce w rankingu obu radiów razem. Kliknij ją.'},
+{t:()=>$('s'+AG.id)?.firstChild,go:()=>{},x:()=>`Oto ranking obu radiów. „Again” jest na ${mce()}. miejscu, gdy liczą się najwyższe pozycje. Kliknij „Dalej”.`},
+{t:()=>$q('[data-set="sc"][data-val="s"]'),x:()=>'Ranking można też ułożyć inaczej: według tego, kto był w topach najczęściej. Kliknij „Stale obecne”.'},
 {t:()=>$q('#vw [data-val="wykonawcy"]'),przed:()=>center(AG.id),x:()=>`Tutaj „Again” jest dopiero ${mce()}. Zajrzyj teraz do wykonawców.`},
 {t:()=>[...document.querySelectorAll('[data-art]')].find(b=>b.querySelector('b').textContent==='Pink Floyd'),x:()=>'Kliknij wykonawcę, żeby rozwinąć jego piosenki.'},
-{t:()=>$('s'+HH.id)?.firstChild,x:()=>'Każda z nich też prowadzi do swojej karty. Otwórz „High Hopes”.'},
+{t:()=>$('s'+AB.id)?.firstChild,x:()=>'Każda z nich też prowadzi do swojej karty. Otwórz „Another Brick in the Wall”.'},
 {t:()=>$('q'),go:()=>{$('q').value='hey jude';search()},x:()=>'Słyszysz coś w radiu? Najszybciej znajdziesz to tutaj. Kliknij, a wpiszę przykład.'},
 {t:()=>$('home'),nisko:1,x:()=>'Wystarczy fragment tytułu lub nazwisko. A kliknięcie w logo zawsze czyści ekran i wraca na początek.'}];
-let kr=[],nr=0,cel=null,stoi=true,klatka=0;
+let kr=[],slady=[],nr=0,cel=null,stoi=true,klatka=0;
 const pamiec=v=>{try{if(v)localStorage.setItem('twc-przewodnik','1');return localStorage.getItem('twc-przewodnik')}catch{return null}};
+/* „Wstecz” odtwarza ekran sprzed kroku */
+const slad=()=>({s:structuredClone(s),q:$('q').value,res:!$('res').hidden,y:scrollY,k:$('song').scrollTop,art:[...document.querySelectorAll('[data-art]')].flatMap((b,i)=>b.getAttribute('aria-expanded')==='true'?[i]:[])});
+function odtworz(z){s=structuredClone(z.s);show();if(s.song)hero(s.song);else $('song').innerHTML='';const A=document.querySelectorAll('[data-art]');z.art.forEach(i=>{A[i].nextElementSibling.hidden=false;A[i].setAttribute('aria-expanded',true)});
+ $('q').value=z.q;if(z.res)search();else $('res').hidden=true;karta(s.karta);hash(s.karta?'utwor-'+s.song:`${SLUG[s.st]}-${s.v}`);scrollTo({top:z.y,behavior:'instant'});$('song').scrollTop=z.k;bar()}
+function wstecz(){if(stoi||!nr)return;stoi=true;cel=null;nr--;odtworz(slady[nr]);setTimeout(()=>{if(!$('tur').hidden)krok()},200)}
 function turStart(){if($('pop').open)$('pop').close();home();kr=KROKI.filter(k=>!k.gdy||k.gdy());nr=0;$('tur').hidden=false;krok()}
 function turStop(){$('tur').hidden=true;cel=null;cancelAnimationFrame(klatka);pamiec(1);$('zapr').hidden=true;size()}
-function dymek(x,koniec){$('tb').innerHTML=`<p>${x}</p><div><span>${koniec?'':`${nr+1} z ${kr.length}`}</span>${koniec?'<button id="tb-x">Zamknij</button>':'<button id="tb-x">Zakończ</button><button id="tb-n">Dalej</button>'}</div>`}
+function dymek(x,koniec){$('tb').innerHTML=`<p>${x}</p><div><span>${koniec?'':`${nr+1} z ${kr.length}`}</span>${koniec?'<button id="tb-x">Zamknij</button>':`<button id="tb-x">Zakończ</button>${nr?'<button id="tb-w">Wstecz</button>':''}<button id="tb-n">Dalej</button>`}</div>`}
 /* Przewija do elementu, jeśli leży na liście albo w karcie. Pasek i zakładki są przypięte */
 function doCelu(e){const b=e.getBoundingClientRect(),P=$('song');
  if(P.contains(e)){const q=P.getBoundingClientRect();if(b.top<q.top+20||b.bottom>Math.min(q.bottom,innerHeight)-190)P.scrollTop+=b.top-q.top-q.height*.35}
- else if($('main').contains(e))scrollBy({top:b.top-head()-Math.min(90,(innerHeight-head())*.2),behavior:'instant'})}
-function krok(){stoi=true;cel=null;$('tl').style.cssText='width:0;height:0;left:50%;top:-50px';$('tb').style.visibility='hidden';const k=kr[nr];
+ else if($('main').contains(e)&&(b.top<head()+6||b.bottom>innerHeight-170))scrollBy({top:b.top-head()-Math.min(90,(innerHeight-head())*.2),behavior:'instant'})}
+function krok(){stoi=true;cel=null;$('tl').style.cssText='width:0;height:0;left:50%;top:-50px';$('tb').style.visibility='hidden';const k=kr[nr];slady[nr]=slad();
  if(!k){dymek('To wszystko. Miłego słuchania!',1);$('tb').style.cssText=`left:${(innerWidth-$('tb').offsetWidth)/2}px;top:38%`;$('tb-x').focus({preventScroll:true});return}
- setTimeout(()=>{if($('tur').hidden)return;k.przed?.();const e=k.t();if(!e){nr++;return krok()}doCelu(e);cel=k;dymek(k.x());$('tb-n').focus({preventScroll:true});cancelAnimationFrame(klatka);rysuj();$('tb').style.visibility='';stoi=false},k.w||60)}
+ setTimeout(()=>{if($('tur').hidden)return;k.przed?.();const e=k.t();if(!e){nr++;return krok()}doCelu(e);cel=k;dymek(k.x());$('tb-n').focus({preventScroll:true});cancelAnimationFrame(klatka);rysuj();$('tb').style.visibility='';stoi=false},60)}
 /* Pole do kliknięcia ma co najmniej 44 px, także dla kropki na wykresie */
 function pole(){const e=cel?.t();if(!e)return null;const b=e.getBoundingClientRect(),dx=Math.max(4,(44-b.width)/2),dy=Math.max(4,(44-b.height)/2);return{l:b.left-dx,t:b.top-dy,w:b.width+2*dx,h:b.height+2*dy}}
 function rysuj(){const p=pole();if(!p)return;Object.assign($('tl').style,{left:p.l+'px',top:p.t+'px',width:p.w+'px',height:p.h+'px'});
  const B=$('tb'),bh=B.offsetHeight,bw=B.offsetWidth,dol=p.t+p.h+14;B.style.left=Math.max(12,Math.min(innerWidth-bw-12,p.l+p.w/2-bw/2))+'px';B.style.top=(cel.nisko?innerHeight-bh-40:dol+bh<innerHeight-8?dol:Math.max(8,p.t-bh-14))+'px';klatka=requestAnimationFrame(rysuj)}
 function wykonaj(){if(stoi||!cel)return;const k=cel,e=k.t();stoi=true;cel=null;if(k.go)k.go();else e?.click();nr++;setTimeout(()=>{if(!$('tur').hidden)krok()},350)}
 $('tur').addEventListener('pointerdown',e=>e.stopPropagation());
-$('tur').addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(b)return b.id==='tb-x'?turStop():wykonaj();
+$('tur').addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(b)return b.id==='tb-x'?turStop():b.id==='tb-w'?wstecz():wykonaj();
  const p=pole();if(p&&e.clientX>=p.l&&e.clientX<=p.l+p.w&&e.clientY>=p.t&&e.clientY<=p.t+p.h)wykonaj()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tur').hidden)turStop()});
-if(AG&&HH&&!pamiec())$('zapr').hidden=false;
+if(AG&&AB&&!pamiec())$('zapr').hidden=false;
 const start=d=>{s={...s0,ed:{...s0.ed},last:{...s0.last},...d};if(by.has(s.song)){show();hero(s.song);karta(s.karta)}else pusta();if(s.q){$('q').value=s.q}route()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>s);hot?.ready?hot.ready(start):start(hot?.data??{});
 }

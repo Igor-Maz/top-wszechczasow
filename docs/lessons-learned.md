@@ -76,3 +76,4 @@ Notatki robocze do retro (etap 5).
 - **Jedno zapytanie zbiorcze zamiast setek pojedynczych.** Wikidata dała dane o wszystkich utworach i wykonawcach w 35 sekund. MusicBrainz przy pytaniu po jednym utworze utknął na szóstym.
 - **„Jednoznaczny" wynik też bywa błędny.** Dla Turbo Wikidata wskazała zespół z USA, a wykrył to dopiero kraj zapisany już w bazie. Nowe dane zawsze porównujemy z tymi, które mamy.
 - **Pisownia nazw decyduje o trafieniach.** „Kings Of Leon" i „Kings of Leon" to dla Wikidata dwa różne napisy. Pytanie o kilka wariantów zmniejszyło liczbę wykonawców bez wyniku z 37 do 26.
+- **W przewodniku ekran nie może przesuwać się sam.** Automatyczny zjazd od 24. miejsca do przełącznika gubił użytkownika. Każda zmiana widoku potrzebuje kliknięcia.
