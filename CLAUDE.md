@@ -34,4 +34,6 @@ Na końcu odpowiedzi napisz jednym zdaniem, które dokumenty się zmieniły.
 ## Współpraca
 - Zanim powiesz „działa", sprawdź: testy, liczby porównane z bazą, strona na szerokości 360 px i komputera.
 - Słaby pomysł kwestionuj wyraźnie i na liczbach. Nie wycofuj zastrzeżenia bez nowych danych.
-- Skille i subagenci dopiero po retro (etap 5).
+- Nową dużą wersję zaczynaj skillem `architekt`, a zamykaj skillem `wydanie`.
+- Po zmianach w bazie, imporcie, hasłach lub dostępie uruchom subagenta `straznik`, także w środku wersji.
+- Gdy prośba łamie ustaloną kolejność planu, przypomnij o tym jednym zdaniem, zanim zaczniesz.

@@ -34,3 +34,4 @@
 | **Tag** | Nazwany, stały punkt w historii Gita, np. `v1.1.0`; do niego zawsze można wrócić |
 | **Strażnik** | Subagent do niezależnej kontroli: sprawdza i raportuje, niczego nie zmienia |
 | **Architekt** | Skill do rozmowy projektowej, zanim powstanie kod |
+| **Wydanie** | Zamknięcie wersji: kontrola, dokumenty, tag, push, link dla odbiorców i retro; prowadzi je skill `wydanie` |

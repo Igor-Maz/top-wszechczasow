@@ -47,3 +47,4 @@ Dziennik ważnych decyzji: co wybraliśmy, dlaczego i co odpadło. Szczegółowe
 | D41 | 2026-12-28 | Kolejność wersji: 1.1 zamknięta, 1.2 z poprawkami po testach, 1.3 w styczniu z edycją za 2026 i ewentualnie innymi topami 357 | Pusta edycja przed emisją zaburzałaby wygląd, a wyniki będą dopiero 3.01.2027 | Kod na edycję za 2026 w wersji 1.1 |
 | D42 | 2026-12-28 | Filtr nazywa się „Polscy wykonawcy", bo wybiera według kraju, nie języka | Basia śpiewa po angielsku i ma dwa utwory w Radiu 357 | „Tylko polskie" |
 | D43 | 2026-12-28 | `powerbi/` jest do stycznia całe w `.gitignore` | Jedno `git add .` dodałoby prywatne pliki do publicznego repo | Sam zapis w zasadach |
+| D44 | 2026-12-28 | Dużą wersję zaczyna skill `architekt`, zamyka skill `wydanie`, a strażnik działa też po zmianach w danych | Lekcje z 1.1: stare statusy, późne zmiany całości, kontrola dopiero na końcu | Osobny subagent do testów; dotyku i zagubienia nie oceni |
