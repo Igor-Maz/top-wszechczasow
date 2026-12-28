@@ -216,3 +216,15 @@ def test_zepsuta_strona_nie_wychodzi(tmp_path, tresc):
     plik.write_text(tresc, encoding="utf-8")
     with pytest.raises(publikuj.ZlaStrona):
         publikuj.sprawdz_plik(plik)
+def test_proba_nie_rusza_prawdziwej_listy_ani_strony(folder, monkeypatch, tmp_path):
+    proba = tmp_path / "proba"
+    lista.zapisz_csv(proba / "do_akceptacji.csv", [wiersz(300)], lista.KOL_PROPOZYCJE)
+    przed = {p.name: p.read_bytes() for p in tmp_path.glob("*.csv")}
+    monkeypatch.setattr(zatwierdz, "PROBA", proba)
+    monkeypatch.setattr(buduj, "WYNIK", tmp_path / "index.html")
+    monkeypatch.setattr("sys.argv", ["zatwierdz", "--proba"])
+    monkeypatch.setattr("builtins.input", lambda _: "t")
+    zatwierdz.main()
+    assert {p.name: p.read_bytes() for p in tmp_path.glob("*.csv")} == przed
+    assert [w["miejsce"] for w in lista.czytaj_csv(proba / "zatwierdzone.csv")] == ["300"]
+    assert folder[1] == ["buduj"] and buduj.WYNIK.name == "proba.html"

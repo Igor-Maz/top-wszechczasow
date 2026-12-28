@@ -2,6 +2,7 @@
 
     python -m src.top6.zatwierdz              kontrola, pytanie, budowa i wysyłka
     python -m src.top6.zatwierdz --lokalnie   to samo bez wysyłki, wynik w build/index.html
+    python -m src.top6.zatwierdz --proba      ćwiczenie na data/top6_proba/, wynik w build/proba.html
 
 W do_akceptacji.csv kolumna „ok": puste = pewne wiersze przechodzą, t = tak, n = nie.
 """
@@ -14,11 +15,16 @@ import psycopg2
 from src.strona import buduj, publikuj
 from src.top6 import lista
 
+PROBA = Path("data/top6_proba")
+
 
 def main():
     ap = argparse.ArgumentParser(description="Akceptacja miejsc 6. Topu")
     ap.add_argument("--lokalnie", action="store_true", help="bez wysyłki do sieci")
+    ap.add_argument("--proba", action="store_true", help="ćwiczenie na osobnych plikach, bez wysyłki")
     args = ap.parse_args()
+    if args.proba:
+        lista.FOLDER, buduj.WYNIK, args.lokalnie = PROBA, buduj.WYNIK.with_name("proba.html"), True
     plik, gotowe = lista.FOLDER / "do_akceptacji.csv", lista.FOLDER / "zatwierdzone.csv"
 
     propozycje, stare = lista.czytaj_csv(plik), lista.czytaj_csv(gotowe)

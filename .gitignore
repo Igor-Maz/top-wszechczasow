@@ -49,6 +49,7 @@ data/kontrola/
 
 #Lista 6. Topu w trakcie emisji
 data/top6/
+data/top6_proba/
 
 #Zbudowana strona (src/strona)
 build/

@@ -27,7 +27,7 @@ Wymagane: Python 3.14, PostgreSQL 18.
 | `python -m src.strona.publikuj` | Wysyła stronę na Cloudflare Pages; `--zapas` na GitHub Pages |
 | `python -m src.top6.sprawdz --watek URL` | 6. Top: co 15 minut szuka nowych miejsc na forum LP3 i dopisuje je do akceptacji |
 | `python -m src.top6.sprawdz --plik lista.txt` | To samo z wklejonej listy |
-| `python -m src.top6.zatwierdz` | Pokazuje przyjęte miejsca, pyta o zgodę, buduje i publikuje; `--lokalnie` bez wysyłki |
+| `python -m src.top6.zatwierdz` | Pokazuje przyjęte miejsca, pyta o zgodę, buduje i publikuje; `--lokalnie` bez wysyłki, `--proba` ćwiczenie na osobnych plikach |
 | `python -m pytest` | Testy: dane na osobnej bazie tymczasowej, klikanie po stronie w Edge |
 
 ### Akceptacja miejsc 6. Topu
