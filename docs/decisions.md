@@ -48,3 +48,6 @@ Dziennik ważnych decyzji: co wybraliśmy, dlaczego i co odpadło. Szczegółowe
 | D42 | 2026-12-28 | Filtr nazywa się „Polscy wykonawcy", bo wybiera według kraju, nie języka | Basia śpiewa po angielsku i ma dwa utwory w Radiu 357 | „Tylko polskie" |
 | D43 | 2026-12-28 | `powerbi/` jest do stycznia całe w `.gitignore` | Jedno `git add .` dodałoby prywatne pliki do publicznego repo | Sam zapis w zasadach |
 | D44 | 2026-12-28 | Dużą wersję zaczyna skill `architekt`, zamyka skill `wydanie`, a strażnik działa też po zmianach w danych | Lekcje z 1.1: stare statusy, późne zmiany całości, kontrola dopiero na końcu | Osobny subagent do testów; dotyku i zagubienia nie oceni |
+| D45 | 2026-12-28 | Zmiana miejsca ma kolor: zielony w górę, czerwony w dół, brązowy bez zmian; strzałka i liczba zostają | Uwaga testerki; kolor nie może być jedyną informacją | Pomarańczowy „bez zmian", bo to kolor Radia 357 |
+| D46 | 2026-12-28 | Tylko edycja 1983 jest czerwona zamiast różowej, także jej kropka na wykresie; strona tego nie opisuje | Easter egg dla testerki: dawna Trójka była czerwona | Czerwony dla wszystkich dawnych lat, bo nie znamy daty zmiany koloru |
+| D47 | 2026-12-28 | Stały test klikania w repo: Playwright na Edge zainstalowanym w Windows, 360 px i komputer | Skrypty do klikania ginęły razem z rozmową | Selenium; osobna przeglądarka do pobrania |

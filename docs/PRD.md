@@ -1,6 +1,6 @@
 # PRD: Top Wszech Czasów Dashboard
 
-Wersja 2.2, 28.12.2026. Status: **wersja 1.1 strony gotowa i przyjęta przez autora**, następna to 1.2 z poprawkami po testach. Powody wyborów: [decisions.md](decisions.md), pojęcia: [glossary.md](glossary.md). Rozwija opis z `Top Wszechczasów dashboard.docx`; przy różnicach obowiązuje ten dokument.
+Wersja 2.3, 28.12.2026. Status: **wersja 1.2 w budowie** (sekcja 3b), 1.1 gotowa i przyjęta przez autora. Powody wyborów: [decisions.md](decisions.md), pojęcia: [glossary.md](glossary.md). Rozwija opis z `Top Wszechczasów dashboard.docx`; przy różnicach obowiązuje ten dokument.
 
 ## 1. Cel
 Podczas słuchania Topu Radia 357 za 2026 rok (emisja 1-3.01.2027) słuchacz w kilka sekund sprawdza, jak utwór, wykonawca lub dekada wypadały w pięciu poprzednich edycjach.
@@ -95,13 +95,24 @@ Trasa: Again w topie za 2025 → kropka 2019 na wykresie → rok wcześniej → 
 
 Plan: Wikidata, potem iTunes, potem propozycja Claude dla reszty. Autor dostał plik z 94 wątpliwymi pozycjami i zmienił 4 (U8, „Jolka, Jolka pamiętasz", „Take My Breath Away", „GoldenEye"). Wynik leży w `db/korekty/*.csv` i jest źródłem prawdy; import Trójki go nie nadpisuje. 136 albumów pochodzi tylko z archiwum LPMN, bez drugiego źródła.
 
-## 3b. Następne wersje
+## 3b. Wersja 1.2 (w budowie, termin: przed 1.01.2027)
+
+| Krok | Status |
+|---|---|
+| 1. Poprawki testerów: rok 2020 w oknie „O stronie", kolory zmian miejsc, czerwony 1983, podgląd linku | Gotowe |
+| 2. Stały test klikania w przeglądarce | Gotowe |
+| 3. Publiczny adres: Cloudflare Pages, zapas na GitHub Pages | W budowie |
+| 4. 6. Top na żywo, każda lista zatwierdzana przez autora | W budowie |
+| 5. „Jeszcze nie zabrzmiały", przydatne od ostatnich 50 miejsc | Jeśli starczy czasu, do 3.01 |
+
+**Wersję zamykają kroki 1-3.** Gdy zabraknie czasu, najpierw wypada krok 5, potem automatyczne czytanie forum, potem reszta kroku 4.
+
+**Rok 2020:** 1.01.2021 Radio 357 nadało „Top Zerowy", prywatne listy prowadzących bez głosowania (Spider's Web 28.12.2020, Antyweb 29.11.2021). Nie jest edycją w danych.
+
+## 3c. Następne wersje
 | Wersja | Kiedy | Co zawiera |
 |---|---|---|
-| 1.2 | Przed 1.01.2027 | Poprawki po testach kilku osób |
 | 1.3 | Po 3.01.2027, 22:00 | Edycja za 2026: import, strona, przewodnik. Ewentualnie inne topy Radia 357 (polskie, metalowe, topy zespołów) jako osobne zakładki, bez doliczania do Łącznie |
-
-Do 1.2 warto też dodać automatyczny test strony w przeglądarce, bo dziś testy obejmują dane, a nie klikanie.
 
 ## 4. Kolejność dalszego rozwoju
 1. **Trójka, 27 edycji (1983, 1994-2019):** gotowe w wersji 1.0.

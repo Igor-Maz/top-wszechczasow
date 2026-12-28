@@ -24,7 +24,7 @@ Wymagane: Python 3.14, PostgreSQL 18.
 | `python -m src.scraper.trojka_import` | Wczytuje 27 edycji Trójki |
 | `python -m src.scraper.kraje_albumy` | Wpisuje kraje i albumy z `db/korekty/*.csv`; wypisuje, czego brakuje |
 | `python -m src.strona.buduj` | Buduje stronę dla rodziny do `build/index.html` |
-| `python -m pytest` | Testy, na osobnej bazie tymczasowej |
+| `python -m pytest` | Testy: dane na osobnej bazie tymczasowej, klikanie po stronie w Edge |
 
 ## Status
 - [x] Schemat i import 5 edycji: 471 utworów, 256 wykonawców, lata wydania
