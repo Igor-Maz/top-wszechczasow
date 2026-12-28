@@ -40,5 +40,8 @@ powerbi/**/.pbi/cache.abf
 #Surowe odpowiedzi radia
 data/raw/
 
+#Robocze pliki do ręcznej kontroli
+data/kontrola/
+
 #Zbudowana strona (src/strona)
 build/

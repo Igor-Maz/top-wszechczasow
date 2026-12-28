@@ -28,5 +28,5 @@ Wymagane: Python 3.14, PostgreSQL 18.
 - [x] Schemat i import 5 edycji: 471 utworów, 256 wykonawców, lata wydania
 - [x] Import Trójki: 27 edycji, 182 utwory wspólne z 357, 178 nowych
 - [x] Strona, wersja 1.0 (27.12.2026): Radio 357, Trójka i Łącznie
-- [ ] Strona, wersja 1.1 (branch `wersja-1.1`): gotowe trzy poziomy zakładek, nowości, powroty, skoki, „co było na tym miejscu" i wiek utworu; w planie kraje i albumy
+- [ ] Strona, wersja 1.1 (branch `wersja-1.1`): gotowe trzy poziomy zakładek, nowości, powroty, skoki, „co było na tym miejscu" i wiek utworu i podstawowy przewodnik; kraje i albumy czekają na ręczną kontrolę
 - [ ] Power BI i edycja za 2026

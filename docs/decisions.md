@@ -35,3 +35,4 @@ Dziennik ważnych decyzji: co wybraliśmy, dlaczego i co odpadło. Szczegółowe
 | D29 | 2026-12-28 | Wiek utworu liczymy względem najnowszego topu (zastąpiona przez D30) | Jedna zasada dla wszystkich utworów, uzupełnia D22 | Ostatni top, w którym był utwór |
 | D30 | 2026-12-28 | Wiek utworu liczymy na 2027 | Strona będzie używana 1-3.01.2027 | Najnowszy top (D29, zastąpiona przez D30) |
 | D31 | 2026-12-28 | Na telefonie karta utworu to osobny ekran po wybraniu piosenki | Strona startowa od razu pokazuje listę | Karta nad listą, jak w 1.0 |
+| D32 | 2026-12-28 | Przewodnik zaczyna się od przycisku, ma 10-11 kroków i pokazuje wyszukiwarkę | Dłuższej trasy mało kto dokończy, a wyszukiwarka jest najważniejsza podczas audycji | Trasa z 14-15 kliknięć, automatyczny start |

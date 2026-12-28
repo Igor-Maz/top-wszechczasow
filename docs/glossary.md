@@ -24,3 +24,4 @@
 | **Skok** | Zmiana miejsca względem poprzedniego topu: awans albo spadek |
 | **Wiek utworu** | Ile lat od premiery, liczone na 2027; na karcie „Aktualnie" |
 | **Branch** | Osobna linia zmian w Gicie; wersja 1.1 powstaje na `wersja-1.1` |
+| **Przewodnik** | Spacer po stronie krok po kroku, uruchamiany przyciskiem „Pokaż mi, jak to działa" |

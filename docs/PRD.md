@@ -57,10 +57,10 @@ Strona startowa i przypięty nagłówek zostają jak w 1.0. Na telefonie skala r
 | 3. Nowości, powroty, awanse i spadki każdej edycji | Gotowe, do oceny autora |
 | 4. Wiek utworu na jego karcie | Gotowe, do oceny autora |
 | 5. Tekst okna „i" i stopki, 2-3 propozycje | Odłożone, autor zastanowi się nad treścią |
-| 6. Kraje: źródło, lista do ręcznej kontroli, ranking | Cel: 29.12, nie wstrzymuje publikacji |
-| 7. Albumy: źródło, poprawa obecnych 360, panel i ranking | Cel: 29.12, nie wstrzymuje publikacji |
+| 6. Kraje: źródło, lista do ręcznej kontroli, ranking | Dane zebrane, wątpliwe pozycje u autora w Excelu |
+| 7. Albumy: źródło, poprawa obecnych 360, panel i ranking | Dane zebrane, wątpliwe pozycje u autora w Excelu |
 | 8. Kod gotowy na edycję za 2026 | Przed 1.01 |
-| 9. Interaktywny przewodnik | Ostatni krok przed wysyłką linku |
+| 9. Interaktywny przewodnik | Podstawowa wersja gotowa, do oceny autora; krok z albumami po ich dodaniu |
 
 Puste zakładki muszą zniknąć lub zostać wypełnione, zanim link trafi do rodziny.
 
@@ -69,6 +69,11 @@ Puste zakładki muszą zniknąć lub zostać wypełnione, zanim link trafi do ro
 - Wiek („Aktualnie"): 2027 minus rok wydania, bo strona służy podczas emisji 1-3.01.2027. Od 2028 liczy się bieżący rok.
 - Kraj: tam, gdzie powstał zespół lub rozwinęła się kariera (Bryan Adams: Kanada, Hey: Polska).
 - Album: pierwszy album studyjny z tym utworem. „Singiel" tylko wtedy, gdy żadnego albumu nie ma.
+
+### Przewodnik
+Zaproszenie „Pokaż mi, jak to działa" nad zakładkami i przycisk w oknie „i", bez automatycznego startu. Ekran ciemnieje, świeci jeden element, obok dymek z „Zakończ" i „Dalej". Po przejściu lub zamknięciu zaproszenie znika na tym urządzeniu; przewodnik zostaje w oknie „i".
+
+Trasa: Again w topie za 2025 → kropka 2019 na wykresie → rok wcześniej → (telefon: karta) → ranking łączny → Stale obecne → Wykonawcy → Pink Floyd → High Hopes → wyszukiwarka → logo. 11 kroków na telefonie, 10 na komputerze. Liczby w dymkach pochodzą z danych. Po dodaniu edycji za 2026 trasę trzeba sprawdzić ponownie.
 
 ### Źródła krajów i albumów, próba z 28.12
 | Źródło | Kraje (324 wykonawców) | Albumy |
