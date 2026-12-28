@@ -8,6 +8,7 @@ from tests.test_trojka import edycje_trojki
 def test_pliki_korekt_sa_poprawne():
     kraje = kraje_albumy.wczytaj(kraje_albumy.KOREKTY / "kraje.csv")
     albumy = kraje_albumy.wczytaj(kraje_albumy.KOREKTY / "albumy.csv")
+    assert len(kraje) >= 324 and len(albumy) >= 649
     assert {w for w, _, _ in albumy} == {w for w, _ in kraje}
 
 
@@ -27,9 +28,9 @@ def test_literowka_w_csv_zatrzymuje_zapis(baza):
         kraje_albumy.zapisz(baza, [("Perfekt", "Polska")], [])
 
 
-def test_puste_pole_i_powtorka_w_csv_to_blad(tmp_path):
+def test_pusty_plik_puste_pole_i_powtorka_to_blad(tmp_path):
     plik = tmp_path / "k.csv"
-    for tresc in ("wykonawca;kraj\nHey;\n", "wykonawca;kraj\nHey;Polska\nHey;Korea\n"):
+    for tresc in ("wykonawca;kraj\n", "wykonawca;kraj\nHey;\n", "wykonawca;kraj\nHey;Polska\nHey;Korea\n"):
         plik.write_text(tresc, encoding="utf-8")
         with pytest.raises(ValueError):
             kraje_albumy.wczytaj(plik)

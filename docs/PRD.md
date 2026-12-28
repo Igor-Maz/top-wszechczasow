@@ -1,6 +1,6 @@
 # PRD: Top Wszech Czasów Dashboard
 
-Wersja 2.1, 27.12.2026. Status: **wersja 1.0 strony przyjęta, trwają prace nad 1.1** (branch `wersja-1.1`, osobny link). Powody wyborów: [decisions.md](decisions.md), pojęcia: [glossary.md](glossary.md). Rozwija opis z `Top Wszechczasów dashboard.docx`; przy różnicach obowiązuje ten dokument.
+Wersja 2.2, 28.12.2026. Status: **wersja 1.1 strony gotowa i przyjęta przez autora**, następna to 1.2 z poprawkami po testach. Powody wyborów: [decisions.md](decisions.md), pojęcia: [glossary.md](glossary.md). Rozwija opis z `Top Wszechczasów dashboard.docx`; przy różnicach obowiązuje ten dokument.
 
 ## 1. Cel
 Podczas słuchania Topu Radia 357 za 2026 rok (emisja 1-3.01.2027) słuchacz w kilka sekund sprawdza, jak utwór, wykonawca lub dekada wypadały w pięciu poprzednich edycjach.
@@ -33,7 +33,7 @@ Strona jest niezależna od Power BI: powstaje w kodzie i czyta dane prosto z baz
 
 **PDF: wstrzymany.** Autor zdecyduje po próbach strony na telefonie.
 
-## 3a. Wersja 1.1 (w budowie)
+## 3a. Wersja 1.1 (gotowa 28.12)
 
 **Układ, trzy poziomy:** radio (Radio 357, Trójka, Łącznie) → Rankingi albo Edycje → widok.
 
@@ -58,16 +58,16 @@ Strona startowa i przypięty nagłówek zostają jak w 1.0. Na telefonie skala r
 |---|---|
 | 1. Nowy układ zakładek | Gotowe |
 | 2. „Co było na tym miejscu": przycisk „W innych latach" przy numerze miejsca | Poprawione po błędzie na telefonie, sprawdzone przez autora na telefonie |
-| 3. Nowości, powroty, awanse i spadki każdej edycji | Gotowe, do oceny autora |
-| 4. Wiek utworu na jego karcie | Gotowe, do oceny autora |
+| 3. Nowości, powroty, awanse i spadki każdej edycji | Gotowe |
+| 4. Wiek utworu na jego karcie | Gotowe |
 | 5. Tekst okna „i" i stopki, 2-3 propozycje | Gotowe, tekst autora |
-| 6. Kraje: źródło, lista do ręcznej kontroli, ranking | Gotowe, 324 wykonawców, do oceny autora |
-| 7. Albumy: źródło, poprawa obecnych 360, panel i ranking | Gotowe, 649 utworów, w tym 9 singli, do oceny autora |
-| 8. Kod gotowy na edycję za 2026 | Przed 1.01 |
-| 9. Interaktywny przewodnik | Gotowy, z krokiem o albumach; po dodaniu edycji za 2026 do sprawdzenia |
-| 10. Wspólna oś edycji obu radiów | Gotowe, do oceny autora |
-| 11. Jasny i ciemny motyw, przełączany jednym przyciskiem | Gotowe, do oceny autora |
-| 12. Wersja angielska całej strony i przewodnika | Gotowe, do oceny autora |
+| 6. Kraje: źródło, lista do ręcznej kontroli, ranking | Gotowe, 324 wykonawców |
+| 7. Albumy: źródło, poprawa obecnych 360, panel i ranking | Gotowe, 649 utworów, w tym 9 singli |
+| 8. Kod gotowy na edycję za 2026 | Przeniesione do 1.3 (D41) |
+| 9. Interaktywny przewodnik | Gotowy, z krokiem o albumach; do sprawdzenia ponownie w 1.3 |
+| 10. Wspólna oś edycji obu radiów | Gotowe |
+| 11. Jasny i ciemny motyw, przełączany jednym przyciskiem | Gotowe |
+| 12. Wersja angielska całej strony i przewodnika | Gotowe |
 
 **Zasady:**
 - Nowość: utworu nie było w żadnym wcześniejszym topie tego samego radia. Powrót: był wcześniej, ale nie w poprzednim topie. W Trójce liczy się pierwsza setka.
@@ -95,7 +95,13 @@ Trasa: Again w topie za 2025 → kropka 2019 na wykresie → rok wcześniej → 
 
 Plan: Wikidata, potem iTunes, potem propozycja Claude dla reszty. Autor dostał plik z 94 wątpliwymi pozycjami i zmienił 4 (U8, „Jolka, Jolka pamiętasz", „Take My Breath Away", „GoldenEye"). Wynik leży w `db/korekty/*.csv` i jest źródłem prawdy; import Trójki go nie nadpisuje. 136 albumów pochodzi tylko z archiwum LPMN, bez drugiego źródła.
 
-**Styczeń:** edycja za 2026, potem ewentualnie inne topy Radia 357 jako osobne zakładki, bez doliczania do Łącznie.
+## 3b. Następne wersje
+| Wersja | Kiedy | Co zawiera |
+|---|---|---|
+| 1.2 | Przed 1.01.2027 | Poprawki po testach kilku osób |
+| 1.3 | Po 3.01.2027, 22:00 | Edycja za 2026: import, strona, przewodnik. Ewentualnie inne topy Radia 357 (polskie, metalowe, topy zespołów) jako osobne zakładki, bez doliczania do Łącznie |
+
+Do 1.2 warto też dodać automatyczny test strony w przeglądarce, bo dziś testy obejmują dane, a nie klikanie.
 
 ## 4. Kolejność dalszego rozwoju
 1. **Trójka, 27 edycji (1983, 1994-2019):** gotowe w wersji 1.0.
@@ -103,7 +109,7 @@ Plan: Wikidata, potem iTunes, potem propozycja Claude dla reszty. Autor dostał 
 3. **Albumy i kraje:** gotowe w 1.1. Potem **gatunki**. Wytwórnie: niepewne.
 4. **Rozdzielanie duetów** na osobnych wykonawców.
 
-**Poza projektem:** podział na solistów i zespoły, długość utworu, topy polskie, metalowe i tematyczne; hosting, konta użytkowników, aktualizacja na żywo, odtwarzanie muzyki.
+**Poza projektem:** podział na solistów i zespoły, długość utworu; hosting, konta użytkowników, aktualizacja na żywo, odtwarzanie muzyki.
 
 ### Trójka: źródła
 | Lata | Źródło |
@@ -114,10 +120,10 @@ Plan: Wikidata, potem iTunes, potem propozycja Claude dla reszty. Autor dostał 
 
 - Każda edycja ma komplet miejsc. Powtórzone miejsca w 1983 i 2001-2006 to prawdziwe remisy.
 - 1983 to top 85 z remisami (132 utwory).
-- Od 2021 w topie nie ma piosenek po polsku, a w Trójce były. W zestawieniu łącznym zbierają punkty tylko z Trójki; strona musi to jasno napisać i dać filtr. Polscy wykonawcy mają w bazie `kraj = 'Polska'`.
+- Od 2021 w topie nie ma piosenek po polsku, a w Trójce były. W zestawieniu łącznym zbierają punkty tylko z Trójki i strona to pisze. Filtr „Polscy wykonawcy" wybiera według kraju wykonawcy, nie języka, więc obejmuje też anglojęzyczne piosenki Basi z Radia 357.
 
 ### Trzy zakładki
-**Radio 357**, **Trójka** i **Łącznie**, każda z tymi samymi widokami. Wszystkie trzy są w wersji 1.0.
+**Radio 357**, **Trójka** i **Łącznie**, każda z rankingami. Edycje mają Radio 357 i Trójka, na wspólnej osi lat (D33).
 
 ### Dopasowanie nazw Trójka-357
 - Nazwę, wykonawcę i rok podaje Radio 357. Dla utworów znanych tylko z Trójki: archiwum LPMN.
@@ -181,9 +187,9 @@ Publiczny JSON strony wyników → import w Pythonie → PostgreSQL → strona, 
 ## 8. Co dalej
 | Kiedy | Claude | Autor |
 |---|---|---|
-| Do 30.12 | Poprawki po uwagach pierwszych odbiorców | Włączenie udostępniania, test bez logowania, wysyłka |
+| Do 31.12 | Wersja 1.2: poprawki po uwagach testerów | Włączenie udostępniania, test bez logowania, wysyłka, zebranie uwag |
 | Po 3.01, 22:00 | Import edycji za 2026 i odświeżenie strony | Sprawdzenie wyników |
-| Styczeń | Model i miary Power BI, retro (etap 5) | Układ raportu Power BI |
+| Styczeń | Model i miary Power BI | Układ raportu Power BI |
 
 ### Co autor robi sam w Power BI Desktop
 1. Tworzy projekt `.pbip` w folderze `powerbi/` (zrobione 27.12).

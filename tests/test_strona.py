@@ -37,4 +37,5 @@ def test_kazdy_kraj_ma_nazwe_angielska():
     znane = set(re.findall(r"'([^']+)':'", mapa))
     with open("db/korekty/kraje.csv", encoding="utf-8-sig", newline="") as f:
         kraje = {w["kraj"] for w in csv.DictReader(f, delimiter=";") if w["kraj"]}
+    assert len(kraje) >= 20
     assert kraje <= znane

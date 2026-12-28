@@ -17,9 +17,11 @@ KOREKTY = Path("db/korekty")
 
 
 def wczytaj(plik: Path) -> list[tuple[str, ...]]:
-    """Wiersze CSV bez nagłówka. Puste pole lub powtórzony klucz to błąd w pliku."""
+    """Wiersze CSV bez nagłówka. Pusty plik, puste pole lub powtórzony klucz to błąd."""
     with plik.open(encoding="utf-8-sig", newline="") as f:
         wiersze = [tuple(p.strip() for p in w) for w in csv.reader(f, delimiter=";") if w][1:]
+    if not wiersze:
+        raise ValueError(f"{plik.name}: brak wierszy")
     for w in wiersze:
         if not all(w):
             raise ValueError(f"{plik.name}: puste pole w wierszu {w}")

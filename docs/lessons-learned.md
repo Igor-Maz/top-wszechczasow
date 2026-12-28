@@ -98,3 +98,17 @@ Dotyczy tylko wersji 1.0.
 - **Przewodnik gubił krok na telefonie.** Wykres powstawał dopiero po wyświetleniu karty, więc czasem nie było jeszcze kropki do kliknięcia. Teraz karta rysuje wykres od razu, a przewodnik czeka na brakujący element. Wniosek: test musi liczyć kroki, a nie tylko dojść do końca.
 - **Kolor dobry na czarnym bywa nieczytelny na białym.** Kontrast trzeba policzyć, a nie ocenić na oko.
 - **Podgląd nie przeładowuje strony na polecenie z kodu ani pod tym samym adresem.** Pamięć przeglądarki testować na lokalnym serwerze, bo podgląd pliku gubi ją między kartami.
+
+## 2026-12-28: kontrola strażnika i retro wersji 1.1
+
+Pierwsza kontrola strażnika: bez sekretów, 29 z 29 testów, rankingi zgodne z osobnym przeliczeniem.
+
+- **Strażnik znalazł to, czego główna rozmowa już nie widziała.** Nieaktualne i sprzeczne statusy w PRD, brak ochrony przed `git add .`, filtr „Tylko polskie" niezgodny z własnym opisem i pusty plik korekt, który przeszedłby jako sukces.
+- **Dokumentacja uzupełniana w każdym commicie też się starzeje.** Nowe wiersze były, ale nikt nie czytał starych. Wniosek: przy zamknięciu wersji przeczytać PRD od początku do końca.
+- **Przewodnik powstał za wcześnie.** Brief kazał zrobić go na końcu, a powstał przed rankingiem albumów, motywem i językiem. Dotknęło go sześć commitów. Wniosek: gdy autor prosi o coś wbrew ustalonej kolejności, Claude ma o tym przypomnieć.
+- **Zmiany obejmujące całą stronę wyszły na końcu.** Język i jasny motyw dotknęły prawie każdego napisu i koloru. Wniosek: pytać o nie na początku sprintu, razem z urządzeniami.
+- **Claude pytał o edycję za 2026 w prawie każdej odpowiedzi.** Zabrakło jednej decyzji na starcie: co znaczy, że wersja jest zamknięta. Wniosek: zapisać to przed budową.
+- **Błędy ruchu i dotyku znajdował autor, błędy danych Claude.** Okienko na telefonie, uciekająca lista i podpowiedzi wyszukiwarki wyszły w rękach autora. Zgubiony krok przewodnika i nadpisywanie korekt wyszły w testach. Obie kontrole są potrzebne.
+- **Test strony za każdym razem powstawał od nowa.** Skrypty do klikania ginęły razem z rozmową. Wniosek: jeden stały test w repo, najlepiej w 1.2.
+- **Rysunek na zrzucie jest szybszy niż opis** przy odstępach i położeniu. Dopiski umieszczać na pustym tle.
+- **Co powtórzyć:** krótkie rundy z jedną stroną do obejrzenia, Excel tylko z wątpliwościami, próba na kopii bazy, liczenie zamiast oceny na oko.

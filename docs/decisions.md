@@ -4,7 +4,7 @@ Dziennik ważnych decyzji: co wybraliśmy, dlaczego i co odpadło. Szczegółowe
 
 | Nr | Data | Decyzja | Dlaczego | Odrzucone |
 |---|---|---|---|---|
-| D01 | 2026-12-27 | Tylko główny „N. Top Radia 357", bez topów tematycznych | Temat projektu to Top Wszech Czasów | Polski Top, Metal Top, topy zespołów |
+| D01 | 2026-12-27 | Tylko główny „N. Top Radia 357", bez topów tematycznych (do ponownej oceny w 1.3, patrz D41) | Temat projektu to Top Wszech Czasów | Polski Top, Metal Top, topy zespołów |
 | D02 | 2026-12-27 | Rok edycji to rok, za który jest top | Emisja wypada zwykle 1 stycznia następnego roku | Rok emisji |
 | D03 | 2026-12-27 | Dane z publicznego JSON-a radia | Osobne pola na wykonawcę, tytuł i rok; stary adres HTML wygasł | Scraping HTML, Selenium |
 | D04 | 2026-12-27 | Bez Spotify | Radio podaje wykonawcę i rok wydania | Spotify API, MusicBrainz |
@@ -44,3 +44,6 @@ Dziennik ważnych decyzji: co wybraliśmy, dlaczego i co odpadło. Szczegółowe
 | D38 | 2026-12-28 | Dwa języki w jednym pliku: każdy napis stoi w kodzie obok tłumaczenia, `T(polski, angielski)` | Jeden link, przełączanie bez przeładowania, tłumaczenie trudno przeoczyć | Osobna strona angielska; tłumacz przeglądarki |
 | D39 | 2026-12-28 | Przewodnik idzie zawsze na ciemnym tle, a teksty „O stronie" są w pierwszej osobie | Decyzja autora: to projekt jednej osoby | Przewodnik w obu motywach; liczba mnoga |
 | D40 | 2026-12-28 | Okno „O stronie" otwiera się samo raz, przy pierwszym wejściu; przewodnik nadal startuje tylko z przycisku | Nowa osoba od razu wie, co to za strona i gdzie jest przewodnik | Okno tylko pod przyciskiem „i" |
+| D41 | 2026-12-28 | Kolejność wersji: 1.1 zamknięta, 1.2 z poprawkami po testach, 1.3 w styczniu z edycją za 2026 i ewentualnie innymi topami 357 | Pusta edycja przed emisją zaburzałaby wygląd, a wyniki będą dopiero 3.01.2027 | Kod na edycję za 2026 w wersji 1.1 |
+| D42 | 2026-12-28 | Filtr nazywa się „Polscy wykonawcy", bo wybiera według kraju, nie języka | Basia śpiewa po angielsku i ma dwa utwory w Radiu 357 | „Tylko polskie" |
+| D43 | 2026-12-28 | `powerbi/` jest do stycznia całe w `.gitignore` | Jedno `git add .` dodałoby prywatne pliki do publicznego repo | Sam zapis w zasadach |

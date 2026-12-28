@@ -23,10 +23,14 @@
 | **Powrót** | Utwór, którego nie było w poprzednim topie, ale był wcześniej |
 | **Skok** | Zmiana miejsca względem poprzedniego topu: awans albo spadek |
 | **Wiek utworu** | Ile lat od premiery, liczone na 2027; na karcie „Aktualnie" |
-| **Branch** | Osobna linia zmian w Gicie; wersja 1.1 powstaje na `wersja-1.1` |
+| **Branch** | Osobna linia zmian w Gicie; wersja 1.1 powstała na `wersja-1.1` |
 | **Przewodnik** | Spacer po stronie krok po kroku, uruchamiany przyciskiem „Pokaż mi, jak to działa" |
 | **Korekty** | Pliki `db/korekty/*.csv` ze sprawdzonymi krajami i albumami; poprawki wpisuje się tam, a nie w bazie |
 | **Oś edycji** | Wszystkie topy obu radiów po kolei, 1983-2025; 2021 sąsiaduje z 2019 |
 | **Międzynarodowe** | Duety wykonawców z różnych krajów; w rankingu krajów stoją na końcu bez miejsca |
 | **Motyw** | Jasne albo ciemne tło strony, wybierane przyciskiem w nagłówku |
 | **Ever-present, Top rated** | Angielskie nazwy rankingów „Stale obecne" i „Najwyżej oceniane" |
+| **Polscy wykonawcy** | Filtr rankingu według kraju wykonawcy, niezależnie od języka piosenki |
+| **Tag** | Nazwany, stały punkt w historii Gita, np. `v1.1.0`; do niego zawsze można wrócić |
+| **Strażnik** | Subagent do niezależnej kontroli: sprawdza i raportuje, niczego nie zmienia |
+| **Architekt** | Skill do rozmowy projektowej, zanim powstanie kod |

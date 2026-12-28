@@ -33,7 +33,11 @@ docs/current setup.txt
 
 #Other
 
-#Power BI: lokalny cache danych i ustawienia
+#Prywatne
+docs/Windows 11 Developer Environment.docx
+
+#Power BI: cały folder do stycznia; potem usunąć pierwszą linię, a zostawić cache i ustawienia
+powerbi/
 powerbi/**/.pbi/localSettings.json
 powerbi/**/.pbi/cache.abf
 
