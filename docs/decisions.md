@@ -39,3 +39,4 @@ Dziennik ważnych decyzji: co wybraliśmy, dlaczego i co odpadło. Szczegółowe
 | D33 | 2026-12-28 | Edycje obu radiów to jedna oś lat, a kolor idzie za rokiem; Łącznie ma tylko rankingi | Strzałką przechodzi się od 2025 do 1983 bez zmiany zakładki | Osobne osie Radia 357, Trójki i fioletowe Łącznie |
 | D34 | 2026-12-28 | Sprawdzone kraje i albumy leżą w `db/korekty/*.csv`, a import Trójki uzupełnia tylko puste albumy | Poprawki autora przetrwają ponowny import i są w historii Gita | Poprawki tylko w bazie |
 | D35 | 2026-12-28 | Ranking albumów obejmuje płyty z co najmniej dwiema piosenkami, bez singli | Jedna piosenka to ranking piosenek, nie płyt | Wszystkie albumy; średnia punktów |
+| D36 | 2026-12-28 | Wskazanie w przewodniku jest limonkowe, z falami i dłonią, niezależnie od koloru radia | Obwoluta w kolorze strony wyglądała jak ozdoba, a nie polecenie | Kolor radia; czerwony, zbyt bliski różowemu i pomarańczowemu |
