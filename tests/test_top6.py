@@ -1,5 +1,6 @@
 from datetime import datetime
 
+import psycopg2
 import pytest
 
 from src.strona import buduj, publikuj
@@ -44,7 +45,15 @@ def test_tabela_skokow_nie_udaje_miejsc():
     """Błąd z próby 28.12: „317 ● 180 ● … CHANGES" to skok o 317, a nie miejsce 317."""
     nowe = lista.nowe_propozycje([(180, "Black Sabbath - CHANGES"), (317, "Black Sabbath - CHANGES"),
                                   (180, "Archive - AGAIN")], KATALOG, [], [])
-    assert [w["status"] for w in nowe] == [lista.PEWNE, lista.SPRAWDZ, lista.SPRAWDZ]
+    assert [w["status"] for w in nowe] == [lista.PEWNE, lista.PODEJRZANE, lista.PODEJRZANE]
+
+
+def test_czyjes_typy_nie_sa_pewne_i_nie_blokuja_prawdziwych(monkeypatch, tmp_path):
+    monkeypatch.setattr(sprawdz, "pobierz_watek", lambda url: "Mój głos:\n1. Archive - Again\n" + FORUM)
+    znalezione, obce = sprawdz.z_forum("x")
+    sprawdz.dopisz(znalezione, KATALOG, tmp_path, obce)
+    wynik = {w["miejsce"]: w["status"] for w in lista.czytaj_csv(tmp_path / "do_akceptacji.csv")}
+    assert wynik == {"1": lista.PODEJRZANE, "309": lista.PEWNE, "180": lista.PEWNE}
 
 
 def test_powtorka_i_poprawiona_pisownia_nie_wracaja(tmp_path):
@@ -77,6 +86,19 @@ def test_niepewne_czekaja_na_decyzje():
 def test_bledna_lista_nie_przechodzi(zle):
     with pytest.raises(lista.BladListy):
         lista.polacz([], zle)
+    with pytest.raises(lista.BladListy):  # ręczna poprawka w zatwierdzone.csv
+        lista.polacz(zle, [])
+
+
+def test_literowka_w_kolumnie_ok():
+    with pytest.raises(lista.BladListy, match="„y”"):
+        lista.do_publikacji([wiersz(5, ok="y")])
+
+
+def test_autor_widzi_co_znika_i_co_sie_przesuwa():
+    stara = [wiersz(11, t="Y"), wiersz(10, t="X")]
+    assert lista.roznice(stara, lista.polacz(stara, [wiersz(11, t="X")])) == [
+        "Znika ze strony: 11. Archive - Y", "Zmienia miejsce z 10 na 11: Archive - X"]
 
 
 def test_poprawka_przesuwa_utwor():
@@ -122,6 +144,64 @@ def test_nic_bez_zgody_autora(folder, monkeypatch, odpowiedz, oczekiwane):
     zatwierdz.main()
     assert slad == oczekiwane
     assert (sciezka / "zatwierdzone.csv").exists() == bool(oczekiwane)
+
+
+def test_wiersz_dopisany_w_trakcie_pytania_zostaje(folder, monkeypatch):
+    sciezka, _ = folder
+
+    def odpowiedz(_):
+        lista.zapisz_csv(sciezka / "do_akceptacji.csv", [wiersz(9), wiersz(8, t="Nowy")], lista.KOL_PROPOZYCJE)
+        return "t"
+    monkeypatch.setattr("builtins.input", odpowiedz)
+    zatwierdz.main()
+    assert [w["miejsce"] for w in lista.czytaj_csv(sciezka / "do_akceptacji.csv")] == ["8"]
+
+
+def test_awaria_bazy_nie_publikuje(folder, monkeypatch):
+    _, slad = folder
+
+    def padla():
+        raise psycopg2.OperationalError("brak połączenia")
+    monkeypatch.setattr(buduj, "main", padla)
+    monkeypatch.setattr("builtins.input", lambda _: "t")
+    with pytest.raises(SystemExit, match="NIE OPUBLIKOWANO"):
+        zatwierdz.main()
+    assert slad == []
+
+
+def test_kontrola_przed_wysylka(tmp_path, monkeypatch):
+    monkeypatch.setattr(lista, "FOLDER", tmp_path / "top6")
+    lata = {str(r): 1 for r in publikuj.LATA}
+    utwory = [[i, "t", "a", 1990, "", "", lata] for i in range(600)]
+    szablon, plik = buduj.SZABLON.read_text(encoding="utf-8"), tmp_path / "index.html"
+
+    def zapisz(miejsca, html=szablon):
+        z = {"rok": 2026, "stan": "2027-01-01T10:00", "m": [[0, m, "t", "a", None] for m in miejsca]}
+        plik.write_text(buduj.zloz(html, utwory, z if miejsca else None), encoding="utf-8")
+    zapisz([])
+    assert publikuj.sprawdz_plik(plik) == 600
+    for zle in ([5, 5], [3577]):
+        zapisz(zle)
+        with pytest.raises(publikuj.ZlaStrona):
+            publikuj.sprawdz_plik(plik)
+    zapisz([], szablon.replace("function show(", "function inna("))
+    with pytest.raises(publikuj.ZlaStrona):
+        publikuj.sprawdz_plik(plik)
+    # Zatwierdzona lista jest, a strona powstała przed nią
+    zapisz([])
+    lista.zapisz_csv(tmp_path / "top6/zatwierdzone.csv", [wiersz(9)], lista.KOL_ZATWIERDZONE)
+    with pytest.raises(publikuj.ZlaStrona, match="starsza"):
+        publikuj.sprawdz_plik(plik)
+
+
+def test_wrangler_nie_dostaje_hasla(tmp_path, monkeypatch):
+    plik, wywolanie = tmp_path / "index.html", {}
+    plik.write_text("x")
+    monkeypatch.setenv("DB_PASSWORD", "testowe")
+    monkeypatch.setattr(publikuj.shutil, "which", lambda _: "npx")
+    monkeypatch.setattr(publikuj.subprocess, "run", lambda *a, **k: wywolanie.update(k))
+    publikuj.na_cloudflare(plik, "projekt")
+    assert not [k for k in wywolanie["env"] if k.startswith("DB_")]
 
 
 def test_tylko_link_do_forum():

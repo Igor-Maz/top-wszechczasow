@@ -16,7 +16,8 @@ from src.scraper.nazwy import klucz, klucz_utworu
 FOLDER = Path("data/top6")
 ROK = 2026
 LICZBA_MIEJSC = 357
-PEWNE, SPRAWDZ, NOWOSC, ZMIANA = "pewne", "SPRAWDŹ", "NOWOŚĆ?", "ZMIANA"
+PEWNE, SPRAWDZ, NOWOSC, ZMIANA, PODEJRZANE = "pewne", "SPRAWDŹ", "NOWOŚĆ?", "ZMIANA", "PODEJRZANE"
+TAK, NIE = ("t", "tak"), ("n", "nie")
 KOL_PROPOZYCJE = ["ok", "miejsce", "wykonawca", "tytul", "rok", "status", "uwaga", "ze_zrodla"]
 KOL_ZATWIERDZONE = ["miejsce", "wykonawca", "tytul", "rok"]
 KOL_HISTORIA = ["miejsce", "ze_zrodla"]
@@ -109,16 +110,22 @@ def proponuj(miejsce: int, opis: str, katalog: Katalog) -> dict:
     return wiersz | {"wykonawca": u.wykonawca, "tytul": u.tytul, "rok": u.rok or "", "status": status}
 
 
-def nowe_propozycje(znalezione, katalog, czekajace, zatwierdzone, historia=()) -> list[dict]:
-    """Tylko to, czego autor jeszcze nie widział. Powtórne czytanie źródła nic nie dodaje."""
+def nowe_propozycje(znalezione, katalog, czekajace, zatwierdzone, historia=(), obce=()) -> list[dict]:
+    """Tylko to, czego autor jeszcze nie widział. Powtórne czytanie źródła nic nie dodaje.
+
+    obce: wpisy spoza formatu wątku, np. czyjaś lista ulubionych. Nigdy nie są pewne.
+    """
     # Odrzucone (ok = n) też zostają w pliku, więc ten sam wpis nie wróci
     widziane = {(int(w["miejsce"]), w["ze_zrodla"]) for w in [*czekajace, *historia]}
     na_stronie = {int(w["miejsce"]): klucz_utworu(w["wykonawca"], w["tytul"]) for w in zatwierdzone}
     # Miejsce albo utwór, które już raz padły, nigdy nie są „pewne". Na końcu wątku bywa tabela
     # największych skoków, w której pierwsza liczba to skok, a nie miejsce
-    znane = [w for w in [*zatwierdzone, *czekajace] if w.get("ok", "").strip().lower() not in ("n", "nie")]
+    # Podejrzane nie blokują prawdziwych miejsc, które przyjdą później
+    czynne = [w for w in czekajace if w["ok"].strip().lower() not in NIE
+              and (w["status"] != PODEJRZANE or w["ok"].strip().lower() in TAK)]
+    znane = [*zatwierdzone, *czynne]
     gdzie = {klucz_utworu(w["wykonawca"], w["tytul"]): int(w["miejsce"]) for w in znane}
-    zajete = {int(w["miejsce"]) for w in czekajace}
+    zajete = {int(w["miejsce"]) for w in czynne}
     nowe = []
     for miejsce, opis in znalezione:
         if (miejsce, opis) in widziane:
@@ -130,11 +137,15 @@ def nowe_propozycje(znalezione, katalog, czekajace, zatwierdzone, historia=()) -
                 continue
             w["status"], w["uwaga"] = ZMIANA, "na stronie jest tu inny utwór"
         k = klucz_utworu(w["wykonawca"], w["tytul"])
-        if gdzie.setdefault(k, miejsce) != miejsce:
-            w["status"], w["uwaga"] = SPRAWDZ, f"ten utwór jest już na miejscu {gdzie[k]}"
+        if (miejsce, opis) in obce:
+            w["status"], w["uwaga"] = PODEJRZANE, "inny format niż lista w wątku, może to czyjeś typy"
+        elif gdzie.get(k, miejsce) != miejsce:
+            w["status"], w["uwaga"] = PODEJRZANE, f"ten utwór jest już na miejscu {gdzie[k]}"
         elif miejsce in zajete:
-            w["status"], w["uwaga"] = SPRAWDZ, "na liście jest już inny utwór z tym miejscem"
-        zajete.add(miejsce)
+            w["status"], w["uwaga"] = PODEJRZANE, "na liście jest już inny utwór z tym miejscem"
+        else:
+            gdzie[k] = miejsce
+            zajete.add(miejsce)
         nowe.append(w)
     return nowe
 
@@ -147,16 +158,57 @@ class BladListy(Exception):
 
 def do_publikacji(propozycje: list[dict]) -> tuple[list[dict], list[dict]]:
     """Dzieli na (przyjęte, czekające). Niepewne wiersze przechodzą tylko z „t" w kolumnie ok."""
-    tak = [w for w in propozycje if w["ok"].strip().lower() in ("t", "tak")
+    zle = [w for w in propozycje if w["ok"].strip().lower() not in ("", *TAK, *NIE)]
+    if zle:
+        raise BladListy("\n".join(f"{w['miejsce']}. {w['tytul']}: w kolumnie ok jest „{w['ok']}”, "
+                                  "a może być tylko t, n albo puste" for w in zle))
+    tak = [w for w in propozycje if w["ok"].strip().lower() in TAK
            or (w["status"] == PEWNE and not w["ok"].strip())]
     czeka = [w for w in propozycje if w not in tak and not w["ok"].strip()]
     return tak, czeka
 
 
+def _zapis(w: dict) -> str:
+    return f"{w['wykonawca'].strip().lower()}|{w['tytul'].strip().lower()}"
+
+
 def polacz(zatwierdzone: list[dict], przyjete: list[dict]) -> list[dict]:
-    """Nowa pełna lista na stronę. Rzuca BladListy, gdy coś się nie zgadza."""
-    bledy, miejsca, z_partii = [], {int(w["miejsce"]): w for w in zatwierdzone}, set()
-    for w in przyjete:
+    """Nowa pełna lista na stronę. Rzuca BladListy, gdy coś się nie zgadza.
+
+    Kontrola obejmuje też stare wiersze, bo autor może poprawiać zatwierdzone.csv ręcznie.
+    """
+    bledy: list[str] = []
+    stare, nowe = _sprawdzone(zatwierdzone, bledy), _sprawdzone(przyjete, bledy)
+    # Przesunięcie utworu: nowa decyzja autora usuwa go ze starego miejsca
+    ruszone = {_zapis(w) for w in nowe.values()}
+    miejsca = {nr: w for nr, w in stare.items() if _zapis(w) not in ruszone} | nowe
+    utwory: dict[str, int] = {}
+    for nr, w in sorted(miejsca.items()):
+        if _zapis(w) in utwory:
+            bledy.append(f"{w['wykonawca']} - {w['tytul']}: na miejscach {utwory[_zapis(w)]} i {nr}")
+        utwory[_zapis(w)] = nr
+    if bledy:
+        raise BladListy("\n".join(bledy))
+    return [miejsca[nr] for nr in sorted(miejsca, reverse=True)]
+
+
+def roznice(stara: list[dict], nowa: list[dict]) -> list[str]:
+    """Co zniknie ze strony albo zmieni miejsce. Autor widzi to przed zgodą."""
+    teraz = {_zapis(w): int(w["miejsce"]) for w in nowa}
+    opisy = []
+    for w in stara:
+        nr = teraz.get(_zapis(w))
+        if nr is None:
+            opisy.append(f"Znika ze strony: {w['miejsce']}. {w['wykonawca']} - {w['tytul']}")
+        elif nr != int(w["miejsce"]):
+            opisy.append(f"Zmienia miejsce z {w['miejsce']} na {nr}: {w['wykonawca']} - {w['tytul']}")
+    return opisy
+
+
+def _sprawdzone(wiersze: list[dict], bledy: list[str]) -> dict[int, dict]:
+    """{miejsce: wiersz}; każdy błąd dopisuje do listy."""
+    miejsca: dict[int, dict] = {}
+    for w in wiersze:
         opis = f"{w['miejsce']}. {w['wykonawca']} - {w['tytul']}"
         rok = str(w["rok"]).strip()
         if not str(w["miejsce"]).strip().isdigit() or not 1 <= int(w["miejsce"]) <= LICZBA_MIEJSC:
@@ -167,25 +219,11 @@ def polacz(zatwierdzone: list[dict], przyjete: list[dict]) -> list[dict]:
         if rok and not (rok.isdigit() and 1900 <= int(rok) <= ROK):
             bledy.append(f"{opis}: podejrzany rok {rok}")
         nr = int(w["miejsce"])
-        if nr in z_partii:
+        if nr in miejsca:
             bledy.append(f"{opis}: to miejsce jest na liście drugi raz")
-        z_partii.add(nr)
         miejsca[nr] = {"miejsce": nr, "wykonawca": w["wykonawca"].strip(),
                        "tytul": w["tytul"].strip(), "rok": rok}
-    # Przesunięcie utworu: nowa decyzja autora usuwa go ze starego miejsca
-    ruszone = {klucz_utworu(w["wykonawca"], w["tytul"]) for w in przyjete}
-    for nr in [n for n, w in miejsca.items()
-               if n not in z_partii and klucz_utworu(w["wykonawca"], w["tytul"]) in ruszone]:
-        del miejsca[nr]
-    utwory: dict[str, int] = {}
-    for nr, w in sorted(miejsca.items()):
-        k = f"{w['wykonawca'].lower()}|{w['tytul'].lower()}"
-        if k in utwory:
-            bledy.append(f"{w['wykonawca']} - {w['tytul']}: na miejscach {utwory[k]} i {nr}")
-        utwory[k] = nr
-    if bledy:
-        raise BladListy("\n".join(bledy))
-    return [miejsca[nr] for nr in sorted(miejsca, reverse=True)]
+    return miejsca
 
 
 def luki(lista: list[dict]) -> list[int]:

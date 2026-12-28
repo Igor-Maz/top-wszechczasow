@@ -118,7 +118,7 @@ wklejona lista       ──┘
 - Utwór spoza bazy ma kartę bez albumu, a rok tylko wtedy, gdy autor go wpisał.
 - Gdy edycja za 2026 trafi do bazy (1.3), tryb na żywo sam znika.
 
-**Próba z 28.12 na wątku o 5. Topie:** 309 z 309 miejsc znalezionych, 296 pewnych bez błędu, 14 do sprawdzenia przez autora i 18 fałszywych wierszy z tabeli skoków, wszystkie oznaczone do sprawdzenia. Miejsc 310-357 forum rok temu nie podało.
+**Próba z 28.12 na wątku o 5. Topie:** znalezione wszystkie 310 miejsc, które podało forum: 296 pewnych bez błędu i 14 do sprawdzenia przez autora. Do tego 18 fałszywych wierszy z tabeli skoków, wszystkie oznaczone „PODEJRZANE". Miejsc 311-357 forum rok temu nie podało.
 
 **Rok 2020:** 1.01.2021 Radio 357 nadało „Top Zerowy", prywatne listy prowadzących bez głosowania (Spider's Web 28.12.2020, Antyweb 29.11.2021). Nie jest edycją w danych.
 
@@ -190,7 +190,7 @@ Publiczny JSON strony wyników → import w Pythonie → PostgreSQL → strona, 
 | Identyfikator utworu z radia jako klucz w `dim_songs` | Różne utwory mogą mieć ten sam tytuł, np. „One" U2 i Metalliki | Klucz wykonawca + tytuł: psuje się przy zmianie pisowni |
 | Dekada liczona w bazie | Jedna definicja dla obu wersji raportu | Liczenie osobno w Power BI i na stronie: ryzyko różnic |
 | PBIP zamiast PBIX | Model i miary są tekstem w Gicie | PBIX: jeden plik, ale bez czytelnej historii zmian |
-| Strona jako artefakt | Działa na telefonie bez instalacji | Plik HTML: na iPhonie może się nie uruchomić |
+| Strona na zwykłym hostingu (do 1.1: artefakt Claude) | Publiczny adres bez logowania i statystyki (D48) | Zostać przy artefakcie: bez częstych aktualizacji ze skryptu |
 
 ## 7. Kryteria ukończenia
 **Dane**
@@ -200,7 +200,7 @@ Publiczny JSON strony wyników → import w Pythonie → PostgreSQL → strona, 
 - [x] Hasło do bazy nie pojawia się w logach ani w repo.
 
 **Strona**
-- [ ] Link otwiera się na telefonie bez logowania (do sprawdzenia po włączeniu udostępniania).
+- [ ] Link otwiera się na telefonie bez logowania (do sprawdzenia po pierwszej publikacji).
 - [ ] Osoba nietechniczna znajduje historię wybranej piosenki bez pomocy (do sprawdzenia z kimś z rodziny).
 - [x] Strona ma dopisek o źródle danych i o tym, że jest nieoficjalna.
 
@@ -228,5 +228,5 @@ Publiczny JSON strony wyników → import w Pythonie → PostgreSQL → strona, 
 | Radio zmieni lub wyłączy publiczny JSON | Zapisujemy surowe odpowiedzi lokalnie przy pierwszym imporcie |
 | Link trafi dalej, niż planowano | Na stronie są tylko publiczne wyniki, bez danych osobowych |
 | Forum nie założy wątku albo zmieni format | Lista wklejona do pliku, dalej to samo |
-| Zepsuta strona trafi do sieci | Skrypt sprawdza plik przed wysyłką; przy błędzie zostaje poprzednia wersja |
+| Zepsuta lub stara strona trafi do sieci | Skrypt sprawdza dane, kod strony i zgodność z zatwierdzoną listą przed wysyłką; przy błędzie zostaje poprzednia wersja |
 | Zmiana psuje dane | Kopia bazy z 27.12 sprawdzona próbnym odtworzeniem |

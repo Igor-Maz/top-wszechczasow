@@ -39,7 +39,9 @@ Otwórz `data/top6/do_akceptacji.csv` w Excelu, sprawdź wiersze i zamknij plik 
 | `t` | Przyjmij, także po Twojej poprawce |
 | `n` | Odrzuć i nie pokazuj ponownie |
 
-Błąd na stronie: popraw wiersz w `data/top6/zatwierdzone.csv` i uruchom `zatwierdz` jeszcze raz.
+„PODEJRZANE" to zwykle tabela skoków albo czyjeś typy z forum. Możesz je zostawić.
+
+Błąd na stronie: popraw wiersz w `data/top6/zatwierdzone.csv` i uruchom `zatwierdz` jeszcze raz. Skrypt sprawdzi całą listę.
 
 ## Status
 - [x] Schemat i import 5 edycji: 471 utworów, 256 wykonawców, lata wydania

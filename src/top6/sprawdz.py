@@ -71,6 +71,14 @@ def pobierz_watek(url: str) -> str:
     return "\n".join(wpisy.values())
 
 
+def z_forum(url: str) -> tuple[list[tuple[int, str]], set[tuple[int, str]]]:
+    """(wszystkie miejsca, te spoza formatu „●"). W wątku piszą różne osoby, także swoje typy."""
+    tekst = pobierz_watek(url)
+    wszystkie = lista.czytaj_tekst(tekst)
+    z_listy = lista.czytaj_tekst("\n".join(w for w in tekst.splitlines() if "●" in w))
+    return wszystkie, set(wszystkie) - set(z_listy)
+
+
 def z_radia() -> list[tuple[int, str]]:
     """Publiczne wyniki 6. Topu. Przed końcem emisji radio ich zwykle nie podaje, więc pusto to nie błąd."""
     try:
@@ -84,12 +92,12 @@ def z_radia() -> list[tuple[int, str]]:
         return []
 
 
-def dopisz(znalezione, katalog, folder: Path = lista.FOLDER) -> int:
+def dopisz(znalezione, katalog, folder: Path = lista.FOLDER, obce=()) -> int:
     plik = folder / "do_akceptacji.csv"
     czekajace = lista.czytaj_csv(plik)
     nowe = lista.nowe_propozycje(znalezione, katalog, czekajace,
                                  lista.czytaj_csv(folder / "zatwierdzone.csv"),
-                                 lista.czytaj_csv(folder / "historia.csv"))
+                                 lista.czytaj_csv(folder / "historia.csv"), obce)
     if nowe:
         lista.zapisz_csv(plik, czekajace + nowe, lista.KOL_PROPOZYCJE)
         watpliwe = sum(w["status"] != lista.PEWNE for w in nowe)
@@ -115,10 +123,11 @@ def main():
         return
     while True:
         # Awaria źródła nie kończy pracy: zapisujemy ją i próbujemy za kwadrans
-        for nazwa, zrodlo in (("Forum", lambda: lista.czytaj_tekst(pobierz_watek(args.watek))), ("Radio", z_radia)):
+        for nazwa, zrodlo in (("Forum", lambda: z_forum(args.watek)), ("Radio", lambda: (z_radia(), ()))):
             try:
-                if znalezione := zrodlo():
-                    dopisz(znalezione, katalog, args.folder)
+                znalezione, obce = zrodlo()
+                if znalezione:
+                    dopisz(znalezione, katalog, args.folder, obce)
             except PermissionError:
                 log.warning("Lista jest otwarta w Excelu. Zamknij plik, dopiszę następnym razem")
             except (requests.RequestException, ValueError) as e:

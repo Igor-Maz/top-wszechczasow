@@ -3,7 +3,7 @@
     python -m src.strona.publikuj           Cloudflare Pages, nazwa projektu z .env (CLOUDFLARE_PROJEKT)
     python -m src.strona.publikuj --zapas   GitHub Pages: ten sam plik na branchu gh-pages
 
-Najpierw kontrola pliku. Zepsuta strona nie zastąpi działającej.
+Najpierw kontrola pliku i pytanie o zgodę. Zepsuta strona nie zastąpi działającej.
 """
 import argparse
 import json
@@ -18,6 +18,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 from src.strona.buduj import WYNIK
+from src.top6 import lista
 
 log = logging.getLogger(__name__)
 WRANGLER = "wrangler@4.177.0"
@@ -34,16 +35,26 @@ def sprawdz_plik(plik: Path) -> int:
     if not plik.is_file():
         raise ZlaStrona(f"Brak pliku {plik}. Najpierw: python -m src.strona.buduj")
     html = plik.read_text(encoding="utf-8")
-    m = re.search(r'<script type="application/json" id="dane">(.*?)</script>', html, re.S)
+    def blok(nazwa):
+        return json.loads(re.search(
+            rf'<script type="application/json" id="{nazwa}">(.*?)</script>', html, re.S).group(1))
     try:
-        utwory = json.loads(m.group(1))
+        utwory, zywo = blok("dane"), blok("zywo")
         lata = {int(rok) for u in utwory for rok in u[6]}
+        miejsca = [int(m[1]) for m in zywo["m"]] if zywo else []
     except (AttributeError, ValueError, IndexError, TypeError) as e:
         raise ZlaStrona(f"Nie da się odczytać danych strony ({e!r})") from e
     if not LATA <= lata:
         raise ZlaStrona(f"Brakuje edycji: {sorted(LATA - lata)}")
-    if len(utwory) < 600 or not html.rstrip().endswith("</html>"):
+    if len(set(miejsca)) != len(miejsca) or not all(1 <= m <= lista.LICZBA_MIEJSC for m in miejsca):
+        raise ZlaStrona("Miejsca na żywo są powtórzone albo spoza 1-357")
+    if len(utwory) < 600 or "function show(" not in html or not html.rstrip().endswith("</html>"):
         raise ZlaStrona(f"Strona jest niekompletna: {len(utwory)} utworów")
+    # Strona musi pokazywać to, co autor zatwierdził, a nie poprzednią wersję
+    gotowe = lista.FOLDER / "zatwierdzone.csv"
+    if gotowe.exists() and lista.ROK not in lata and (
+            gotowe.stat().st_mtime > plik.stat().st_mtime or len(lista.czytaj_csv(gotowe)) != len(miejsca)):
+        raise ZlaStrona("Strona jest starsza niż zatwierdzona lista. Uruchom: python -m src.top6.zatwierdz")
     return len(utwory)
 
 
@@ -54,9 +65,11 @@ def na_cloudflare(plik: Path, projekt: str) -> None:
     # Osobny folder z jednym plikiem, żeby nic innego nie trafiło do sieci
     with tempfile.TemporaryDirectory() as t:
         shutil.copy(plik, Path(t) / "index.html")
+        # Zewnętrzny program nie dostaje danych logowania do bazy
+        env = {k: v for k, v in os.environ.items() if not k.startswith("DB_")}
         subprocess.run([npx, "--yes", WRANGLER, "pages", "deploy", t, "--project-name", projekt,
                         "--branch", "main", "--commit-message", "Aktualizacja strony",
-                        "--commit-dirty=true"], check=True, timeout=180)
+                        "--commit-dirty=true"], check=True, timeout=180, env=env)
 
 
 def _git(*args: str, wejscie: str | None = None) -> str:
@@ -95,8 +108,12 @@ def main():
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     ap = argparse.ArgumentParser(description="Publikacja strony")
     ap.add_argument("--zapas", action="store_true", help="wyślij kopię na GitHub Pages")
+    args = ap.parse_args()
     try:
-        publikuj(zapas=ap.parse_args().zapas)
+        ile = sprawdz_plik(WYNIK)
+        if input(f"Opublikować {WYNIK} ({ile} utworów)? [t/n] ").strip().lower() not in lista.TAK:
+            return
+        publikuj(zapas=args.zapas)
     except (ZlaStrona, subprocess.SubprocessError) as e:
         raise SystemExit(f"NIE OPUBLIKOWANO: {e}")
 

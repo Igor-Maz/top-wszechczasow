@@ -118,3 +118,5 @@ Pierwsza kontrola strażnika: bez sekretów, 29 z 29 testów, rankingi zgodne z 
 - **Data publikacji była w danych, które już mieliśmy.** JSON radia mówi, że wyniki 6. Topu wyjdą 3.01 o 22:00. Pytanie go co 10 minut nic by nie dało.
 - **„Topu nie było" okazało się nieścisłe.** 1.01.2021 był „Top Zerowy" bez głosowania. Pamięć autora warto sprawdzać tak samo jak źródła.
 - **Prośba testera bywa w połowie zrobiona.** Strzałki już były, brakowało koloru.
+- **Strażnik obszedł kontrolę drogą, którą opisało README.** Ręczna poprawka w `zatwierdzone.csv` nie była sprawdzana. Wniosek: kontrola ma obejmować cały wynik, a nie tylko nowe wiersze.
+- **Na forum piszą też inni.** Czyjaś lista ulubionych wyglądała jak pewne miejsca. Teraz pewne są tylko wiersze w formacie wątku.
