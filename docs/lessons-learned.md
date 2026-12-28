@@ -97,3 +97,4 @@ Dotyczy tylko wersji 1.0.
 - **Podświetlenie samego przycisku nie wystarcza.** Przewodnik ma dwie warstwy: co kliknąć i na co patrzeć. Bez jasnego wykresu lub listy dymek opisywał coś, czego nie było widać.
 - **Przewodnik gubił krok na telefonie.** Wykres powstawał dopiero po wyświetleniu karty, więc czasem nie było jeszcze kropki do kliknięcia. Teraz karta rysuje wykres od razu, a przewodnik czeka na brakujący element. Wniosek: test musi liczyć kroki, a nie tylko dojść do końca.
 - **Kolor dobry na czarnym bywa nieczytelny na białym.** Kontrast trzeba policzyć, a nie ocenić na oko.
+- **Podgląd nie przeładowuje strony na polecenie z kodu ani pod tym samym adresem.** Pamięć przeglądarki testować na lokalnym serwerze, bo podgląd pliku gubi ją między kartami.

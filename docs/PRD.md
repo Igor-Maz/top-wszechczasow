@@ -60,7 +60,7 @@ Strona startowa i przypięty nagłówek zostają jak w 1.0. Na telefonie skala r
 | 2. „Co było na tym miejscu": przycisk „W innych latach" przy numerze miejsca | Poprawione po błędzie na telefonie, sprawdzone przez autora na telefonie |
 | 3. Nowości, powroty, awanse i spadki każdej edycji | Gotowe, do oceny autora |
 | 4. Wiek utworu na jego karcie | Gotowe, do oceny autora |
-| 5. Tekst okna „i" i stopki, 2-3 propozycje | Dwie wersje; luźna jest na stronie, autor wybiera |
+| 5. Tekst okna „i" i stopki, 2-3 propozycje | Gotowe, tekst autora |
 | 6. Kraje: źródło, lista do ręcznej kontroli, ranking | Gotowe, 324 wykonawców, do oceny autora |
 | 7. Albumy: źródło, poprawa obecnych 360, panel i ranking | Gotowe, 649 utworów, w tym 9 singli, do oceny autora |
 | 8. Kod gotowy na edycję za 2026 | Przed 1.01 |
@@ -79,6 +79,8 @@ Strona startowa i przypięty nagłówek zostają jak w 1.0. Na telefonie skala r
 Zaproszenie „Pokaż mi, jak to działa" nad zakładkami i przycisk w oknie „i", bez automatycznego startu. Ekran ciemnieje poza fragmentem, o którym mowa (karta utworu, kawałek listy, wyniki wyszukiwania). Miejsce do kliknięcia ma limonkową obwolutę z rozchodzącymi się falami i dłoń, a polecenie w dymku jest pogrubione. Obok stoi dymek z „Zakończ", „Wstecz" i „Dalej". „Wstecz" odtwarza ekran sprzed kroku. Po przejściu lub zamknięciu zaproszenie znika na tym urządzeniu; przewodnik zostaje w oknie „i".
 
 Przewodnik idzie zawsze na ciemnym tle i w wybranym języku. Po zakończeniu wraca wybrany motyw.
+
+**Okno „O stronie".** Otwiera się samo przy pierwszym wejściu w danej przeglądarce, potem tylko przyciskiem „i". Na komputerze ma 80% szerokości treści. „Skąd mam wyniki", „Dlaczego 2025" i „Jak liczę rankingi" są mniejszą czcionką, na komputerze w trzech kolumnach.
 
 **Motyw i język.** Dwa okrągłe przyciski w nagłówku. Domyślnie strona jest ciemna i po polsku, a wybór pamięta przeglądarka. W jasnym motywie wypełnienia mają te same kolory, a cyfry, linie i napisy ciemniejszy odcień. Na telefonie przyciski są widoczne na górze strony i znikają, gdy pasek się kurczy. Tytuły, wykonawcy i logo nie są tłumaczone.
 
