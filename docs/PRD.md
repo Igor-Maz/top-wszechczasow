@@ -1,6 +1,6 @@
 # PRD: Top Wszech Czasów Dashboard
 
-Wersja 2.3, 28.12.2026. Status: **wersja 1.2 w budowie** (sekcja 3b), 1.1 gotowa i przyjęta przez autora. Powody wyborów: [decisions.md](decisions.md), pojęcia: [glossary.md](glossary.md). Rozwija opis z `Top Wszechczasów dashboard.docx`; przy różnicach obowiązuje ten dokument.
+Wersja 2.4, 29.12.2026. Nazwa strony: „Top Topów Wszech Czasów" (D57). Status: **wersja 1.2 gotowa** (sekcja 3b), **1.3 w budowie** (sekcja 3c). Powody wyborów: [decisions.md](decisions.md), pojęcia: [glossary.md](glossary.md). Rozwija opis z `Top Wszechczasów dashboard.docx`; przy różnicach obowiązuje ten dokument.
 
 ## 1. Cel
 Podczas słuchania Topu Radia 357 za 2026 rok (emisja 1-3.01.2027) słuchacz w kilka sekund sprawdza, jak utwór, wykonawca lub dekada wypadały w pięciu poprzednich edycjach.
@@ -29,7 +29,7 @@ Strona jest niezależna od Power BI: powstaje w kodzie i czyta dane prosto z baz
 
 **Wygląd strony (uwagi autora, 27.12):** grafitowe tło; pomarańczowy dla Radia 357, różowy dla Trójki, fioletowy dla Łącznie. Kliknięcie utworu na dowolnej liście pokazuje go w panelu na górze. Na osi czasu rok 1983 stoi tuż przed 1994, ze znakiem przerwy. Oś miejsc dopasowuje się do zakresu utworu (plus 20%), więc wykresów dwóch utworów nie porównuje się na oko. Kliknięcie słupka w Dekadach pokazuje listę utworów.
 
-**Nawigacja:** strona główna to Radio 357, edycja za 2025, z zaznaczonym pierwszym miejscem; wraca do niej logo. Logo i wyszukiwarka zostają na górze w małej wersji (na telefonie zmniejszają się płynnie od początku przewijania), a pod zakładkami zostaje tytuł listy. Liczby w panelu i kropki wykresu prowadzą do danego topu, z utworem na środku ekranu. Przycisk „i" obok wyszukiwarki otwiera okno z zasadami, źródłami i kontaktem.
+**Nawigacja:** strona główna to Radio 357, edycja za 2025, z zaznaczonym pierwszym miejscem; wraca do niej logo. Logo i wyszukiwarka zostają na górze w małej wersji (na telefonie zmniejszają się płynnie od początku przewijania), a pod zakładkami zostaje tytuł listy. Liczby w panelu i kropki wykresu prowadzą do danego topu, z utworem na środku ekranu. Przycisk „i" obok wyszukiwarki otwiera okno z zasadami, źródłami i kontaktem. Dane autora odkrywa przycisk „Pokaż dane".
 
 **PDF: wstrzymany.** Autor zdecyduje po próbach strony na telefonie.
 
@@ -63,7 +63,7 @@ Strona startowa i przypięty nagłówek zostają jak w 1.0. Na telefonie skala r
 | 5. Tekst okna „i" i stopki, 2-3 propozycje | Gotowe, tekst autora |
 | 6. Kraje: źródło, lista do ręcznej kontroli, ranking | Gotowe, 324 wykonawców |
 | 7. Albumy: źródło, poprawa obecnych 360, panel i ranking | Gotowe, 649 utworów, w tym 9 singli |
-| 8. Kod gotowy na edycję za 2026 | Przeniesione do 1.3 (D41) |
+| 8. Kod gotowy na edycję za 2026 | W wersji 1.3 |
 | 9. Interaktywny przewodnik | Gotowy, z krokiem o albumach; do sprawdzenia ponownie w 1.3 |
 | 10. Wspólna oś edycji obu radiów | Gotowe |
 | 11. Jasny i ciemny motyw, przełączany jednym przyciskiem | Gotowe |
@@ -95,24 +95,44 @@ Trasa: Again w topie za 2025 → kropka 2019 na wykresie → rok wcześniej → 
 
 Plan: Wikidata, potem iTunes, potem propozycja Claude dla reszty. Autor dostał plik z 94 wątpliwymi pozycjami i zmienił 4 (U8, „Jolka, Jolka pamiętasz", „Take My Breath Away", „GoldenEye"). Wynik leży w `db/korekty/*.csv` i jest źródłem prawdy; import Trójki go nie nadpisuje. 136 albumów pochodzi tylko z archiwum LPMN, bez drugiego źródła.
 
-## 3b. Wersja 1.2 (w budowie, termin: przed 1.01.2027)
+## 3b. Wersja 1.2 (gotowa 29.12)
 
-| Krok | Status |
+Strona bez 6. Topu. Testerzy mają ją pod stałym linkiem, jako `TopTopów_draft_v1.2`.
+
+| Zmiana | Status |
 |---|---|
-| 1. Poprawki testerów: rok 2020 w oknie „O stronie", kolory zmian miejsc, czerwony 1983, podgląd linku | Gotowe |
-| 2. Stały test klikania w przeglądarce | Gotowe |
-| 3. Publiczny adres: Cloudflare Pages, zapas na GitHub Pages | W budowie |
-| 4. 6. Top na żywo, każda lista zatwierdzana przez autora | W budowie |
-| 5. „Jeszcze nie zabrzmiały", przydatne od ostatnich 50 miejsc | Jeśli starczy czasu, do 3.01 |
-
-**Wersję zamykają kroki 1-3.** Gdy zabraknie czasu, najpierw wypada krok 5, potem automatyczne czytanie forum, potem reszta kroku 4.
+| Rok 2020 w oknie „O stronie", kolory zmian miejsc, czerwony 1983, podgląd linku | Gotowe, przyjęte przez autora |
+| Nazwa „Top Topów Wszech Czasów", lata na wykresie jako dwie cyfry, przycisk „Pokaż dane" | Gotowe, przyjęte przez autora |
+| Słowo „Top" wielką literą w całej stronie | Gotowe |
+| Stały test klikania w przeglądarce | Gotowy |
 
 **Rok 2020:** 1.01.2021 Radio 357 nadało „Top Zerowy", prywatne listy prowadzących bez głosowania (Spider's Web 28.12.2020, Antyweb 29.11.2021). Nie jest edycją w danych.
 
-## 3c. Następne wersje
-| Wersja | Kiedy | Co zawiera |
-|---|---|---|
-| 1.3 | Po 3.01.2027, 22:00 | Edycja za 2026: import, strona, przewodnik. Ewentualnie inne topy Radia 357 (polskie, metalowe, topy zespołów) jako osobne zakładki, bez doliczania do Łącznie |
+## 3c. Wersja 1.3 (w budowie, gałąź `wersja-1.3`)
+
+| Krok | Status |
+|---|---|
+| 1. 6. Top na żywo, każda lista zatwierdzana przez autora | Gotowe; autor przeszedł próbę w Excelu, 10 z 10 miejsc |
+| 2. „Jeszcze nie zabrzmiały", od ostatnich 50 miejsc | Gotowe, szkic obejrzany przez autora |
+| 3. Własna strona internetowa | Do decyzji autora. Skrypt gotowy, wysyłka niesprawdzona |
+| 4. Po 3.01.2027, 22:00: import edycji za 2026, porównanie z listą na żywo, rankingi, przewodnik | Do zrobienia |
+
+### 6. Top na żywo
+```
+forum LP3 (co 15 min) ─┐
+wyniki radia (JSON)  ──┼─► do_akceptacji.csv ─► autor ─► zatwierdzone.csv ─► budowa ─► publikacja
+wklejona lista       ──┘
+```
+- **Rytm (D54):** do końca 1.01 link pokazuje 5. Top, a tryb na żywo ćwiczymy lokalnie. Od nocy z 1 na 2.01 lub 2.01 rano partie po 10-50 miejsc, każda po akceptacji autora. W sobotę wieczorem decyzja, czy w niedzielę aktualizować częściej.
+- Strona startowa zostaje na topie za 2025, a przycisk „Na żywo" prowadzi do 2026.
+- Na żywo działają lista edycji, nowości, powroty, skoki, wykres i „W innych latach". Rankingi, Dekady i trzy ostatnie lata na karcie liczą się bez 2026.
+- Utwór spoza bazy ma kartę bez albumu, a rok tylko wtedy, gdy autor go wpisał.
+- Gdy edycja za 2026 trafi do bazy (krok 4), tryb na żywo sam znika.
+
+**Próba z 28.12 na wątku o 5. Topie:** znalezione wszystkie 310 miejsc, które podało forum: 296 pewnych bez błędu i 14 do sprawdzenia przez autora. Do tego 18 fałszywych wierszy z tabeli skoków, wszystkie oznaczone „PODEJRZANE". Miejsc 311-357 forum rok temu nie podało.
+
+## 3d. Później
+Inne topy Radia 357 (polskie, metalowe, topy zespołów) jako osobne zakładki, bez doliczania do Łącznie.
 
 ## 4. Kolejność dalszego rozwoju
 1. **Trójka, 27 edycji (1983, 1994-2019):** gotowe w wersji 1.0.
@@ -120,7 +140,7 @@ Plan: Wikidata, potem iTunes, potem propozycja Claude dla reszty. Autor dostał 
 3. **Albumy i kraje:** gotowe w 1.1. Potem **gatunki**. Wytwórnie: niepewne.
 4. **Rozdzielanie duetów** na osobnych wykonawców.
 
-**Poza projektem:** podział na solistów i zespoły, długość utworu; hosting, konta użytkowników, aktualizacja na żywo, odtwarzanie muzyki.
+**Poza projektem:** podział na solistów i zespoły, długość utworu; konta użytkowników, odtwarzanie muzyki (prawa autorskie; ewentualnie kiedyś osadzony odtwarzacz).
 
 ### Trójka: źródła
 | Lata | Źródło |
@@ -177,7 +197,7 @@ Publiczny JSON strony wyników → import w Pythonie → PostgreSQL → strona, 
 | Identyfikator utworu z radia jako klucz w `dim_songs` | Różne utwory mogą mieć ten sam tytuł, np. „One" U2 i Metalliki | Klucz wykonawca + tytuł: psuje się przy zmianie pisowni |
 | Dekada liczona w bazie | Jedna definicja dla obu wersji raportu | Liczenie osobno w Power BI i na stronie: ryzyko różnic |
 | PBIP zamiast PBIX | Model i miary są tekstem w Gicie | PBIX: jeden plik, ale bez czytelnej historii zmian |
-| Strona jako artefakt | Działa na telefonie bez instalacji | Plik HTML: na iPhonie może się nie uruchomić |
+| Strona jako artefakt; własny hosting do decyzji | Działa na telefonie bez instalacji i logowania | Własna strona: ładny adres i statystyki, ale nowe konto |
 
 ## 7. Kryteria ukończenia
 **Dane**
@@ -187,7 +207,7 @@ Publiczny JSON strony wyników → import w Pythonie → PostgreSQL → strona, 
 - [x] Hasło do bazy nie pojawia się w logach ani w repo.
 
 **Strona**
-- [ ] Link otwiera się na telefonie bez logowania (do sprawdzenia po włączeniu udostępniania).
+- [ ] Link otwiera się na telefonie bez logowania (do sprawdzenia po pierwszej publikacji).
 - [ ] Osoba nietechniczna znajduje historię wybranej piosenki bez pomocy (do sprawdzenia z kimś z rodziny).
 - [x] Strona ma dopisek o źródle danych i o tym, że jest nieoficjalna.
 
@@ -198,7 +218,8 @@ Publiczny JSON strony wyników → import w Pythonie → PostgreSQL → strona, 
 ## 8. Co dalej
 | Kiedy | Claude | Autor |
 |---|---|---|
-| Do 31.12 | Wersja 1.2: poprawki po uwagach testerów | Włączenie udostępniania, test bez logowania, wysyłka, zebranie uwag |
+| Do 31.12 | Wersja 1.3: poprawki szkicu | Obejrzenie obu stron na telefonie |
+| 1-3.01 | Pomoc przy skrypcie | Link do wątku na forum, akceptacja list |
 | Po 3.01, 22:00 | Import edycji za 2026 i odświeżenie strony | Sprawdzenie wyników |
 | Styczeń | Model i miary Power BI | Układ raportu Power BI |
 
@@ -213,4 +234,6 @@ Publiczny JSON strony wyników → import w Pythonie → PostgreSQL → strona, 
 |---|---|
 | Radio zmieni lub wyłączy publiczny JSON | Zapisujemy surowe odpowiedzi lokalnie przy pierwszym imporcie |
 | Link trafi dalej, niż planowano | Na stronie są tylko publiczne wyniki, bez danych osobowych |
+| Forum nie założy wątku albo zmieni format | Lista wklejona do pliku, dalej to samo |
+| Zepsuta lub stara strona trafi do sieci | Skrypt sprawdza dane, kod strony i zgodność z zatwierdzoną listą przed wysyłką; przy błędzie zostaje poprzednia wersja |
 | Zmiana psuje dane | Kopia bazy z 27.12 sprawdzona próbnym odtworzeniem |

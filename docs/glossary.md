@@ -35,3 +35,4 @@
 | **Strażnik** | Subagent do niezależnej kontroli: sprawdza i raportuje, niczego nie zmienia |
 | **Architekt** | Skill do rozmowy projektowej, zanim powstanie kod |
 | **Wydanie** | Zamknięcie wersji: kontrola, dokumenty, tag, push, link dla odbiorców i retro; prowadzi je skill `wydanie` |
+| **Top Zerowy** | Audycja Radia 357 z 1.01.2021: prywatne listy prowadzących, bez głosowania; nie jest edycją |

@@ -131,3 +131,34 @@ def test_przewodnik_przechodzi_wszystkie_kroki(strona):
         expect(strona.locator("#tb span")).to_have_text(f"{nr} z {ile}")
         strona.locator("#tb-n").click()
     expect(strona.locator("#tb")).to_contain_text("To wszystko")
+
+
+def test_podpisy_lat(strona):
+    sprawdz_podpisy_lat(strona, "25")
+
+
+def sprawdz_podpisy_lat(page, ostatni):
+    """Zaczynają się od 83 i 94, kończą na ostatnim Topie i nie nachodzą na siebie."""
+    zamknij_powitanie(page)
+    page.locator("#q").fill("brothers in arms")
+    page.locator("#res [data-pick]").first.click()
+    lata = page.locator('#song svg[data-id] text[y="283"]').evaluate_all(
+        "L => L.map(e => { const b = e.getBoundingClientRect(); return [e.textContent, b.left, b.right] })")
+    assert [t for t, *_ in lata][:2] == ["83", "94"]
+    assert lata[-1][0] == ostatni
+    assert len(lata) >= 12
+    assert all(b[1] - a[2] >= 4 for a, b in zip(lata, lata[1:]))
+
+
+def test_dane_autora_dopiero_po_kliknieciu(strona):
+    """Nazwiska i adresu nie ma w kodzie strony, pokazuje je przycisk, w obu językach."""
+    assert "mazgaj" not in strona.content().lower() and "mailto:" not in strona.locator("#pop").inner_html()
+    strona.locator("#pop [data-kto]").click()
+    link = strona.locator('#pop a[href^="mailto:"]')
+    expect(link).to_be_focused()
+    assert re.fullmatch(r"[\w.]+@[\w.]+", link.inner_text())
+    assert strona.locator("#pop [data-kto]").count() == 0
+    zamknij_powitanie(strona)
+    strona.locator("#jezyk").click()
+    strona.locator("footer [data-kto]").click()
+    expect(strona.locator('footer a[href^="mailto:"]')).to_be_visible()

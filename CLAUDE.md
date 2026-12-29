@@ -20,7 +20,8 @@ Na końcu odpowiedzi napisz jednym zdaniem, które dokumenty się zmieniły.
 - Python: `./venv/Scripts/python.exe`
 - Testy: `python -m pytest`
 - Budowa strony: `python -m src.strona.buduj` (szablon `src/strona/szablon.html`, wynik `build/index.html`)
-- Po budowie zaktualizuj stronę 1.1 w Claude, nie twórz nowej: https://claude.ai/artifact/4iA7XF3PfB16vHEkPJ7wgu
+- Draft dla testerów, publiczny, stały link, teraz 1.2; zmiana tylko po zgodzie autora: https://claude.ai/artifact/4iA7XF3PfB16vHEkPJ7wgu
+- Szkic 1.3 z 6. Topem, prywatny, gałąź `wersja-1.3`: https://claude.ai/artifact/VmpRt6Tw1VwE6XcM4UXKtc
 - Strony 1.0 nie zmieniaj, służy do porównania: https://claude.ai/artifact/6bszqKu5UsFhBk8zNaA8g1 (kopia: `archiwum/strona-1.0.html`)
 
 ## Granice
@@ -35,5 +36,8 @@ Na końcu odpowiedzi napisz jednym zdaniem, które dokumenty się zmieniły.
 - Zanim powiesz „działa", sprawdź: testy, liczby porównane z bazą, strona na szerokości 360 px i komputera.
 - Słaby pomysł kwestionuj wyraźnie i na liczbach. Nie wycofuj zastrzeżenia bez nowych danych.
 - Nową dużą wersję zaczynaj skillem `architekt`, a zamykaj skillem `wydanie`.
-- Po zmianach w bazie, imporcie, hasłach lub dostępie uruchom subagenta `straznik`, także w środku wersji.
+- Subagent `straznik` to wyjątek, nie rutyna. To projekt hobbystyczny, bez cudzych danych, a kontrola kosztuje czas i tokeny. Zaproponuj go jednym zdaniem i poczekaj na zgodę tylko, gdy:
+  - zmiana może trwale zepsuć prawdziwą bazę albo dotyczy haseł lub dostępu,
+  - wychodzi duża wersja z nowym mechanizmem, nie same poprawki.
+  W pozostałych przypadkach, także przy małym pushu, wystarczą testy.
 - Gdy prośba łamie ustaloną kolejność planu, przypomnij o tym jednym zdaniem, zanim zaczniesz.

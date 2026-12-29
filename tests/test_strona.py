@@ -1,4 +1,5 @@
 import json
+import re
 
 import pytest
 
@@ -39,3 +40,8 @@ def test_kazdy_kraj_ma_nazwe_angielska():
         kraje = {w["kraj"] for w in csv.DictReader(f, delimiter=";") if w["kraj"]}
     assert len(kraje) >= 20
     assert kraje <= znane
+def test_top_wielka_litera():
+    """Autor pisze Top wielką literą. Angielskie „the top hundred" i kod zostają."""
+    szablon = buduj.SZABLON.read_text(encoding="utf-8")
+    assert re.findall(r"(?<![\w#.\-])top(?:u|ie|ach|ów|y|em|om)(?!\w)", szablon) == []
+    assert re.findall(r"(?:ten|jest|Pierwszy|Wcześniejszy|Późniejszy|jeden|Ostatni) top\b|\btop za\b", szablon) == []
