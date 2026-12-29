@@ -162,7 +162,8 @@ Inne topy Radia 357 (polskie, metalowe, topy zespołów) jako osobne zakładki, 
 - Nazwę, wykonawcę i rok podaje Radio 357. Dla utworów znanych tylko z Trójki: archiwum LPMN.
 - 182 utwory są wspólne dla obu radiów (171 dopasowanych automatycznie, 11 ręcznie), 178 jest tylko w Trójce.
 - Różne nagrania to różne utwory, np. „Layla" Derek And The Dominos i „Layla (Unplugged)" Erica Claptona.
-- Wyszukiwarka pomija nawiasy, wielkość liter i polskie znaki.
+- Wyszukiwarka pomija nawiasy, wielkość liter i polskie znaki. Po podpowiedziach chodzi się strzałkami, a Enter otwiera podświetlony wiersz (bez strzałek pierwszy).
+- Utwór wybrany z wyszukiwarki ustawia listę na ostatnim Topie, w którym był, z nim na środku. Na telefonie widać to po „Wróć do listy".
 
 ### Punktacja łączna: dwa widoki
 Zasada: to samo miejsce daje tyle samo punktów na każdej liście, niezależnie od jej długości.

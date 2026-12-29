@@ -24,7 +24,7 @@ Na końcu odpowiedzi napisz jednym zdaniem, które dokumenty się zmieniły.
 - 6. Top na żywo: `python -m src.top6.sprawdz`, potem `python -m src.top6.zatwierdz`. Listę zatwierdza autor, nie Claude
 - Draft dla testerów, publiczny, stały link, teraz 1.3; zmiana tylko po zgodzie autora: https://claude.ai/artifact/4iA7XF3PfB16vHEkPJ7wgu
 - Szkic z symulacją 6. Topu, prywatny, wzór trybu na żywo: https://claude.ai/artifact/VmpRt6Tw1VwE6XcM4UXKtc
-- Odsłuch: `python -m src.odsluch.dopasuj` odświeża listę Apple Music `src/odsluch/apple.csv`; wiersz z `x` w kolumnie `reczne` zostaje
+- Odsłuch: `python -m src.odsluch.dopasuj` dopisuje nowe utwory do listy Apple Music `src/odsluch/apple.csv`. Autor przesłuchał listę, więc istniejące wiersze zostają bez zmian
 - Strony 1.0 nie zmieniaj, służy do porównania: https://claude.ai/artifact/6bszqKu5UsFhBk8zNaA8g1 (kopia: `archiwum/strona-1.0.html`)
 
 ## Granice

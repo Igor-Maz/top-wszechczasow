@@ -24,7 +24,7 @@ Wymagane: Python 3.14, PostgreSQL 18.
 | `python -m src.scraper.trojka_import` | Wczytuje 27 edycji Trójki |
 | `python -m src.scraper.kraje_albumy` | Wpisuje kraje i albumy z `db/korekty/*.csv`; wypisuje, czego brakuje |
 | `python -m src.strona.buduj` | Buduje dwie wersje: `build/index.html` na własną stronę (odtwarzacz Apple) i `build/index-artefakt.html` do artefaktu Claude (link do YouTube) |
-| `python -m src.odsluch.dopasuj` | Dopasowuje utwory do Apple Music i zapisuje `src/odsluch/apple.csv`; pierwszy raz ok. 35 minut |
+| `python -m src.odsluch.dopasuj` | Dopisuje nowe utwory do listy Apple Music `src/odsluch/apple.csv`, istniejących wierszy nie zmienia; pusta lista to ok. 35 minut |
 | `python -m src.strona.publikuj` | Wysyła stronę na Cloudflare Pages; `--zapas` na GitHub Pages |
 | `python -m src.top6.sprawdz --watek URL` | 6. Top: co 15 minut szuka nowych miejsc na forum LP3 i dopisuje je do akceptacji |
 | `python -m src.top6.sprawdz --plik lista.txt` | To samo z wklejonej listy |

@@ -2,6 +2,7 @@
 
 Dane pochodzą z właściwej bazy, tylko do odczytu.
 """
+import json
 import re
 from datetime import datetime
 
@@ -297,3 +298,105 @@ def test_posluchaj_otwiera_youtube_obok(strona):
     with strona.context.expect_page():
         link.click()
     expect(strona.locator("#song h2")).to_contain_text("Hey Jude")
+
+
+def podswietlony(page):
+    return page.locator("#res .akt")
+
+
+def test_strzalki_chodza_po_podpowiedziach(strona):
+    zamknij_powitanie(strona)
+    q = strona.locator("#q")
+    q.fill("pink")
+    wyniki = strona.locator("#res [data-pick]")
+    expect(podswietlony(strona)).to_have_count(0)
+    q.press("ArrowDown")
+    q.press("ArrowDown")
+    expect(podswietlony(strona)).to_have_count(1)
+    expect(wyniki.nth(1)).to_have_class(re.compile("akt"))
+    assert q.get_attribute("aria-activedescendant") == wyniki.nth(1).get_attribute("id")
+    q.press("ArrowUp")
+    expect(wyniki.nth(0)).to_have_class(re.compile("akt"))
+    q.press("ArrowUp")  # z pierwszego wiersza na ostatni, czyli "Pokaż wszystkie"
+    expect(strona.locator("#more-res")).to_have_class(re.compile("akt"))
+    q.press("Enter")
+    expect(wyniki.nth(6)).to_have_class(re.compile("akt"))
+    pudlo, wiersz = strona.locator("#res").bounding_box(), wyniki.nth(6).bounding_box()
+    assert pudlo["y"] <= wiersz["y"] and wiersz["y"] + wiersz["height"] <= pudlo["y"] + pudlo["height"] + 1
+    tytul = wyniki.nth(6).locator("b").inner_text()
+    q.press("Enter")
+    expect(strona.locator("#song h2")).to_contain_text(tytul)
+    expect(strona.locator("#res")).to_be_hidden()
+
+
+def test_enter_bez_strzalek_otwiera_pierwszy_wynik(strona):
+    zamknij_powitanie(strona)
+    strona.locator("#q").fill("hey jude")
+    strona.locator("#q").press("Enter")
+    expect(strona.locator("#song h2")).to_contain_text("Hey Jude")
+
+
+def test_mysz_i_strzalki_podswietlaja_jeden_wiersz(strona):
+    zamknij_powitanie(strona)
+    strona.locator("#q").fill("pink")
+    wyniki = strona.locator("#res [data-pick]")
+    wyniki.nth(2).hover()
+    expect(wyniki.nth(2)).to_have_class(re.compile("akt"))
+    strona.locator("#q").press("ArrowDown")
+    expect(wyniki.nth(3)).to_have_class(re.compile("akt"))
+    expect(podswietlony(strona)).to_have_count(1)
+
+
+def sprawdz_srodek(page, numer, rok):
+    """Lista stoi na podanym Topie, a utwór jest w środkowej części widocznego kawałka listy."""
+    if page.telefon:
+        page.locator("#back").click()
+    expect(page.locator("#ed")).to_have_value(str(rok))
+    expect(page.locator(f"#s{numer} > button")).to_have_attribute("aria-pressed", "true")
+    gora, srodek, dol = page.evaluate(
+        "id=>{const b=document.getElementById('s'+id).getBoundingClientRect();"
+        "return[document.querySelector('nav').getBoundingClientRect().bottom,b.top+b.height/2,innerHeight]}", numer)
+    assert abs(srodek - (gora + dol) / 2) < 40
+
+
+def utwory(page):
+    """Numer, tytuł z wykonawcą i miejsca {rok: miejsce} z danych zapisanych w stronie."""
+    dane = json.loads(page.locator("#dane").text_content())
+    return [(u[0], f"{u[1]} {u[2]}", {int(r): m for r, m in u[6].items()}) for u in dane]
+
+
+def wyszukaj(page, numer, fraza):
+    page.locator("#q").fill(fraza)
+    page.locator(f"#res [data-pick='{numer}']").click()
+
+
+def test_wyszukany_utwor_jest_na_srodku_listy(strona):
+    zamknij_powitanie(strona)
+    numer, fraza, m = next(u for u in utwory(strona) if u[1] == "High Hopes Pink Floyd")
+    assert m[2025] == 47
+    wyszukaj(strona, numer, fraza)
+    sprawdz_srodek(strona, numer, 2025)
+
+
+def test_utwor_spoza_ostatniego_topu_otwiera_swoj_ostatni_top(strona):
+    zamknij_powitanie(strona)
+    numer, fraza, m = next(u for u in utwory(strona) if max(u[2]) < 2019 and 30 < u[2][max(u[2])] < 80)
+    wyszukaj(strona, numer, fraza)
+    sprawdz_srodek(strona, numer, max(m))
+
+
+def test_wyszukiwarka_z_rankingu_i_drugi_raz_z_karty(strona):
+    zamknij_powitanie(strona)
+    strona.locator("[data-set='st'][data-val='l']").click()
+    for fraza in ("again archive", "high hopes"):  # drugi raz szukamy przy otwartej karcie
+        strona.locator("#q").fill(fraza)
+        strona.locator("#q").press("Enter")
+    sprawdz_srodek(strona, next(u[0] for u in utwory(strona) if u[1] == "High Hopes Pink Floyd"), 2025)
+
+
+def test_wyszukany_utwor_w_trakcie_topu_pokazuje_2026(na_zywo):
+    zamknij_powitanie(na_zywo)
+    # Trwający Top jest ułożony jak ten za 2024
+    numer, fraza, _ = next(u for u in utwory(na_zywo) if 100 < u[2].get(2024, 0) < 300)
+    wyszukaj(na_zywo, numer, fraza)
+    sprawdz_srodek(na_zywo, numer, 2026)

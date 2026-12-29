@@ -97,6 +97,7 @@ li{scroll-margin-top:250px}li.hit{outline:2px solid var(--a);border-radius:10px}
 .dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:30px 28px;margin-top:20px}
 .dec h3{font-size:30px;display:flex;justify-content:space-between}.dec h3 span{color:var(--a2);font-size:22px;white-space:nowrap;align-self:end}
 /* Okienko trzyma się góry ekranu, żeby strzałki nie uciekały spod palca, gdy zmienia się długość listy */
+#res .li:hover{background:none}#res :is(.li,.btn).akt{background:color-mix(in srgb,var(--a) 24%,var(--pan))}
 #pop{margin:max(12px,5vh) auto auto;width:min(520px,calc(100vw - 24px));max-height:min(680px,calc(95dvh - 24px));padding:0;border:0;border-radius:18px;background:var(--pan);color:var(--ink);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
 #pop::backdrop{background:#000b}#pop .yr{font-size:28px}#pop .none{padding:12px 20px;border-bottom:1px solid var(--line);margin:0;display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:center}#pop .step{display:flex;gap:8px;width:100%}#pop .step .btn{flex:1}#pop header:has(.step){flex-wrap:wrap}#pop header:has(.step)>div:first-child{flex:1}#pop header .say{width:100%}
 #pop header{position:sticky;top:0;z-index:1;background:var(--pan);display:flex;justify-content:space-between;gap:12px;align-items:start;padding:20px 16px 10px 20px}
@@ -159,7 +160,7 @@ html:has(#pop[open]),html:has(body.karta){overflow:hidden}
 </style><script>/* Motyw i język ustawiamy przed narysowaniem strony, żeby nie mignęła */
 try{const h=document.documentElement;h.dataset.m=localStorage.getItem('twc-motyw')==='light'?'light':'dark';h.lang=localStorage.getItem('twc-jezyk')==='en'?'en':'pl'}catch{}</script></head><body data-st="r">
 <header class="band"><div class="w"><h1><button id="home" aria-label="Top Topów Wszech Czasów, strona główna">Top Topów <small>Wszech Czasów</small></button></h1>
-<div class="find"><input id="q" type="search" placeholder="Wpisz tytuł lub wykonawcę" aria-label="Szukaj piosenki lub wykonawcy" autocomplete="off" enterkeyhint="search">
+<div class="find"><input id="q" type="search" placeholder="Wpisz tytuł lub wykonawcę" aria-label="Szukaj piosenki lub wykonawcy" autocomplete="off" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="res">
 <button id="info" aria-label="O stronie: zasady, źródła i kontakt" title="O stronie">i</button><div id="res" aria-live="polite" hidden></div></div>
 <div class="ops"><button id="motyw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><button id="jezyk"></button></div></div></header>
 <div class="cols"><section id="song" aria-label="Wybrany utwór"></section>
@@ -282,10 +283,17 @@ document.addEventListener('pointermove',track);document.addEventListener('pointe
 function karta(on){if(!on&&!wide.matches)cisza();s.karta=on;const o=on&&!wide.matches;document.body.classList.toggle('karta',o);$('back').hidden=!o;document.querySelector('.lists').inert=o;bar();const v=o&&$('song').querySelector('svg[data-id]');if(v&&!v.firstChild)draw(v)}
 const mark=()=>document.querySelectorAll('[data-song]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.song===s.song));
 function hero(id){s.song=id;$('song').innerHTML=card(by.get(id));$('song').scrollTop=0;ro.disconnect();const v=$('song').querySelector('svg[data-id]');draw(v);ro.observe(v);mark()}
-function search(all){const q=key($('q').value);s.q=$('q').value;const box=$('res');if(!q){box.hidden=true;return}
+/* Podpowiedzi: strzałki i mysz podświetlają ten sam, jeden wiersz, a Enter go otwiera */
+let akt=-1;
+const wiersze=()=>[...$('res').querySelectorAll('[data-pick],#more-res')];
+function podswietl(i,przewin){const L=wiersze();akt=i;L.forEach((e,n)=>{e.classList.toggle('akt',n===i);e.setAttribute('aria-selected',n===i)});const e=L[i],B=$('res');
+ if(!e)return $('q').removeAttribute('aria-activedescendant');$('q').setAttribute('aria-activedescendant',e.id);if(!przewin)return;
+ const b=e.getBoundingClientRect(),r=B.getBoundingClientRect();if(b.bottom>r.bottom-8)B.scrollTop+=b.bottom-r.bottom+8;else if(b.top<r.top+8)B.scrollTop-=r.top+8-b.top}
+new MutationObserver(()=>$('q').setAttribute('aria-expanded',!$('res').hidden)).observe($('res'),{attributes:true,attributeFilter:['hidden']});
+function search(all){podswietl(-1);const q=key($('q').value);s.q=$('q').value;const box=$('res');if(!q){box.hidden=true;return}
  const w=q.split(' ');const hit=S.filter(x=>w.every(t=>x.k.includes(t))).map(x=>({x,z:(x.kt===q?4:0)+(x.kt.startsWith(q)?2:0)+(x.kt.includes(q)?1:0),p:score(x,ST.l.y,'o').p})).sort((a,b)=>b.z-a.z||b.p-a.p);
  const cut=all?hit:hit.slice(0,6);box.hidden=false;
- box.innerHTML=hit.length?`<ol>${cut.map(({x})=>{const y=Math.max(...Object.keys(x.m));return `<li><button class="li" data-pick="${x.id}"><span class="n">${x.m[y]}</span><span><b>${esc(x.t)}</b><small><em>${esc(x.a)}</em>${x.y?`, ${x.y}`:""}</small></span><span class="r"><i>${T('w Topie','in')} ${y}</i></span></button></li>`}).join('')}</ol>${hit.length>cut.length?`<button class="btn" id="more-res" style="border:0;width:100%">${T('Pokaż wszystkie','Show all')}: ${hit.length}</button>`:''}`:`<p>${T('Nie ma takiego utworu w żadnym z 32 Topów. Spróbuj wpisać samo nazwisko albo część tytułu.','No such song in any of the 32 charts. Try just the surname or part of the title.')}</p>`}
+ box.innerHTML=hit.length?`<ol role="listbox">${cut.map(({x})=>{const y=Math.max(...Object.keys(x.m));return `<li role="presentation"><button class="li" role="option" aria-selected="false" id="w${x.id}" data-pick="${x.id}"><span class="n">${x.m[y]}</span><span><b>${esc(x.t)}</b><small><em>${esc(x.a)}</em>${x.y?`, ${x.y}`:""}</small></span><span class="r"><i>${T('w Topie','in')} ${y}</i></span></button></li>`}).join('')}</ol>${hit.length>cut.length?`<button class="btn" id="more-res" style="border:0;width:100%">${T('Pokaż wszystkie','Show all')}: ${hit.length}</button>`:''}`:`<p>${T('Nie ma takiego utworu w żadnym z 32 Topów. Spróbuj wpisać samo nazwisko albo część tytułu.','No such song in any of the 32 charts. Try just the surname or part of the title.')}</p>`}
 
 const seg=(id,o,cur)=>`<div class="seg" role="group">${Object.entries(o).map(([k,n])=>`<button data-set="${id}" data-val="${k}" aria-pressed="${k===cur}">${n}</button>`).join('')}</div>`;
 const scaleCtl=()=>s.st==='l'?seg('sc',{o:T('Najwyżej oceniane','Top rated'),s:T('Stale obecne','Ever-present')},s.sc):'';
@@ -381,7 +389,10 @@ function motyw(m){document.documentElement.dataset.m=m;stale()}
 function jezyk(){EN=!EN;zapis('twc-jezyk',T('pl','en'));const y=scrollY;stale();show();if(s.song){hero(s.song)}if(!$('res').hidden)search();size();scrollTo({top:y,behavior:'instant'})}
 const top_=()=>{const y=$('main').getBoundingClientRect().top+scrollY-head();if(scrollY>y)scrollTo({top:y,behavior:'instant'})};
 const hash=h=>{if(location.hash.slice(1)!==h)location.hash=h};
-function pick(id){$('pop').close();hero(id);$('res').hidden=true;$('q').blur();hash('utwor-'+id);karta(true)}
+function pick(id){zListy=0;$('pop').close();hero(id);$('res').hidden=true;$('q').blur();hash('utwor-'+id);karta(true)}
+/* Utwór z wyszukiwarki: lista za kartą staje na jego ostatnim Topie, z nim na środku */
+let zListy=0;
+function znajdz(id){const y=Math.max(...Object.keys(by.get(id).m));s.st=y>2020?'r':'t';s.v='edycje';s.ed[s.st]=y;show();center(id);pick(id);zListy=id}
 function route(){const h=location.hash.slice(1),u=h.match(/^utwor-(\d+)$/);if(u&&by.has(+u[1])){if(s.song!==+u[1])hero(+u[1]);karta(true);return}
  karta(false);
  for(const k in SLUG)for(const v in VW)if(h===`${SLUG[k]}-${v}`&&(s.st!==k||s.v!==v)){s.st=k;s.v=v;s.n=100;show()}}
@@ -420,10 +431,10 @@ document.addEventListener('click',e=>{if(e.target.closest('#pop'))return;const b
 document.addEventListener('click',e=>{const dot=e.target.closest('svg[data-id]')&&read(e);if(dot)return goTo(dot);
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.set){const f=document.activeElement===b;if(d.set==='g')s.v=s.last[d.val];else s[d.set]=d.val;if(d.set==='st'&&s.v==='czekamy')s.v='edycje';/* Łącznie to tylko rankingi, bo edycja należy do jednego radia */if(d.set==='st'&&d.val==='l')s.v=grp(s.v)==='edycje'?s.last.rankingi:s.v;s.n=100;show();if(f)document.querySelector(`[data-set="${d.set}"][data-val="${d.val}"]`)?.focus({preventScroll:true});if(['st','g','v'].includes(d.set)){hash(`${SLUG[s.st]}-${s.v}`);top_()}}
- else if(d.pick)pick(+d.pick);
+ else if(d.pick)znajdz(+d.pick);
  else if(d.m)miejsce(+d.m);else if(b.id==='jump-go')skocz();else if(b.id==='jump-all'){const n=numer(maxM);if(n)poKlaw(()=>miejsce(n))}
  else if(d.song)pick(+d.song);
- else if(b.id==='back'){karta(false);hash(`${SLUG[s.st]}-${s.v}`)}
+ else if(b.id==='back'){karta(false);hash(`${SLUG[s.st]}-${s.v}`);if(zListy)center(zListy);zListy=0}
  else if('art'in d){const l=b.nextElementSibling;l.hidden=!l.hidden;b.setAttribute('aria-expanded',!l.hidden)}
  else if(d.reszta){const l=d.reszta.split(',').map(z=>{const[id,i,p,c]=z.split(':').map(Number);return{s:by.get(id),i,p,c}}),o=b.previousElementSibling,n=o.children.length;o.insertAdjacentHTML('beforeend',piosenki(l));b.remove();o.children[n].firstChild.focus({preventScroll:true})}
  else if(d.rok)rok(+d.rok);
@@ -435,7 +446,10 @@ document.addEventListener('input',e=>{if(e.target.id==='jump')s.nr=e.target.valu
 /* Bez tego dotknięcie przycisku chowa klawiaturę, układ się przesuwa i dotknięcie przepada */
 document.addEventListener('mousedown',e=>{if(e.target.closest('#jump-go,#jump-all'))e.preventDefault()});
 $('q').addEventListener('input',()=>search());$('q').addEventListener('focus',()=>{if($('q').value)search()});
-$('q').addEventListener('keydown',e=>{if(e.key==='Enter')$('res').querySelector('[data-pick]')?.click();if(e.key==='Escape')$('res').hidden=true});
+$('q').addEventListener('keydown',e=>{if(e.isComposing)return;if(e.key==='Escape')$('res').hidden=true;
+ if(e.key==='Enter'){const n=akt,b=wiersze()[Math.max(0,n)];if(!b||$('res').hidden)return;b.click();if(b.id==='more-res')podswietl(n,true)}
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){if($('res').hidden)search();const n=wiersze().length;if(!n)return;e.preventDefault();podswietl(e.key==='ArrowDown'?(akt+1)%n:(akt<1?n:akt)-1,true)}});
+$('res').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!(e.movementX||e.movementY))return;const i=wiersze().indexOf(e.target.closest('button'));if(i>=0&&i!==akt)podswietl(i)});
 addEventListener('hashchange',route);
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.find'))$('res').hidden=true});
 /* Przewodnik. Liczby w dymkach pochodzą z danych. t: element, x: tekst, go: co zrobić zamiast kliknięcia, gdy: warunek.

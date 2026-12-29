@@ -2,8 +2,8 @@
 
     python -m src.odsluch.dopasuj
 
-Wynik: src/odsluch/apple.csv. Wiersze z uwagą warto sprawdzić uchem. Kolumna "reczne" ze znakiem x
-chroni wiersz: następne uruchomienie go nie zmieni. Odpowiedzi Apple zostają w data/raw/apple,
+Wynik: src/odsluch/apple.csv. Autor przesłuchał listę, więc wiersze, które już w niej są, zostają bez zmian.
+Dopisywane są tylko nowe utwory. Żeby dopasować utwór od nowa, usuń jego wiersz. Odpowiedzi Apple zostają w data/raw/apple,
 więc przerwane pobieranie rusza od miejsca, w którym stanęło. Limit Apple: ok. 20 zapytań na minutę.
 """
 import csv
@@ -24,7 +24,7 @@ ADRES = "https://itunes.apple.com/search"
 FOLDER = Path("data/raw/apple")
 WCZESNIEJSZE = Path("data/raw/itunes")
 WYNIK = Path(__file__).with_name("apple.csv")
-POLA = ["song_id", "wykonawca", "tytul", "adres", "nagranie", "album_apple", "uwaga", "reczne"]
+POLA = ["song_id", "wykonawca", "tytul", "adres", "nagranie", "album_apple", "uwaga", "reczne", "uwagi Igor"]
 ODSTEP = 3.1
 KONCERT = re.compile(r"\b(live|koncert\w*|na żywo|unplugged)\b", re.I)
 WERSJA = re.compile(r"\b(remix|mix|demo|acoustic|instrumental|re ?-? ?recorded|piano|sped up|slowed|rehearsal|"
@@ -98,17 +98,17 @@ def main():
         utwory = buduj.pobierz(conn)
     finally:
         conn.close()
-    reczne = {}
+    gotowe = {}
     if WYNIK.exists():
         with WYNIK.open(encoding="utf-8-sig", newline="") as f:
-            reczne = {int(w["song_id"]): w for w in csv.DictReader(f, delimiter=";") if w["reczne"]}
+            gotowe = {(int(w["song_id"]), w["wykonawca"], w["tytul"]): w for w in csv.DictReader(f, delimiter=";")}
     dawne = [r for p in sorted(WCZESNIEJSZE.glob("*.json"))
              for r in json.loads(p.read_text(encoding="utf-8")).get("results", [])
              if r.get("trackName") and r.get("artistName")]
     wiersze = []
     for n, u in enumerate(utwory, 1):
-        if u[0] in reczne:
-            wiersze.append(reczne[u[0]])
+        if (u[0], u[2], u[1]) in gotowe:
+            wiersze.append(gotowe[u[0], u[2], u[1]])
             continue
         w = wybierz(u, dawne)
         if not w or any(w[0][:4]):
