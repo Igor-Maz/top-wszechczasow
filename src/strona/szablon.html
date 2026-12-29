@@ -36,7 +36,8 @@ h1{font-size:clamp(46px,8vw,84px);letter-spacing:-.01em}
 #res .li{padding-inline:16px}#res p{margin:0;padding:16px;color:var(--soft)}
 #song{background:var(--pan);padding:22px max(16px,3vw) 10px}
 #song h2{font-size:clamp(38px,5.4vw,62px);text-wrap:balance;overflow-wrap:anywhere}
-#song h2 i{font-weight:500}#song h2 span{color:var(--a2);font-weight:700}
+#song h2 i{font-weight:500}.play{display:inline-grid;place-items:center;width:44px;height:44px;margin-left:6px;vertical-align:.08em;border-radius:50%;background:var(--a);color:#161416}#song .play svg{width:20px;height:20px;margin:0;cursor:inherit}.play:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#song h2 span{color:var(--a2);font-weight:700}
 #song p{margin:8px 0 0;color:var(--soft)}
 .figs{display:flex;flex-wrap:wrap;gap:14px 0;margin:20px 0 10px}
 /* Najpierw rekordy, po kresce trzy ostatnie Topy od starszego do nowszego, jak na wykresie */
@@ -98,7 +99,10 @@ li{scroll-margin-top:250px}li.hit{outline:2px solid var(--a);border-radius:10px}
 #pop{margin:max(12px,5vh) auto auto;width:min(520px,calc(100vw - 24px));max-height:min(680px,calc(95dvh - 24px));padding:0;border:0;border-radius:18px;background:var(--pan);color:var(--ink);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
 #pop::backdrop{background:#000b}#pop .yr{font-size:28px}#pop .none{padding:12px 20px;border-bottom:1px solid var(--line);margin:0;display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:center}#pop .step{display:flex;gap:8px;width:100%}#pop .step .btn{flex:1}#pop header:has(.step){flex-wrap:wrap}#pop header:has(.step)>div:first-child{flex:1}#pop header .say{width:100%}
 #pop header{position:sticky;top:0;z-index:1;background:var(--pan);display:flex;justify-content:space-between;gap:12px;align-items:start;padding:20px 16px 10px 20px}
-#pop h2{font-size:36px}#pop-x{flex:none}#pop p{margin:4px 0 0;color:var(--soft)}#pop .li{padding-inline:20px;grid-template-columns:54px minmax(0,1fr)}#pop #more-pop{margin:14px 20px 20px}
+#pop h2{font-size:36px}
+/* Przy pierwszym wejściu ta sama limonkowa obwoluta co w przewodniku; fale mniejsze, bo okno je przycina */
+.zacheta{--klik:#c6ff1a;position:relative;margin:14px 0 16px;box-shadow:0 0 0 4px var(--klik),0 0 0 6px #161416,0 0 22px 6px #c6ff1a80}.zacheta:focus-visible{outline:none}.zacheta::before,.zacheta::after{content:"";position:absolute;inset:-4px;border:3px solid var(--klik);border-radius:inherit;opacity:0;pointer-events:none}@media(prefers-reduced-motion:no-preference){.zacheta::before,.zacheta::after{animation:zacheta 1.8s ease-out infinite}.zacheta::after{animation-delay:.9s}@keyframes zacheta{0%{inset:-4px;opacity:1}100%{inset:-17px;opacity:0}}}
+#pop-x{flex:none}#pop p{margin:4px 0 0;color:var(--soft)}#pop .li{padding-inline:20px;grid-template-columns:54px minmax(0,1fr)}#pop #more-pop{margin:14px 20px 20px}
 .bars{position:relative;cursor:pointer;display:flex;align-items:end;gap:2px;height:84px;border-bottom:1px solid var(--soft);margin-top:8px}
 .bars i{flex:1;background:var(--a);border-radius:3px 3px 0 0;min-height:0}.bars i:hover{opacity:.7}
 .bars .on{background:var(--ink)}.bars span{position:absolute;top:calc(100% + 3px);z-index:1;background:var(--ink);color:var(--bg);border-radius:6px;padding:2px 8px;font-size:14px;font-weight:700;white-space:nowrap}
@@ -227,9 +231,11 @@ const fig=(n,l,c,go)=>{const k=n?'button':'div';return `<${k} class="f" ${n?go:'
 /* Najwyższe miejsce w jednym radiu i kiedy */
 function naj(x,ys,gdzie,c){const w=ys.filter(y=>x.m[y]),b=Math.min(...w.map(y=>x.m[y])),k=w.filter(y=>x.m[y]===b);
  return fig(w.length?b:0,`${T('najwyżej','best')}<br>${gdzie}${w.length?'<br>'+(k.length>2?k.length+T(' razy',' times'):k.join(', ')):''}`,c,`data-go="${k.at(-1)}" title="${T('Pokaż w Topie za','Show in the chart for')} ${k.at(-1)}"`)}
+/* Odsłuch: samo wyszukiwanie w YouTube, zawsze w nowej karcie, żeby strona została otwarta */
+const graj=x=>{const l=T('Szukaj w YouTube, nowa karta','Search on YouTube, new tab');return ` <a class="play" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=${encodeURIComponent(x.a+' '+x.t)}" aria-label="${l}" title="${l}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></a>`};
 function card(x){
  const nr=YR.filter(y=>x.m[y]).length,nt=YT.filter(y=>x.m[y]).length,wz=ZY&&x.m[ZY.rok],ys=Object.keys(x.m),best=Math.min(...Object.values(x.m)),top=ys.filter(y=>x.m[y]===best);
- return `<h2>${esc(x.t)} <span>–</span> <i>${esc(x.a)}</i></h2><dl class="meta"><dt>${T('Rok','Year')}:</dt><dd>${x.y||'–'}</dd>${x.al?`<dt>Album:</dt><dd><i>${esc(x.al==='singiel'?T('singiel','single'):x.al)}</i></dd>`:''}<dt>${T('Aktualnie','Now')}:</dt><dd>${wiek(x)}</dd></dl>
+ return `<h2>${esc(x.t)} <span>–</span> <i>${esc(x.a)}</i>${graj(x)}</h2><dl class="meta"><dt>${T('Rok','Year')}:</dt><dd>${x.y||'–'}</dd>${x.al?`<dt>Album:</dt><dd><i>${esc(x.al==='singiel'?T('singiel','single'):x.al)}</i></dd>`:''}<dt>${T('Aktualnie','Now')}:</dt><dd>${wiek(x)}</dd></dl>
 <div class="figs"><div class="best">${naj(x,YE,T('w 357','on 357'),'r')}${naj(x,YT,T('w Trójce','on Trójka'),'t')}${fig(LACZ.get(x.id),LACZ.has(x.id)?T('ranking łącznie w obu radiach','combined ranking, both stations'):T('poza rankingiem łącznym','not in the combined ranking'),'l',`data-rank title="${T('Pokaż w rankingu łącznym','Show in the combined ranking')}"`)}</div><div class="five">${YR.slice(-3).map(y=>fig(x.m[y],y,'r',`data-go="${y}" title="${T('Pokaż w Topie za','Show in the chart for')} ${y}"`)).join('')}</div></div>
 <p class="sum">${T(`Najwyżej: ${best}. miejsce`,`Best: no. ${best}`)} (${top.length>3?top.length+T(' razy',' times'):top.join(', ')}). ${T(`Radio 357: ${nr} z 5 Topów, Trójka: ${nt} z 27.`,`Radio 357: ${nr} of 5 charts, Trójka: ${nt} of 27.`)}${wz?` <b>${T(`6. Top, na żywo: ${wz}. miejsce.`,`6th Top, live: no. ${wz}.`)}</b>`:''}</p>
 <svg data-id="${x.id}" role="img" aria-label="${T('Miejsca utworu w latach','Places of the song,')} 1983-${YE.at(-1)}"></svg><p class="read" aria-live="polite">${HINT()}</p>
@@ -268,7 +274,7 @@ document.addEventListener('pointermove',track);document.addEventListener('pointe
 /* Na telefonie kartę otwieramy i zamykamy; na komputerze zawsze stoi obok listy */
 function karta(on){s.karta=on;const o=on&&!wide.matches;document.body.classList.toggle('karta',o);$('back').hidden=!o;document.querySelector('.lists').inert=o;bar();const v=o&&$('song').querySelector('svg[data-id]');if(v&&!v.firstChild)draw(v)}
 const mark=()=>document.querySelectorAll('[data-song]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.song===s.song));
-function hero(id){s.song=id;$('song').innerHTML=card(by.get(id));$('song').scrollTop=0;ro.disconnect();const v=$('song').querySelector('svg');draw(v);ro.observe(v);mark()}
+function hero(id){s.song=id;$('song').innerHTML=card(by.get(id));$('song').scrollTop=0;ro.disconnect();const v=$('song').querySelector('svg[data-id]');draw(v);ro.observe(v);mark()}
 function search(all){const q=key($('q').value);s.q=$('q').value;const box=$('res');if(!q){box.hidden=true;return}
  const w=q.split(' ');const hit=S.filter(x=>w.every(t=>x.k.includes(t))).map(x=>({x,z:(x.kt===q?4:0)+(x.kt.startsWith(q)?2:0)+(x.kt.includes(q)?1:0),p:score(x,ST.l.y,'o').p})).sort((a,b)=>b.z-a.z||b.p-a.p);
  const cut=all?hit:hit.slice(0,6);box.hidden=false;
@@ -389,7 +395,7 @@ function poKlaw(f){if(document.activeElement!==$('jump')||!matchMedia('(pointer:
 
 function skocz(){const y=s.ed[s.st],n=numer(y>2020?357:y===1983?85:100);if(n)poKlaw(()=>doMiejsca(n))}
 function doMiejsca(n){const y=s.ed[s.st],x=S.find(x=>x.m[y]===n);document.querySelector('.hit')?.classList.remove('hit');if(!x){s.nr=$('jump').value='';$('jump').placeholder=T('Brak','None');return}$('s'+x.id).classList.add('hit');center(x.id)}
-function info(){const P=$('pop');$('res').hidden=true;P.innerHTML=`<header><h2 id="pop-h">${T('O stronie','About')}</h2><button class="btn" id="pop-x">${T('Zamknij','Close')}</button></header><div class="leg"><button class="btn" id="tur-i">${T('Pokaż mi, jak to działa','Show me how it works')}</button>${$('legenda').innerHTML}</div>`;P.showModal();P.scrollTop=0}
+function info(zacheta){const P=$('pop');$('res').hidden=true;P.innerHTML=`<header><h2 id="pop-h">${T('O stronie','About')}</h2><button class="btn" id="pop-x">${T('Zamknij','Close')}</button></header><div class="leg"><button class="btn${zacheta===true?' zacheta" autofocus id="tur-i':'" id="tur-i'}">${T('Pokaż mi, jak to działa','Show me how it works')}</button>${$('legenda').innerHTML}</div>`;P.showModal();P.scrollTop=0}
 $('pop').addEventListener('click',e=>{if(e.target===$('pop'))$('pop').close()});
 /* Dane autora składają się dopiero po kliknięciu, żeby proste boty nie znalazły adresu w kodzie */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-kto]');if(!b)return;const[kto,kon,dom]=['SWdvciBNYXpnYWo=','aWdvci5tYXpnYWo=','Z21haWwuY29t'].map(atob),a=document.createElement('a'),m=kon+'@'+dom;a.href='mailto:'+m;a.textContent=m;b.parentNode.replaceChildren(kto,document.createElement('br'),a);a.focus()});
@@ -428,7 +434,7 @@ const lista=id=>{const L=[...document.querySelectorAll('#main>ol>li')],e=L[Math.
 const wAG=()=>$('s'+AG.id);
 const KROKI=[
 {t:()=>$('s'+AG.id)?.firstChild,x:()=>T(`Każdą piosenkę na liście można otworzyć. Kliknij „Again”, ${AG.m[2025]}. miejsce w Topie za 2025.`,`You can open any song on the list. Click “Again”, no. ${AG.m[2025]} in the 2025 chart.`)},
-{t:()=>$q('#song [data-dot="2019"]'),okno:()=>[ramka($('song'))],pod:()=>$q('#song svg'),go:()=>goTo(2019),x:()=>T('Wykres pokazuje historię piosenki od 1983 roku. W 2019 „Again” mocno spadło. Kliknij tę kropkę.','The graph shows the song’s history since 1983. In 2019 “Again” fell sharply. Click this dot.')},
+{t:()=>$q('#song [data-dot="2019"]'),okno:()=>[ramka($('song'))],pod:()=>$q('#song svg[data-id]'),go:()=>goTo(2019),x:()=>T('Wykres pokazuje historię piosenki od 1983 roku. W 2019 „Again” mocno spadło. Kliknij tę kropkę.','The graph shows the song’s history since 1983. In 2019 “Again” fell sharply. Click this dot.')},
 {t:()=>$q('[data-ed="-1"]'),okno:()=>lista(AG.id),bok:1,pod:wAG,x:()=>T(`To Top Trójki za 2019, „Again” jest na ${AG.m[2019]}. miejscu. Kliknij strzałkę: rok wcześniej.`,`This is the Trójka Top for 2019, with “Again” at no. ${AG.m[2019]}. Click the arrow: one year back.`)},
 {t:()=>$('s'+AG.id)?.firstChild,gdy:()=>!wide.matches,okno:()=>lista(AG.id),x:()=>T(`W Topie za 2018 „Again” było na ${AG.m[2018]}. miejscu. Kliknij, żeby wrócić do karty piosenki.`,`In the 2018 chart “Again” was no. ${AG.m[2018]}. Click to go back to the song card.`)},
 {t:()=>$q('#song [data-rank]'),x:()=>T('Fioletowa liczba to miejsce w rankingu obu radiów razem. Kliknij ją.','The purple number is the place in the ranking of both stations combined. Click it.')},
@@ -477,7 +483,7 @@ if(AG&&AB&&!pamiec())$('zapr').hidden=false;
 stale();
 const start=d=>{s={...s0,ed:{...s0.ed},last:{...s0.last},...d};if(by.has(s.song)){show();hero(s.song);karta(s.karta)}else pusta();if(s.q){$('q').value=s.q}route();
  /* Pierwsze wejście w tej przeglądarce: pokazujemy „O stronie" raz */
- let znam=d?.st;try{znam=znam||localStorage.getItem('twc-witaj')}catch{}if(!znam){zapis('twc-witaj','1');info()}};
+ let znam=d?.st;try{znam=znam||localStorage.getItem('twc-witaj')}catch{}if(!znam){zapis('twc-witaj','1');info(true)}};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>s);hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script></body></html>

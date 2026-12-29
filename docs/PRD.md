@@ -52,7 +52,7 @@ Strona startowa i przypięty nagłówek zostają jak w 1.0. Na telefonie skala r
 
 **Karta utworu na telefonie** otwiera się dopiero po wybraniu piosenki, na cały ekran pod paskiem z wyszukiwarką. „Wróć do listy" wraca w to samo miejsce. Strona startowa na telefonie to sama lista; na komputerze karta stoi obok niej.
 
-**Karta utworu:** rok, album i wiek jako podpisane wiersze; potem najwyższe miejsca i ranking łączny, a za kreską 2023, 2024 i większy 2025. Lata zawsze rosną od lewej do prawej, tak jak na wykresie i przy strzałkach.
+**Karta utworu:** rok, album i wiek jako podpisane wiersze; potem najwyższe miejsca i ranking łączny, a za kreską 2023, 2024 i większy 2025. Lata zawsze rosną od lewej do prawej, tak jak na wykresie i przy strzałkach. Przycisk ▶ przy tytule otwiera wyszukiwanie piosenki w YouTube, zawsze w nowej karcie.
 
 | Krok | Status |
 |---|---|
@@ -76,7 +76,7 @@ Strona startowa i przypięty nagłówek zostają jak w 1.0. Na telefonie skala r
 - Album: pierwszy album studyjny z tym utworem. „Singiel" tylko wtedy, gdy żadnego albumu nie ma.
 
 ### Przewodnik
-Zaproszenie „Pokaż mi, jak to działa" nad zakładkami i przycisk w oknie „i", bez automatycznego startu. Ekran ciemnieje poza fragmentem, o którym mowa (karta utworu, kawałek listy, wyniki wyszukiwania). Miejsce do kliknięcia ma limonkową obwolutę z rozchodzącymi się falami i dłoń, a polecenie w dymku jest pogrubione. Obok stoi dymek z „Zakończ", „Wstecz" i „Dalej". „Wstecz" odtwarza ekran sprzed kroku. Po przejściu lub zamknięciu zaproszenie znika na tym urządzeniu; przewodnik zostaje w oknie „i".
+Zaproszenie „Pokaż mi, jak to działa" nad zakładkami i przycisk w oknie „i", bez automatycznego startu. Przy pierwszym wejściu przycisk w oknie „O stronie" ma tę samą limonkową obwolutę, co miejsca do kliknięcia w przewodniku. Ekran ciemnieje poza fragmentem, o którym mowa (karta utworu, kawałek listy, wyniki wyszukiwania). Miejsce do kliknięcia ma limonkową obwolutę z rozchodzącymi się falami i dłoń, a polecenie w dymku jest pogrubione. Obok stoi dymek z „Zakończ", „Wstecz" i „Dalej". „Wstecz" odtwarza ekran sprzed kroku. Po przejściu lub zamknięciu zaproszenie znika na tym urządzeniu; przewodnik zostaje w oknie „i".
 
 Przewodnik idzie zawsze na ciemnym tle i w wybranym języku. Po zakończeniu wraca wybrany motyw.
 
@@ -140,7 +140,7 @@ Inne topy Radia 357 (polskie, metalowe, topy zespołów) jako osobne zakładki, 
 3. **Albumy i kraje:** gotowe w 1.1. Potem **gatunki**. Wytwórnie: niepewne.
 4. **Rozdzielanie duetów** na osobnych wykonawców.
 
-**Poza projektem:** podział na solistów i zespoły, długość utworu; konta użytkowników, odtwarzanie muzyki (prawa autorskie; ewentualnie kiedyś osadzony odtwarzacz).
+**Poza projektem:** podział na solistów i zespoły, długość utworu; konta użytkowników, własne pliki z muzyką (prawa autorskie; jest link do YouTube, a osadzony odtwarzacz czeka na decyzję o własnej stronie).
 
 ### Trójka: źródła
 | Lata | Źródło |
