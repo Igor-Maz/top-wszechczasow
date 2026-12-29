@@ -224,6 +224,8 @@ const wiek=x=>{if(!x.y)return'–';const n=DZIS-x.y;return n>0?`${lat(n)} ${T('o
 const pkt=(p,sc)=>sc==='o'?Math.max(0,101-p):358-p,scale=()=>s.st==='l'?s.sc:s.st==='t'?'o':'s';
 function score(song,ys,sc){let p=0,c=0;for(const y of ys)if(song.m[y]){p+=pkt(song.m[y],sc);c++}return{p,c}}
 function place(rows){rows.sort((a,b)=>b.p-a.p||b.c-a.c||a.name.localeCompare(b.name,'pl'));rows.forEach((r,i)=>r.i=i&&rows[i-1].p===r.p?rows[i-1].i:i+1);return rows}
+/* Lista piosenek w widoku rankingu, razem z filtrem polskich wykonawców */
+const rankPios=()=>{const R=ranking();return s.v==='ranking'&&s.st!=='r'&&s.pl==='p'?R.filter(r=>r.s.pl):R};
 const ranking=()=>place(S.map(x=>({s:x,name:x.t,...score(x,ST[s.st].y,scale())})).filter(r=>r.p>0));
 const row=(x,n,r)=>`<li id="s${x.id}"><button class="li" data-song="${x.id}" aria-pressed="${s.song===x.id}"><span class="n">${n}</span><span><b>${esc(x.t)}</b><small><em>${esc(x.a)}</em>${x.y?', '+x.y:''}</small></span><span class="r">${r}</span></button></li>`;
 
@@ -292,8 +294,10 @@ function podswietl(i,przewin){const L=wiersze();akt=i;L.forEach((e,n)=>{e.classL
 new MutationObserver(()=>$('q').setAttribute('aria-expanded',!$('res').hidden)).observe($('res'),{attributes:true,attributeFilter:['hidden']});
 function search(all){podswietl(-1);const q=key($('q').value);s.q=$('q').value;const box=$('res');if(!q){box.hidden=true;return}
  const w=q.split(' ');const hit=S.filter(x=>w.every(t=>x.k.includes(t))).map(x=>({x,z:(x.kt===q?4:0)+(x.kt.startsWith(q)?2:0)+(x.kt.includes(q)?1:0),p:score(x,ST.l.y,'o').p})).sort((a,b)=>b.z-a.z||b.p-a.p);
+ /* W rankingu podpowiedź pokazuje miejsce w tym rankingu, a w Edycjach i Dekadach ostatni Top */
+ const R=grp(s.v)==='rankingi'&&s.v!=='dekady'?new Map((s.v==='albumy'?plyty().flatMap(a=>a.l):rankPios()).map(r=>[r.s.id,r.i])):null,gdzie=x=>{if(R)return R.has(x.id)?[R.get(x.id),T('w rankingu','in ranking')]:['–',T('poza rankingiem','not in ranking')];const y=Math.max(...Object.keys(x.m));return[x.m[y],`${T('w Topie','in')} ${y}`]};
  const cut=all?hit:hit.slice(0,6);box.hidden=false;
- box.innerHTML=hit.length?`<ol role="listbox">${cut.map(({x})=>{const y=Math.max(...Object.keys(x.m));return `<li role="presentation"><button class="li" role="option" aria-selected="false" id="w${x.id}" data-pick="${x.id}"><span class="n">${x.m[y]}</span><span><b>${esc(x.t)}</b><small><em>${esc(x.a)}</em>${x.y?`, ${x.y}`:""}</small></span><span class="r"><i>${T('w Topie','in')} ${y}</i></span></button></li>`}).join('')}</ol>${hit.length>cut.length?`<button class="btn" id="more-res" style="border:0;width:100%">${T('Pokaż wszystkie','Show all')}: ${hit.length}</button>`:''}`:`<p>${T('Nie ma takiego utworu w żadnym z 32 Topów. Spróbuj wpisać samo nazwisko albo część tytułu.','No such song in any of the 32 charts. Try just the surname or part of the title.')}</p>`}
+ box.innerHTML=hit.length?`<ol role="listbox">${cut.map(({x})=>{const[n,op]=gdzie(x);return `<li role="presentation"><button class="li" role="option" aria-selected="false" id="w${x.id}" data-pick="${x.id}"><span class="n">${n}</span><span><b>${esc(x.t)}</b><small><em>${esc(x.a)}</em>${x.y?`, ${x.y}`:""}</small></span><span class="r"><i>${op}</i></span></button></li>`}).join('')}</ol>${hit.length>cut.length?`<button class="btn" id="more-res" style="border:0;width:100%">${T('Pokaż wszystkie','Show all')}: ${hit.length}</button>`:''}`:`<p>${T('Nie ma takiego utworu w żadnym z 32 Topów. Spróbuj wpisać samo nazwisko albo część tytułu.','No such song in any of the 32 charts. Try just the surname or part of the title.')}</p>`}
 
 const seg=(id,o,cur)=>`<div class="seg" role="group">${Object.entries(o).map(([k,n])=>`<button data-set="${id}" data-val="${k}" aria-pressed="${k===cur}">${n}</button>`).join('')}</div>`;
 const scaleCtl=()=>s.st==='l'?seg('sc',{o:T('Najwyżej oceniane','Top rated'),s:T('Stale obecne','Ever-present')},s.sc):'';
@@ -326,8 +330,12 @@ const zapowiedz=y=>y===2025&&y===YR.at(-1)&&new Date()<new Date(2027,0,2)?`<p cl
 const zywo=y=>{if(!ZY)return zapowiedz(y);const d=new Date(ZY.stan),k=d.toLocaleString(T('pl-PL','en-GB'),{weekday:'long',hour:'2-digit',minute:'2-digit'});
  return y===ZY.rok?`<p class="note zy"><b>${T('Na żywo','Live')}</b> ${T(`Stan: ${k}. Znamy ${ZY.m.length} z 357 miejsc, najwyższe to ${OD}.`,`As of ${k}. ${ZY.m.length} of 357 places known, the highest is no. ${OD}.`)}</p>${s.v!=='czekamy'&&'czekamy'in GR.edycje.v?`<p class="note zy"><button class="btn swieci" data-set="v" data-val="czekamy"><b>${T('Jeszcze nie zabrzmiały','Not played yet')}</b> ${zostalo()}</button></p>`:''}`:y===YR.at(-1)?`<p class="note zy"><button class="btn swieci" data-rok="${ZY.rok}"><b>${T('Na żywo','Live')}</b> ${T(`6. Top, już do miejsca ${OD}`,`6th Top, down to no. ${OD}`)}</button></p>`:''};
 const zmiana=d=>`<b class="${d>0?'up':'dn'}">${d>0?'▲':'▼'} ${Math.abs(d)}</b>`;
+/* Płyty z co najmniej dwiema piosenkami w Topach */
+function plyty(){const M=new Map,ys=ST[s.st].y,I=new Map(ranking().map(r=>[r.s.id,r]));
+ for(const x of S){if(!x.al||x.al==='singiel'||!ys.some(y=>x.m[y]))continue;const r=I.get(x.id)||{s:x,p:0,i:'–',...{c:ys.filter(y=>x.m[y]).length}},a=M.get(PLYTA.get(x.id))||{name:x.al,p:0,c:0,l:[],w:new Set};a.p+=r.p;a.c++;a.l.push(r);a.w.add(x.a);M.set(PLYTA.get(x.id),a)}
+ const R=place([...M.values()].filter(a=>a.c>1&&a.p>0));for(const a of R)a.l.sort((b,c)=>c.p-b.p);return R}
 const V={
-ranking(){let R=ranking();if(s.st!=='r'&&s.pl==='p')R=R.filter(r=>r.s.pl);
+ranking(){const R=rankPios();
  return `<h2>${{r:T('Najlepsi w Radiu 357','Best on Radio 357'),t:T('Najlepsi w Trójce','Best on Trójka'),l:s.sc==='o'?T('Najwyżej oceniane w obu radiach','Top rated on both stations'):T('Stale obecne w obu radiach','Ever-present on both stations')}[s.st]}</h2><div class="ctl">${scaleCtl()}${s.st==='r'?'':seg('pl',{a:T('Wszystkie','All'),p:T('Polscy wykonawcy','Polish artists')},s.pl)}</div><p class="note">${scaleNote()}</p>${plNote()}<ol>${R.slice(0,s.n).map(r=>row(r.s,r.i,`<b>${fmt(r.p)} ${T('pkt','pts')}</b><i>${razy(r.c)}</i>`)).join('')}</ol>${more(s.n,R.length)}`},
 edycje(){const{y,py,L,own,pi}=edycja();
  const ch=x=>{if(!py)return'';const p=x.m[py];if(p){const d=p-x.m[y];return d?zmiana(d)+`<i>${T(`było ${p}.`,`was ${p}`)}</i>`:`<i class="eq">${T('bez zmian','no change')}</i>`}return`<i>${bylo(x,own,pi)?T('powrót','return'):T('nowość','new')}</i>`};
@@ -344,9 +352,7 @@ kraje(){const M=new Map;for(const r of ranking()){const k=r.s.kr||T('Bez kraju',
  /* Duety z różnych krajów nie są krajem, więc stoją na końcu bez miejsca */
  const obok=[...M.values()].filter(k=>k.name===MN),R=[...place([...M.values()].filter(k=>k.name!==MN)),...obok];
  return `<h2>${T('Kraje','Countries')} ${GDZIE()}</h2><div class="ctl">${scaleCtl()}</div><p class="note">${scaleNote()}</p>${star(T('Kraj, w którym powstał zespół lub rozwinęła się kariera. Duety wykonawców z różnych krajów są na końcu.','The country where the band was formed or the career took off. Duets by artists from different countries come last.'))}${plNote()}<ol>${R.map(k=>grupa(k.i||'–',T(k.name,KRAJE_EN[k.name]||k.name),`${utw(k.c)}, ${wyk(k.w.size)}`,k.p,k.l)).join('')}</ol>`},
-albumy(){const M=new Map,ys=ST[s.st].y,I=new Map(ranking().map(r=>[r.s.id,r]));
- for(const x of S){if(!x.al||x.al==='singiel'||!ys.some(y=>x.m[y]))continue;const r=I.get(x.id)||{s:x,p:0,i:'–',...{c:ys.filter(y=>x.m[y]).length}},a=M.get(PLYTA.get(x.id))||{name:x.al,p:0,c:0,l:[],w:new Set};a.p+=r.p;a.c++;a.l.push(r);a.w.add(x.a);M.set(PLYTA.get(x.id),a)}
- const R=place([...M.values()].filter(a=>a.c>1&&a.p>0));for(const a of R)a.l.sort((b,c)=>c.p-b.p);
+albumy(){const R=plyty();
  return `<h2>${T('Albumy','Albums')} ${GDZIE()}</h2><div class="ctl">${scaleCtl()}</div><p class="note">${scaleNote()}</p>${star(T('Tylko płyty, z których w Topach były co najmniej dwie piosenki.','Only albums with at least two songs on the charts.'))}<ol>${R.slice(0,s.n).map(a=>grupa(a.i,a.name,`<em>${esc(czyj(a.w))}</em>, ${utw(a.c)}`,a.p,a.l)).join('')}</ol>${more(s.n,R.length)}`},
 wykonawcy(){const A=new Map;for(const r of ranking()){const a=A.get(r.s.a)||{name:r.s.a,p:0,c:0,l:[]};a.p+=r.p;a.c++;a.l.push(r);A.set(r.s.a,a)}const R=place([...A.values()]);
  return `<h2>${T('Najlepsi wykonawcy','Best artists')} ${GDZIE()}</h2><div class="ctl">${scaleCtl()}</div><p class="note">${scaleNote()}</p>${star(T('Nazwy są takie, jak podaje radio, więc duety liczą się osobno.','Names are as given by the station, so duets count separately.'))}<ol>${R.slice(0,s.n).map(a=>grupa(a.i,a.name,utw(a.c),a.p,a.l)).join('')}</ol>${more(s.n,R.length)}`},
@@ -390,9 +396,16 @@ function jezyk(){EN=!EN;zapis('twc-jezyk',T('pl','en'));const y=scrollY;stale();
 const top_=()=>{const y=$('main').getBoundingClientRect().top+scrollY-head();if(scrollY>y)scrollTo({top:y,behavior:'instant'})};
 const hash=h=>{if(location.hash.slice(1)!==h)location.hash=h};
 function pick(id){zListy=0;$('pop').close();hero(id);$('res').hidden=true;$('q').blur();hash('utwor-'+id);karta(true)}
-/* Utwór z wyszukiwarki: lista za kartą staje na jego ostatnim Topie, z nim na środku */
+/* Utwór z wyszukiwarki. W Edycjach lista za kartą staje na jego ostatnim Topie, z nim na środku.
+   W Rankingach zostaje włączony ranking: przewijamy do utworu, a wykonawcę, kraj lub album rozwijamy */
 let zListy=0;
-function znajdz(id){const y=Math.max(...Object.keys(by.get(id).m));s.st=y>2020?'r':'t';s.v='edycje';s.ed[s.st]=y;show();center(id);pick(id);zListy=id}
+function wRankingu(id){const M=$('main'),b=()=>$('s'+id)||[...M.querySelectorAll('[data-reszta]')].find(b=>b.dataset.reszta.split(',').some(z=>z.startsWith(id+':')));
+ while(!b()&&$('more')){s.n+=200;show()}
+ if(b()?.dataset.reszta)reszta(b());const sub=$('s'+id)?.closest('.sub');if(sub?.hidden){sub.hidden=false;sub.previousElementSibling.setAttribute('aria-expanded',true)}
+ return!!$('s'+id)}
+function reszta(b){const l=b.dataset.reszta.split(',').map(z=>{const[id,i,p,c]=z.split(':').map(Number);return{s:by.get(id),i,p,c}}),o=b.previousElementSibling,n=o.children.length;o.insertAdjacentHTML('beforeend',piosenki(l));b.remove();return o.children[n].firstChild}
+function znajdz(id){if(grp(s.v)==='rankingi'){const j=wRankingu(id);if(j)center(id);pick(id);zListy=j?id:0;return}
+ const y=Math.max(...Object.keys(by.get(id).m));s.st=y>2020?'r':'t';s.v='edycje';s.ed[s.st]=y;show();center(id);pick(id);zListy=id}
 function route(){const h=location.hash.slice(1),u=h.match(/^utwor-(\d+)$/);if(u&&by.has(+u[1])){if(s.song!==+u[1])hero(+u[1]);karta(true);return}
  karta(false);
  for(const k in SLUG)for(const v in VW)if(h===`${SLUG[k]}-${v}`&&(s.st!==k||s.v!==v)){s.st=k;s.v=v;s.n=100;show()}}
@@ -431,12 +444,12 @@ document.addEventListener('click',e=>{if(e.target.closest('#pop'))return;const b
 document.addEventListener('click',e=>{const dot=e.target.closest('svg[data-id]')&&read(e);if(dot)return goTo(dot);
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.set){const f=document.activeElement===b;if(d.set==='g')s.v=s.last[d.val];else s[d.set]=d.val;if(d.set==='st'&&s.v==='czekamy')s.v='edycje';/* Łącznie to tylko rankingi, bo edycja należy do jednego radia */if(d.set==='st'&&d.val==='l')s.v=grp(s.v)==='edycje'?s.last.rankingi:s.v;s.n=100;show();if(f)document.querySelector(`[data-set="${d.set}"][data-val="${d.val}"]`)?.focus({preventScroll:true});if(['st','g','v'].includes(d.set)){hash(`${SLUG[s.st]}-${s.v}`);top_()}}
- else if(d.pick)znajdz(+d.pick);
+ else if(d.pick)b.closest('#res')?znajdz(+d.pick):pick(+d.pick);
  else if(d.m)miejsce(+d.m);else if(b.id==='jump-go')skocz();else if(b.id==='jump-all'){const n=numer(maxM);if(n)poKlaw(()=>miejsce(n))}
  else if(d.song)pick(+d.song);
  else if(b.id==='back'){karta(false);hash(`${SLUG[s.st]}-${s.v}`);if(zListy)center(zListy);zListy=0}
  else if('art'in d){const l=b.nextElementSibling;l.hidden=!l.hidden;b.setAttribute('aria-expanded',!l.hidden)}
- else if(d.reszta){const l=d.reszta.split(',').map(z=>{const[id,i,p,c]=z.split(':').map(Number);return{s:by.get(id),i,p,c}}),o=b.previousElementSibling,n=o.children.length;o.insertAdjacentHTML('beforeend',piosenki(l));b.remove();o.children[n].firstChild.focus({preventScroll:true})}
+ else if(d.reszta)reszta(b).focus({preventScroll:true});
  else if(d.rok)rok(+d.rok);
  else if(d.ed){const ys=OS;const f=document.activeElement===b;rok(ys[ys.indexOf(s.ed[s.st])+ +d.ed]);if(f)document.querySelector(`[data-ed="${d.ed}"]`)?.focus({preventScroll:true})}
  else if(b.id==='more'){s.n+=200;show()}else if(b.id==='more-res')search(true);else if(d.go)goTo(+d.go);else if('rank'in d)goRank();else if(b.id==='home')home();else if(b.id==='info')info();else if(b.id==='jezyk')jezyk();else if(b.id==='motyw'){const m=jasny()?'dark':'light';zapis('twc-motyw',m);motyw(m)}else if(b.id==='tur-go'||b.id==='tur-i')turStart();else if(b.id==='tur-x'){pamiec(1);$('zapr').hidden=true;size()}else if(b.id==='pop-x')$('pop').close();else if(b.id==='more-pop')popup(+d.d,+d.y,true)});

@@ -163,7 +163,9 @@ Inne topy Radia 357 (polskie, metalowe, topy zespołów) jako osobne zakładki, 
 - 182 utwory są wspólne dla obu radiów (171 dopasowanych automatycznie, 11 ręcznie), 178 jest tylko w Trójce.
 - Różne nagrania to różne utwory, np. „Layla" Derek And The Dominos i „Layla (Unplugged)" Erica Claptona.
 - Wyszukiwarka pomija nawiasy, wielkość liter i polskie znaki. Po podpowiedziach chodzi się strzałkami, a Enter otwiera podświetlony wiersz (bez strzałek pierwszy).
-- Utwór wybrany z wyszukiwarki ustawia listę na ostatnim Topie, w którym był, z nim na środku. Na telefonie widać to po „Wróć do listy".
+- Utwór wybrany z wyszukiwarki staje na środku listy. Na telefonie widać to po „Wróć do listy".
+  - W Edycjach otwiera się ostatni Top, w którym był.
+  - W Rankingach zostaje włączony ranking z filtrami, a wykonawca, kraj lub album się rozwija. Podpowiedzi pokazują miejsce w tym rankingu albo „poza rankingiem"; wtedy otwiera się sama karta. W Dekadach nie ma listy piosenek, więc też otwiera się sama karta.
 
 ### Punktacja łączna: dwa widoki
 Zasada: to samo miejsce daje tyle samo punktów na każdej liście, niezależnie od jej długości.

@@ -1,6 +1,6 @@
 # Odsłuch piosenek: badanie i decyzja
 
-**Decyzja autora z 29.12.2026 (D68):** odtwarzacz Apple na własnej stronie, link do YouTube w artefakcie. Lista `src/odsluch/apple.csv`: 647 z 649 utworów, wszystkie z polskiego sklepu Apple, przesłuchane przez autora. YouTube zostaje przy „Co się stało z Magdą K." (brak w Apple) i „Białej fladze" (w Apple tylko remix i koncerty). Z 35 odsłuchanych na próbę zagrało 35. Kolumna `uwaga` wskazuje nagrania koncertowe, inne wersje i składanki.
+**Decyzja autora z 29.12.2026 (D68):** odtwarzacz Apple na własnej stronie, link do YouTube w artefakcie. Lista `src/odsluch/apple.csv`: 648 z 649 utworów, wszystkie z polskiego sklepu Apple, przesłuchane przez autora. YouTube zostaje tylko przy „Co się stało z Magdą K." (brak w Apple). „Biała flaga" to wersja koncertowa, bo studyjnej w Apple nie ma. Z 35 odsłuchanych na próbę zagrało 35. Kolumna `uwaga` wskazuje nagrania koncertowe, inne wersje i składanki.
 
 Reszta pliku to badanie, które do niej doprowadziło; próbki są w `archiwum/odsluch/`.
 

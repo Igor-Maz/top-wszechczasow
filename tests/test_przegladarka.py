@@ -385,13 +385,78 @@ def test_utwor_spoza_ostatniego_topu_otwiera_swoj_ostatni_top(strona):
     sprawdz_srodek(strona, numer, max(m))
 
 
-def test_wyszukiwarka_z_rankingu_i_drugi_raz_z_karty(strona):
+def test_wyszukiwarka_drugi_raz_przy_otwartej_karcie(strona):
     zamknij_powitanie(strona)
-    strona.locator("[data-set='st'][data-val='l']").click()
-    for fraza in ("again archive", "high hopes"):  # drugi raz szukamy przy otwartej karcie
+    for fraza in ("again archive", "high hopes"):
         strona.locator("#q").fill(fraza)
         strona.locator("#q").press("Enter")
     sprawdz_srodek(strona, next(u[0] for u in utwory(strona) if u[1] == "High Hopes Pink Floyd"), 2025)
+
+
+def ustaw(page, **wybor):
+    for grupa, wartosc in wybor.items():
+        page.locator(f"[data-set='{grupa}'][data-val='{wartosc}']").click()
+
+
+def numer_utworu(page, fraza):
+    return next(u[0] for u in utwory(page) if u[1] == fraza)
+
+
+@pytest.mark.parametrize("wybor, fraza", [
+    ({"st": "t", "g": "rankingi", "pl": "p"}, "Warszawa T.Love"),
+    ({"st": "l", "sc": "o"}, "Hey Joe The Jimi Hendrix Experience"),
+    ({"st": "l", "sc": "s"}, "Hey Joe The Jimi Hendrix Experience"),
+    ({"st": "r", "g": "rankingi"}, None),  # utwór spoza pierwszej setki, trzeba dociągnąć listę
+    ({"st": "l", "v": "wykonawcy"}, "High Hopes Pink Floyd"),
+    ({"st": "l", "v": "kraje"}, "High Hopes Pink Floyd"),
+    ({"st": "l", "v": "albumy"}, "Wish You Were Here Pink Floyd"),
+])
+def test_wyszukiwarka_zostaje_w_rankingu(strona, wybor, fraza):
+    zamknij_powitanie(strona)
+    ustaw(strona, **wybor)
+    if fraza is None:  # ma tylko odległe miejsca, więc mało punktów
+        fraza = next(u[1] for u in utwory(strona) if min(u[2]) == 2025 and u[2][2025] > 340)
+    numer, tytul = numer_utworu(strona, fraza), strona.locator("#main h2").text_content()
+    strona.locator("#q").fill(fraza)
+    podpowiedz = strona.locator(f"#res [data-pick='{numer}']")
+    expect(podpowiedz).to_contain_text("w rankingu")
+    miejsce = podpowiedz.locator(".n").inner_text()
+    podpowiedz.click()
+    if strona.telefon:
+        strona.locator("#back").click()
+    assert strona.locator("#main h2").text_content() == tytul
+    for grupa, wartosc in wybor.items():
+        expect(strona.locator(f"[data-set='{grupa}'][data-val='{wartosc}']")).to_have_attribute("aria-pressed", "true")
+    wiersz = strona.locator(f"#s{numer} > button")
+    expect(wiersz).to_have_attribute("aria-pressed", "true")
+    assert wiersz.locator(".n").inner_text() == miejsce
+    w = wiersz.bounding_box()
+    gora = strona.evaluate("document.querySelector('nav').getBoundingClientRect().bottom")
+    wysokosc = strona.viewport_size["height"]
+    na_koncu = strona.evaluate("scrollY+innerHeight>=document.documentElement.scrollHeight-2")
+    assert w["y"] >= gora and w["y"] + w["height"] <= wysokosc
+    assert na_koncu or abs(w["y"] + w["height"] / 2 - (gora + wysokosc) / 2) < 40
+
+
+@pytest.mark.parametrize("wybor, opis", [({"st": "r", "g": "rankingi"}, "poza rankingiem"),
+                                         ({"st": "l", "v": "dekady"}, "w Topie")])
+def test_utwor_spoza_rankingu_otwiera_karte_i_nie_zmienia_widoku(strona, wybor, opis):
+    zamknij_powitanie(strona)
+    ustaw(strona, **wybor)
+    tytul = strona.locator("#main h2").text_content()
+    strona.locator("#q").fill("warszawa t.love")
+    expect(strona.locator("#res [data-pick]").first).to_contain_text(opis)
+    strona.locator("#q").press("Enter")
+    expect(strona.locator("#song h2")).to_contain_text("Warszawa")
+    assert strona.locator("#main h2").text_content() == tytul
+
+
+def test_link_w_dekadach_nie_zmienia_widoku(strona):
+    zamknij_powitanie(strona)
+    ustaw(strona, st="l", v="dekady")
+    tytul = strona.locator("#main h2").text_content()
+    strona.locator("#main .lnk").first.click()
+    assert strona.locator("#main h2").text_content() == tytul
 
 
 def test_wyszukany_utwor_w_trakcie_topu_pokazuje_2026(na_zywo):
@@ -400,3 +465,10 @@ def test_wyszukany_utwor_w_trakcie_topu_pokazuje_2026(na_zywo):
     numer, fraza, _ = next(u for u in utwory(na_zywo) if 100 < u[2].get(2024, 0) < 300)
     wyszukaj(na_zywo, numer, fraza)
     sprawdz_srodek(na_zywo, numer, 2026)
+
+
+def test_piosenka_bez_plyty_w_albumach_jest_poza_rankingiem(strona):
+    zamknij_powitanie(strona)
+    ustaw(strona, st="l", v="albumy")
+    strona.locator("#q").fill("high hopes")  # jedyna piosenka z "The Division Bell" w Topach
+    expect(strona.locator("#res [data-pick]").first).to_contain_text("poza rankingiem")
