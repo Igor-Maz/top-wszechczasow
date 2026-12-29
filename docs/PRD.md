@@ -1,6 +1,6 @@
 # PRD: Top Wszech Czasów Dashboard
 
-Wersja 2.4, 29.12.2026. Nazwa strony: „Top Topów Wszech Czasów" (D57). Status: **wersja 1.2 gotowa** (sekcja 3b), **1.3 w budowie** (sekcja 3c). Powody wyborów: [decisions.md](decisions.md), pojęcia: [glossary.md](glossary.md). Rozwija opis z `Top Wszechczasów dashboard.docx`; przy różnicach obowiązuje ten dokument.
+Wersja 2.5, 29.12.2026. Nazwa strony: „Top Topów Wszech Czasów" (D57). Status: **wersja 1.3 gotowa** (sekcja 3c), następna to **1.4 w styczniu** (sekcja 3d). Powody wyborów: [decisions.md](decisions.md), pojęcia: [glossary.md](glossary.md). Rozwija opis z `Top Wszechczasów dashboard.docx`; przy różnicach obowiązuje ten dokument.
 
 ## 1. Cel
 Podczas słuchania Topu Radia 357 za 2026 rok (emisja 1-3.01.2027) słuchacz w kilka sekund sprawdza, jak utwór, wykonawca lub dekada wypadały w pięciu poprzednich edycjach.
@@ -10,7 +10,7 @@ Drugi cel: nauka na realnym projekcie (Python, PostgreSQL, Power BI).
 ## 2. Odbiorcy
 | Odbiorca | Co dostaje | Czego potrzebuje |
 |---|---|---|
-| Autor, główny użytkownik strony | Strona podczas trzech dni topu | Słyszy piosenkę, wpisuje tytuł i od razu widzi miejsca z trzech ostatnich lat |
+| Autor, główny użytkownik strony | Strona podczas trzech dni Topu | Słyszy piosenkę, wpisuje tytuł i od razu widzi miejsca z trzech ostatnich lat |
 | Rodzina i znajomi, nietechniczni, głównie na telefonie | Link do strony | Znaleźć piosenkę bez instrukcji |
 | Autor projektu | Raport Power BI (styczeń) | Analizować dane i rozwijać model |
 
@@ -50,7 +50,7 @@ Strona startowa i przypięty nagłówek zostają jak w 1.0. Na telefonie skala r
 
 **Nawigacja edycji** (strzałki, rok, numer miejsca, „Idź", „W innych latach") jest przypięta i mieści się w jednym rzędzie. Na telefonie zajmuje miejsce tytułu listy, a tytuł przewija się z listą. Zmiana roku w środku listy zostawia nas przy tym samym miejscu.
 
-**Karta utworu na telefonie** otwiera się dopiero po wybraniu piosenki, na cały ekran pod paskiem z wyszukiwarką. „Wróć do listy" wraca w to samo miejsce. Strona startowa na telefonie to sama lista; na komputerze karta stoi obok niej.
+**Karta utworu na telefonie** otwiera się dopiero po wybraniu piosenki, na cały ekran pod paskiem z wyszukiwarką. „Wróć do listy" wraca w to samo miejsce, a po wyszukiwaniu do wybranego utworu. Strona startowa na telefonie to sama lista; na komputerze karta stoi obok niej.
 
 **Karta utworu:** rok, album i wiek jako podpisane wiersze; potem najwyższe miejsca i ranking łączny, a za kreską 2023, 2024 i większy 2025. Lata zawsze rosną od lewej do prawej, tak jak na wykresie i przy strzałkach. Przycisk ▶ przy tytule w artefakcie otwiera wyszukiwanie piosenki w YouTube, zawsze w nowej karcie, a na własnej stronie rozwija odtwarzacz Apple Music z fragmentem. Utwór bez dopasowania w Apple ma YouTube w obu wersjach.
 
@@ -63,8 +63,8 @@ Strona startowa i przypięty nagłówek zostają jak w 1.0. Na telefonie skala r
 | 5. Tekst okna „i" i stopki, 2-3 propozycje | Gotowe, tekst autora |
 | 6. Kraje: źródło, lista do ręcznej kontroli, ranking | Gotowe, 324 wykonawców |
 | 7. Albumy: źródło, poprawa obecnych 360, panel i ranking | Gotowe, 649 utworów, w tym 9 singli |
-| 8. Kod gotowy na edycję za 2026 | W wersji 1.3 |
-| 9. Interaktywny przewodnik | Gotowy, z krokiem o albumach; do sprawdzenia ponownie w 1.3 |
+| 8. Kod gotowy na edycję za 2026 | Tryb na żywo w 1.3, pełny import w 1.4 |
+| 9. Interaktywny przewodnik | Gotowy, z krokiem o albumach; do sprawdzenia ponownie po imporcie edycji za 2026 |
 | 10. Wspólna oś edycji obu radiów | Gotowe |
 | 11. Jasny i ciemny motyw, przełączany jednym przyciskiem | Gotowe |
 | 12. Wersja angielska całej strony i przewodnika | Gotowe |
@@ -97,7 +97,7 @@ Plan: Wikidata, potem iTunes, potem propozycja Claude dla reszty. Autor dostał 
 
 ## 3b. Wersja 1.2 (gotowa 29.12)
 
-Strona bez 6. Topu. Testerzy mają ją pod stałym linkiem, jako `TopTopów_draft_v1.2`.
+Strona bez 6. Topu, tag `v1.2.0`. Stały link testerów pokazuje już wersję 1.3.
 
 | Zmiana | Status |
 |---|---|
@@ -108,7 +108,14 @@ Strona bez 6. Topu. Testerzy mają ją pod stałym linkiem, jako `TopTopów_draf
 
 **Rok 2020:** 1.01.2021 Radio 357 nadało „Top Zerowy", prywatne listy prowadzących bez głosowania (Spider's Web 28.12.2020, Antyweb 29.11.2021). Nie jest edycją w danych.
 
-## 3c. Wersja 1.3 (w budowie, gałąź `wersja-1.3`)
+## 3c. Wersja 1.3 (gotowa 29.12, tag `v1.3.0`)
+
+Dwie wersje tej samej strony. Różnią się tylko przyciskiem ▶, tytułem i opisem karty:
+
+| Wersja | Plik | ▶ |
+|---|---|---|
+| Na własną stronę | `build/index.html` | Odtwarzacz Apple Music: 648 utworów, jeden prowadzi do YouTube |
+| Dla testerów, artefakt `TopTopów_draft_v1.3` | `build/index-artefakt.html` | Wyszukiwanie w YouTube, nowa karta |
 
 | Krok | Status |
 |---|---|
@@ -116,8 +123,25 @@ Strona bez 6. Topu. Testerzy mają ją pod stałym linkiem, jako `TopTopów_draf
 | 2. „Jeszcze nie zabrzmiały", od ostatnich 50 miejsc | Gotowe, szkic obejrzany przez autora |
 | 3. Zapowiedź „6. Top już 1 stycznia 2027" w miejscu przycisku „Na żywo" | Gotowe. Znika 2.01 albo z pierwszymi miejscami 6. Topu; wtedy wraca „Na żywo, 6. Top, już do miejsca X" |
 | 4. Dwie wersje z jednego szablonu: artefakt z ▶ do YouTube i strona z odtwarzaczem Apple | Gotowe; różnią się tylko ▶ i tytułem, pilnuje tego test |
-| 5. Własna strona internetowa | Autor skłania się na 95%, konto i adres przed nami: [decyzja-publikacja.md](decyzja-publikacja.md). Skrypt gotowy, wysyłka niesprawdzona |
-| 6. Po 3.01.2027, 22:00: import edycji za 2026, porównanie z listą na żywo, rankingi, przewodnik | Do zrobienia |
+| 5. Odsłuch: lista Apple Music | Gotowe, przesłuchane przez autora |
+| 6. Wyszukiwarka: strzałki i Enter, wybrany utwór na środku listy, działanie w obrębie rankingu | Gotowe, przyjęte przez autora |
+
+**Własna strona internetowa** to osobny krok po zamknięciu 1.3: zakładamy ją z autorem, zaczynając 29.12 wieczorem ([decyzja-publikacja.md](decyzja-publikacja.md)). Skrypt jest gotowy, a wysyłka niesprawdzona.
+
+### Wyszukiwarka
+- Pomija nawiasy, wielkość liter i polskie znaki. Po podpowiedziach chodzi się strzałkami, a Enter otwiera podświetlony wiersz (bez strzałek pierwszy).
+- Wybrany utwór staje na środku listy. Na telefonie widać to po „Wróć do listy".
+- W Edycjach otwiera się ostatni Top, w którym był.
+- W Rankingach zostaje włączony ranking z filtrami, a wykonawca, kraj lub album się rozwija. Podpowiedzi pokazują miejsce w tym rankingu albo „poza rankingiem"; wtedy otwiera się sama karta. W Dekadach nie ma listy piosenek, więc też otwiera się sama karta.
+
+### Co strona pamięta
+| Co | Gdzie | Jak długo |
+|---|---|---|
+| Motyw, język, pierwsza wizyta, ukryte zaproszenie do przewodnika | `localStorage` przeglądarki, osobno dla każdego adresu | Do wyczyszczenia danych |
+| Widok albo karta utworu | Końcówka adresu, np. `#lacznie-ranking` | Dopóki jest w adresie |
+| Filtry i wybrany rok | Pamięć otwartej karty | Do odświeżenia |
+
+Nic z tego nie trafia na serwer. Odtwarzacz Apple łączy się z Apple dopiero po kliknięciu ▶.
 
 ### 6. Top na żywo
 ```
@@ -129,11 +153,17 @@ wklejona lista       ──┘
 - Strona startowa zostaje na topie za 2025, a przycisk „Na żywo" prowadzi do 2026.
 - Na żywo działają lista edycji, nowości, powroty, skoki, wykres i „W innych latach". Rankingi, Dekady i trzy ostatnie lata na karcie liczą się bez 2026.
 - Utwór spoza bazy ma kartę bez albumu, a rok tylko wtedy, gdy autor go wpisał.
-- Gdy edycja za 2026 trafi do bazy (krok 6), tryb na żywo sam znika.
+- Gdy edycja za 2026 trafi do bazy (wersja 1.4), tryb na żywo sam znika.
 
 **Próba z 28.12 na wątku o 5. Topie:** znalezione wszystkie 310 miejsc, które podało forum: 296 pewnych bez błędu i 14 do sprawdzenia przez autora. Do tego 18 fałszywych wierszy z tabeli skoków, wszystkie oznaczone „PODEJRZANE". Miejsc 311-357 forum rok temu nie podało.
 
-## 3d. Później
+## 3d. Wersja 1.4 (styczeń)
+1. Po 3.01.2027, 22:00: import edycji za 2026 i porównanie z listą na żywo.
+2. Edycja za 2026 w rankingach, na karcie utworu i na stronie startowej.
+3. Nowe utwory: kraj, album i nagranie w Apple Music.
+4. Przewodnik sprawdzony od nowa, bo zmienią się liczby i trasa.
+
+## 3e. Później
 Inne topy Radia 357 (polskie, metalowe, topy zespołów) jako osobne zakładki, bez doliczania do Łącznie.
 
 ## 4. Kolejność dalszego rozwoju
@@ -162,10 +192,6 @@ Inne topy Radia 357 (polskie, metalowe, topy zespołów) jako osobne zakładki, 
 - Nazwę, wykonawcę i rok podaje Radio 357. Dla utworów znanych tylko z Trójki: archiwum LPMN.
 - 182 utwory są wspólne dla obu radiów (171 dopasowanych automatycznie, 11 ręcznie), 178 jest tylko w Trójce.
 - Różne nagrania to różne utwory, np. „Layla" Derek And The Dominos i „Layla (Unplugged)" Erica Claptona.
-- Wyszukiwarka pomija nawiasy, wielkość liter i polskie znaki. Po podpowiedziach chodzi się strzałkami, a Enter otwiera podświetlony wiersz (bez strzałek pierwszy).
-- Utwór wybrany z wyszukiwarki staje na środku listy. Na telefonie widać to po „Wróć do listy".
-  - W Edycjach otwiera się ostatni Top, w którym był.
-  - W Rankingach zostaje włączony ranking z filtrami, a wykonawca, kraj lub album się rozwija. Podpowiedzi pokazują miejsce w tym rankingu albo „poza rankingiem"; wtedy otwiera się sama karta. W Dekadach nie ma listy piosenek, więc też otwiera się sama karta.
 
 ### Punktacja łączna: dwa widoki
 Zasada: to samo miejsce daje tyle samo punktów na każdej liście, niezależnie od jej długości.
@@ -202,7 +228,7 @@ Publiczny JSON strony wyników → import w Pythonie → PostgreSQL → strona, 
 | Identyfikator utworu z radia jako klucz w `dim_songs` | Różne utwory mogą mieć ten sam tytuł, np. „One" U2 i Metalliki | Klucz wykonawca + tytuł: psuje się przy zmianie pisowni |
 | Dekada liczona w bazie | Jedna definicja dla obu wersji raportu | Liczenie osobno w Power BI i na stronie: ryzyko różnic |
 | PBIP zamiast PBIX | Model i miary są tekstem w Gicie | PBIX: jeden plik, ale bez czytelnej historii zmian |
-| Strona jako artefakt; własny hosting do decyzji | Działa na telefonie bez instalacji i logowania | Własna strona: ładny adres i statystyki, ale nowe konto |
+| Artefakt dla testerów i własna strona z jednego szablonu | Artefakt działa od razu, a własna strona ma czytelny adres i odtwarzacz Apple | Tylko artefakt: bez odtwarzacza; tylko strona: testerzy tracą znany link |
 
 ## 7. Kryteria ukończenia
 **Dane**
@@ -212,7 +238,7 @@ Publiczny JSON strony wyników → import w Pythonie → PostgreSQL → strona, 
 - [x] Hasło do bazy nie pojawia się w logach ani w repo.
 
 **Strona**
-- [ ] Link otwiera się na telefonie bez logowania (do sprawdzenia po pierwszej publikacji).
+- [ ] Własna strona otwiera się na telefonie bez logowania, a odtwarzacz Apple gra (do sprawdzenia po pierwszej publikacji).
 - [ ] Osoba nietechniczna znajduje historię wybranej piosenki bez pomocy (do sprawdzenia z kimś z rodziny).
 - [x] Strona ma dopisek o źródle danych i o tym, że jest nieoficjalna.
 
@@ -223,9 +249,10 @@ Publiczny JSON strony wyników → import w Pythonie → PostgreSQL → strona, 
 ## 8. Co dalej
 | Kiedy | Claude | Autor |
 |---|---|---|
-| Do 31.12 | Wersja 1.3: poprawki szkicu | Obejrzenie obu stron na telefonie |
+| 29.12 wieczorem | Projekt na hostingu i próbna wysyłka, po zgodzie autora | Konto, nazwa adresu, logowanie, test na telefonie |
+| Do 31.12 | Poprawki po testach | Dalsze testy obu wersji |
 | 1-3.01 | Pomoc przy skrypcie | Link do wątku na forum, akceptacja list |
-| Po 3.01, 22:00 | Import edycji za 2026 i odświeżenie strony | Sprawdzenie wyników |
+| Po 3.01, 22:00 | Wersja 1.4: import edycji za 2026 i odświeżenie strony | Sprawdzenie wyników |
 | Styczeń | Model i miary Power BI | Układ raportu Power BI |
 
 ### Co autor robi sam w Power BI Desktop
@@ -241,4 +268,5 @@ Publiczny JSON strony wyników → import w Pythonie → PostgreSQL → strona, 
 | Link trafi dalej, niż planowano | Na stronie są tylko publiczne wyniki, bez danych osobowych |
 | Forum nie założy wątku albo zmieni format | Lista wklejona do pliku, dalej to samo |
 | Zepsuta lub stara strona trafi do sieci | Skrypt sprawdza dane, kod strony i zgodność z zatwierdzoną listą przed wysyłką; przy błędzie zostaje poprzednia wersja |
+| Apple zmieni odtwarzacz albo usunie nagranie | ▶ przestaje grać tylko przy tym utworze; w liście wystarczy wyczyścić adres i wraca YouTube |
 | Zmiana psuje dane | Kopia bazy z 27.12 sprawdzona próbnym odtworzeniem |

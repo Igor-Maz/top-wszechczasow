@@ -134,3 +134,10 @@ Pierwsza kontrola strażnika: bez sekretów, 29 z 29 testów, rankingi zgodne z 
 - **Skrót w próbce ukrył inną funkcję.** Próbka Apple sama otwierała utwór i przez to zamykała okno powitalne, a autor uznał to za brak. Wniosek: próbka ma zachowywać się jak gotowa strona, a obie wersje budujemy z jednego szablonu.
 - **Automat dopasował „Purple Rain" do wersji z samym pianinem, a „Killing in the Name" do cover bandu.** Oba wyglądały poprawnie, bo zgadzał się tytuł. Złapało je dopiero porównanie płyt i lat z naszą bazą. Wniosek: dobry wynik „648 z 649" mówi, ile znaleziono, a nie ile się zgadza.
 - **Stare dane miały ukryte założenie.** 135 adresów z wcześniejszego pobierania pochodziło ze sklepu w USA. Zatrzymała je kontrola adresu przy budowie strony.
+## 2026-12-29: wydanie 1.3
+
+- **Skutek uboczny opisany wprost dało się od razu poprawić.** Wyszukiwarka przenosiła z rankingu do Edycji. Claude napisał o tym w podsumowaniu, a autor od razu wskazał, jak ma być. Wniosek: opisywać, co zmiana robi przy okazji, a nie tylko, że działa.
+- **Zmiana w jednym miejscu ruszyła inne.** Link w Dekadach używał tego samego przycisku co podpowiedzi i też zaczął przenosić do Edycji. Testy tego nie złapały, bo nikt tego linku nie sprawdzał. Teraz ma własny test.
+- **Lista z kolumną na uwagi to dobry sposób kontroli.** Autor przesłuchał nagrania i dopisał uwagi w pliku. Do zmiany było jedno z 649.
+- **Statusy w dokumentach znowu się zestarzały.** Plik o publikacji mówił o pracach nad 1.2, a plik o odsłuchu podawał polecenie, którego już nie ma. Znalazło je dopiero czytanie całości przy zamknięciu wersji.
+- **Co powtórzyć:** dwie próbki do wyboru zamiast opisu, konkretne przykłady od autora („Warszawa" na 136., „Hey Joe" na 31. miejscu) użyte wprost jako testy.

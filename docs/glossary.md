@@ -40,3 +40,8 @@
 | **Top Zerowy** | Audycja Radia 357 z 1.01.2021: prywatne listy prowadzących, bez głosowania; nie jest edycją |
 | **Hosting statyczny** | Serwer, który tylko podaje gotowe pliki, bez bazy i logowania; wystarcza dla naszej strony |
 | **Osadzenie (embed)** | Okienko z cudzą stroną wewnątrz naszej, np. odtwarzacz Apple Music; dźwięk podaje jej właściciel |
+| **Draft** | Stały publiczny link dla testerów, artefakt `TopTopów_draft_v1.3`; ma to samo co strona, tylko ▶ prowadzi do YouTube |
+| **Zapowiedź** | Świecący napis „6. Top już 1 stycznia 2027" w miejscu, w którym potem pojawi się „Na żywo" |
+| **localStorage** | Mały schowek w przeglądarce, osobny dla każdego adresu; strona trzyma w nim motyw, język i to, że ktoś już tu był |
+| **Regresja** | Nowa zmiana psuje coś, co wcześniej działało, np. link w Dekadach po zmianie wyszukiwarki |
+| **Pokrycie i trafność** | Ile utworów znaleziono, a ile z nich to właściwe nagrania; to dwie różne liczby |

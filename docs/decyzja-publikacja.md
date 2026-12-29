@@ -1,16 +1,16 @@
-# Do decyzji: własna strona internetowa
+# Własna strona internetowa
 
-Stan na 28.12.2026. **Nic nie jest przesądzone i nic tu nie wstrzymuje prac nad 1.2.** Skrypt wysyłki jest gotowy, ale nieużywany.
+**Decyzja autora z 29.12.2026 (D77):** własna strona powstaje, zaczynamy 29.12 wieczorem. Do wyboru zostają hosting (polecam Cloudflare) i nazwa adresu. Trafi na nią `build/index.html` z wersji 1.3. Skrypt wysyłki jest gotowy, ale jeszcze nieużywany. Ceny i limity z 28.12.2026.
 
 ## W skrócie
-- Na 6. Top wystarczy obecny link do artefaktu: jest publiczny i otwiera się bez logowania.
-- Własna strona ma sens, gdy chcesz ładny adres, statystyki odwiedzin albo wysłać link do Radia 357.
-- Jeśli własna strona, to **Cloudflare Pages**, 0 zł. Hostinger nic tu nie dodaje.
+- Własna strona daje ładny adres, statystyki odwiedzin, odtwarzacz Apple i link, który można wysłać do Radia 357.
+- Artefakt zostaje dla testerów, a w razie kłopotów wystarczy na 6. Top.
+- Polecam **Cloudflare Pages**, 0 zł. Hostinger nic tu nie dodaje.
 
 ## Opcje
 | | Co zyskujesz | Co tracisz | Koszt |
 |---|---|---|---|
-| **0. Zostaje artefakt Claude** | Działa dziś, zero pracy; Claude aktualizuje go w rozmowie | Długi, przypadkowy adres; nie widzę stąd liczby wejść | 0 zł |
+| **0. Tylko artefakt Claude** | Działa dziś, zero pracy; Claude aktualizuje go w rozmowie | Bez odtwarzacza Apple; długi, przypadkowy adres; nie widzę stąd liczby wejść | 0 zł |
 | **1. Cloudflare Pages** (polecam) | Ruch bez limitu, statystyki, wysyłka jednym poleceniem | Nowe konto; nazwy `*.pages.dev` nie da się potem zmienić | 0 zł |
 | **2. GitHub Pages** | Konto i repo już są; 100 GB miesięcznie, czyli ok. 588 tys. wejść | Nie znalazłem wbudowanych statystyk | 0 zł |
 | **3. Netlify** | Prosty start, przeciągasz plik | 300 kredytów miesięcznie, publikacja kosztuje 15. Po ok. 20 publikacjach strona się wyłącza | 0 zł |
@@ -28,6 +28,8 @@ Stan na 28.12.2026. **Nic nie jest przesądzone i nic tu nie wstrzymuje prac nad
 
 ## Statystyki i prywatność
 Cloudflare pisze, że jego statystyki nie używają cookies ani localStorage. Jeden niezależny tekst (ctrl.blog, starszy) twierdził inaczej. Przed włączeniem sprawdzimy to na naszej stronie i dopiszemy zdanie w „O stronie".
+
+Sama strona zapisuje w przeglądarce tylko motyw, język, pierwszą wizytę i ukryte zaproszenie do przewodnika. Zapis jest osobny dla każdego adresu, więc testerzy zobaczą na nowej stronie powitanie jeszcze raz. O tym i o odtwarzaczu Apple też warto dopisać zdanie.
 
 ## Kontakt i e-mail
 **Decyzja z 28.12:** sposób A jest już na stronie jako przycisk „Pokaż dane", który odkrywa nazwisko i adres. Reszta zostaje do wyboru.
@@ -66,7 +68,7 @@ Nazwę wybierasz Ty przy zakładaniu projektu. Jak przy mailu: kto pierwszy, ten
 3. Nie zarabiać na stronie.
 4. Przed szerszym udostępnieniem zapytać Radio 357. To i tak dobry pretekst, żeby pokazać im stronę.
 
-## Co trzeba zrobić, jeśli powiesz „tak"
+## Co trzeba zrobić
 | Krok | Kto |
 |---|---|
 | 1. Konto na cloudflare.com | Ty |
@@ -74,12 +76,11 @@ Nazwę wybierasz Ty przy zakładaniu projektu. Jak przy mailu: kto pierwszy, ten
 | 3. Logowanie: `npx wrangler@4.177.0 login` | Ty |
 | 4. Utworzenie projektu i próbna wysyłka | Claude, po Twojej zgodzie |
 | 5. Statystyki i zdanie o nich na stronie | Razem |
-| 6. Test na telefonie, dopisek z nowym adresem w artefakcie | Ty, potem Claude |
+| 6. Test na telefonie, także odtwarzacza Apple; dopisek z nowym adresem w artefakcie | Ty, potem Claude |
 
-## Pytania do Ciebie, bez pośpiechu
-1. Czy własny adres jest potrzebny przed Topem, czy może poczekać do stycznia?
-2. Która nazwa?
-3. Czy chcesz pokazać stronę Radiu 357?
+## Pytania do Ciebie
+1. Który hosting i która nazwa?
+2. Czy chcesz pokazać stronę Radiu 357?
 
 ## Źródła
 - Cloudflare: [limity](https://developers.cloudflare.com/pages/platform/limits/), [ruch](https://developers.cloudflare.com/pages/functions/pricing/), [stały adres](https://developers.cloudflare.com/pages/platform/known-issues/), [statystyki](https://www.cloudflare.com/web-analytics/)

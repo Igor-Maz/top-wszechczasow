@@ -2,9 +2,7 @@
 
 **Decyzja autora z 29.12.2026 (D68):** odtwarzacz Apple na własnej stronie, link do YouTube w artefakcie. Lista `src/odsluch/apple.csv`: 648 z 649 utworów, wszystkie z polskiego sklepu Apple, przesłuchane przez autora. YouTube zostaje tylko przy „Co się stało z Magdą K." (brak w Apple). „Biała flaga" to wersja koncertowa, bo studyjnej w Apple nie ma. Z 35 odsłuchanych na próbę zagrało 35. Kolumna `uwaga` wskazuje nagrania koncertowe, inne wersje i składanki.
 
-Reszta pliku to badanie, które do niej doprowadziło; próbki są w `archiwum/odsluch/`.
-
-Stan na 29.12.2026. Pomysł na próbę, w osobnej gałęzi `proba-odsluch`. Link do YouTube jest już w 1.2 i 1.3, w gałęzi zostaje sam odtwarzacz Apple. Od 29.12 są dwie próbki do obejrzenia, niżej.
+**Reszta pliku to zapis badania sprzed decyzji.** Opisana próbka na 18 utworach leży w `archiwum/odsluch/` i nie da się jej już zbudować.
 
 ## W skrócie
 - Krótki fragment przy piosence da się zrobić legalnie i za darmo: **oficjalnym odtwarzaczem Apple Music**. Gra bez logowania.
@@ -14,10 +12,8 @@ Stan na 29.12.2026. Pomysł na próbę, w osobnej gałęzi `proba-odsluch`. Link
 ## Próbki
 | | Gdzie | Co robi ▶ |
 |---|---|---|
-| YouTube | **Przyjęte 29.12** (D66): draft 1.2 i szkic 1.3 | Nowa karta z wyszukiwaniem, przy każdym utworze |
-| Apple | `build/odsluch-apple.html`, tylko na komputerze autora | Rozwija odtwarzacz pod tytułem, przy 18 utworach z listy na dole ekranu; reszta otwiera YouTube |
-
-Próbkę Apple buduje `python -m src.odsluch.proba`. Zwykła strona ma tylko ▶ do YouTube.
+| YouTube | **Przyjęte 29.12** (D66), dziś w artefakcie | Nowa karta z wyszukiwaniem, przy każdym utworze |
+| Apple | **Przyjęte 29.12** (D68), dziś w wersji na stronę | W próbce: rozwija odtwarzacz pod tytułem, przy 18 utworach z listy na dole ekranu; reszta otwiera YouTube |
 
 ## Skąd ma to Radio 357
 Z własnego serwera. W publicznych wynikach każdy z 1785 wpisów ma adres pliku mp3 w ich magazynie na Amazonie. Technicznie dałoby się podpiąć, ale to ich pliki i ich rachunek za ruch, a zgody na użycie u nas nie mamy. Można o nią zapytać, najlepiej przy okazji pokazywania strony radiu.
