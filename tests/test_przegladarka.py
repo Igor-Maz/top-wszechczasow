@@ -168,3 +168,26 @@ def test_logo_miesci_sie_obok_przyciskow(strona):
         strona.set_viewport_size({"width": szer, "height": 740})
         logo, obok = strona.locator("#home").bounding_box(), strona.locator(".ops" if strona.telefon else "#q").bounding_box()
         assert logo["x"] + logo["width"] + 8 <= obok["x"], szer
+def test_pierwsze_wejscie_zacheca_do_przewodnika(strona):
+    przycisk = strona.locator("#tur-i")
+    assert "zacheta" in przycisk.get_attribute("class")
+    expect(przycisk).to_be_focused()  # żeby ramka fokusu na „Zamknij" nie odciągała uwagi
+    assert "rgb(198, 255, 26)" in kolor(strona, "#tur-i", "boxShadow")
+    zamknij_powitanie(strona)
+    strona.locator("#info").click()
+    assert "zacheta" not in przycisk.get_attribute("class")
+    przycisk.click()
+    expect(strona.locator("#tur")).to_be_visible()
+
+
+def test_posluchaj_otwiera_youtube_obok(strona):
+    zamknij_powitanie(strona)
+    strona.locator("#q").fill("hey jude")
+    strona.locator("#res [data-pick]").first.click()
+    link = strona.locator("#song .play")
+    assert link.get_attribute("href") == "https://www.youtube.com/results?search_query=The%20Beatles%20Hey%20Jude"
+    assert strona.locator("#song .play svg").bounding_box()["width"] == 20
+    assert strona.locator("#song svg[data-id] [data-dot]").count() > 0
+    with strona.context.expect_page():
+        link.click()
+    expect(strona.locator("#song h2")).to_contain_text("Hey Jude")
