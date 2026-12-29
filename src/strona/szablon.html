@@ -100,7 +100,10 @@ li{scroll-margin-top:250px}li.hit{outline:2px solid var(--a);border-radius:10px}
 #pop{margin:max(12px,5vh) auto auto;width:min(520px,calc(100vw - 24px));max-height:min(680px,calc(95dvh - 24px));padding:0;border:0;border-radius:18px;background:var(--pan);color:var(--ink);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
 #pop::backdrop{background:#000b}#pop .yr{font-size:28px}#pop .none{padding:12px 20px;border-bottom:1px solid var(--line);margin:0;display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:center}#pop .step{display:flex;gap:8px;width:100%}#pop .step .btn{flex:1}#pop header:has(.step){flex-wrap:wrap}#pop header:has(.step)>div:first-child{flex:1}#pop header .say{width:100%}
 #pop header{position:sticky;top:0;z-index:1;background:var(--pan);display:flex;justify-content:space-between;gap:12px;align-items:start;padding:20px 16px 10px 20px}
-#pop h2{font-size:36px}#pop-x{flex:none}#pop p{margin:4px 0 0;color:var(--soft)}#pop .li{padding-inline:20px;grid-template-columns:54px minmax(0,1fr)}#pop #more-pop{margin:14px 20px 20px}
+#pop h2{font-size:36px}
+/* Przy pierwszym wejściu ta sama limonkowa obwoluta co w przewodniku; fale mniejsze, bo okno je przycina */
+.zacheta{--klik:#c6ff1a;position:relative;margin:14px 0 16px;box-shadow:0 0 0 4px var(--klik),0 0 0 6px #161416,0 0 22px 6px #c6ff1a80}.zacheta:focus-visible{outline:none}.zacheta::before,.zacheta::after{content:"";position:absolute;inset:-4px;border:3px solid var(--klik);border-radius:inherit;opacity:0;pointer-events:none}@media(prefers-reduced-motion:no-preference){.zacheta::before,.zacheta::after{animation:zacheta 1.8s ease-out infinite}.zacheta::after{animation-delay:.9s}@keyframes zacheta{0%{inset:-4px;opacity:1}100%{inset:-17px;opacity:0}}}
+#pop-x{flex:none}#pop p{margin:4px 0 0;color:var(--soft)}#pop .li{padding-inline:20px;grid-template-columns:54px minmax(0,1fr)}#pop #more-pop{margin:14px 20px 20px}
 .bars{position:relative;cursor:pointer;display:flex;align-items:end;gap:2px;height:84px;border-bottom:1px solid var(--soft);margin-top:8px}
 .bars i{flex:1;background:var(--a);border-radius:3px 3px 0 0;min-height:0}.bars i:hover{opacity:.7}
 .bars .on{background:var(--ink)}.bars span{position:absolute;top:calc(100% + 3px);z-index:1;background:var(--ink);color:var(--bg);border-radius:6px;padding:2px 8px;font-size:14px;font-weight:700;white-space:nowrap}
@@ -230,11 +233,11 @@ const fig=(n,l,c,go)=>{const k=n?'button':'div';return `<${k} class="f" ${n?go:'
 /* Najwyższe miejsce w jednym radiu i kiedy */
 function naj(x,ys,gdzie,c){const w=ys.filter(y=>x.m[y]),b=Math.min(...w.map(y=>x.m[y])),k=w.filter(y=>x.m[y]===b);
  return fig(w.length?b:0,`${T('najwyżej','best')}<br>${gdzie}${w.length?'<br>'+(k.length>2?k.length+T(' razy',' times'):k.join(', ')):''}`,c,`data-go="${k.at(-1)}" title="${T('Pokaż w Topie za','Show in the chart for')} ${k.at(-1)}"`)}
-/* Próba odsłuchu. yt: wyszukiwanie w nowej karcie; apple: oficjalny odtwarzacz, ładowany dopiero po kliknięciu.
-   Bez danych przycisku nie ma */
+/* Odsłuch: wyszukiwanie w YouTube, zawsze w nowej karcie, żeby strona została otwarta.
+   Próba: utwór z listy Apple dostaje oficjalny odtwarzacz, ładowany dopiero po kliknięciu */
 const OG=JSON.parse($('odsluch').textContent),TRI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>';
-const graj=x=>{if(!OG)return'';if(OG.yt){const l=T('Szukaj w YouTube, nowa karta','Search on YouTube, new tab');return ` <a class="play" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=${encodeURIComponent(x.a+' '+x.t)}" aria-label="${l}" title="${l}">${TRI}</a>`}
- const l=T('Posłuchaj fragmentu','Listen to a preview');return OG.apple[x.id]?` <button class="play" data-play="${x.id}" aria-expanded="false" aria-label="${l}" title="${l}">${TRI}</button>`:''};
+const graj=x=>{if(OG?.apple[x.id]){const l=T('Posłuchaj fragmentu','Listen to a preview');return ` <button class="play" data-play="${x.id}" aria-expanded="false" aria-label="${l}" title="${l}">${TRI}</button>`}
+ const l=T('Szukaj w YouTube, nowa karta','Search on YouTube, new tab');return ` <a class="play" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=${encodeURIComponent(x.a+' '+x.t)}" aria-label="${l}" title="${l}">${TRI}</a>`};
 const cisza=()=>{$('gra')?.remove();$('song').querySelector('[data-play]')?.setAttribute('aria-expanded','false')};
 function card(x){
  const nr=YR.filter(y=>x.m[y]).length,nt=YT.filter(y=>x.m[y]).length,wz=ZY&&x.m[ZY.rok],ys=Object.keys(x.m),best=Math.min(...Object.values(x.m)),top=ys.filter(y=>x.m[y]===best);
@@ -398,7 +401,7 @@ function poKlaw(f){if(document.activeElement!==$('jump')||!matchMedia('(pointer:
 
 function skocz(){const y=s.ed[s.st],n=numer(y>2020?357:y===1983?85:100);if(n)poKlaw(()=>doMiejsca(n))}
 function doMiejsca(n){const y=s.ed[s.st],x=S.find(x=>x.m[y]===n);document.querySelector('.hit')?.classList.remove('hit');if(!x){s.nr=$('jump').value='';$('jump').placeholder=T('Brak','None');return}$('s'+x.id).classList.add('hit');center(x.id)}
-function info(){const P=$('pop');$('res').hidden=true;P.innerHTML=`<header><h2 id="pop-h">${T('O stronie','About')}</h2><button class="btn" id="pop-x">${T('Zamknij','Close')}</button></header><div class="leg"><button class="btn" id="tur-i">${T('Pokaż mi, jak to działa','Show me how it works')}</button>${$('legenda').innerHTML}</div>`;P.showModal();P.scrollTop=0}
+function info(zacheta){const P=$('pop');$('res').hidden=true;P.innerHTML=`<header><h2 id="pop-h">${T('O stronie','About')}</h2><button class="btn" id="pop-x">${T('Zamknij','Close')}</button></header><div class="leg"><button class="btn${zacheta===true?' zacheta" autofocus id="tur-i':'" id="tur-i'}">${T('Pokaż mi, jak to działa','Show me how it works')}</button>${$('legenda').innerHTML}</div>`;P.showModal();P.scrollTop=0}
 $('pop').addEventListener('click',e=>{if(e.target===$('pop'))$('pop').close()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(!b)return;if($('gra'))return cisza();
  const d=document.createElement('div'),f=document.createElement('iframe');d.id='gra';f.title=T('Odtwarzacz Apple Music','Apple Music player');f.allow='autoplay *; encrypted-media *';
@@ -491,7 +494,7 @@ if(AG&&AB&&!pamiec())$('zapr').hidden=false;
 stale();
 const start=d=>{s={...s0,ed:{...s0.ed},last:{...s0.last},...d};if(by.has(s.song)){show();hero(s.song);karta(s.karta)}else pusta();if(s.q){$('q').value=s.q}route();
  /* Pierwsze wejście w tej przeglądarce: pokazujemy „O stronie" raz */
- let znam=d?.st;try{znam=znam||localStorage.getItem('twc-witaj')}catch{}if(!znam){zapis('twc-witaj','1');info()}};
+ let znam=d?.st;try{znam=znam||localStorage.getItem('twc-witaj')}catch{}if(!znam){zapis('twc-witaj','1');info(true)}};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>s);hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script></body></html>

@@ -130,3 +130,4 @@ Pierwsza kontrola strażnika: bez sekretów, 29 z 29 testów, rankingi zgodne z 
 
 - **Mała ikona zawiesiła stronę.** Kod szukał wykresu jako „pierwszego obrazka na karcie" i trafił na nowy ▶. Wniosek: elementu szukamy po jego własnym oznaczeniu, a nie po kolejności.
 - **Próba na prawdziwym odtwarzaczu znalazła to, czego nie było w dokumentacji:** potrzebne są dwa kliknięcia, a fragment trwa 90 sekund, nie 30.
+- **Próbka bez podpowiedzi wygląda jak zepsuta.** Autor otworzył utwór spoza 18 i nie zobaczył przycisku. Wniosek: próbka od razu pokazuje to, co ma być ocenione.

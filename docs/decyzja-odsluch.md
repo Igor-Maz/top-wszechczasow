@@ -1,6 +1,6 @@
 # Do decyzji: odsłuch piosenek
 
-Stan na 29.12.2026. Pomysł na próbę, w osobnej gałęzi `proba-odsluch`. Draft 1.2 i szkic 1.3 zostają bez zmian. Od 29.12 są dwie próbki do obejrzenia, niżej.
+Stan na 29.12.2026. Pomysł na próbę, w osobnej gałęzi `proba-odsluch`. Link do YouTube jest już w 1.2 i 1.3, w gałęzi zostaje sam odtwarzacz Apple. Od 29.12 są dwie próbki do obejrzenia, niżej.
 
 ## W skrócie
 - Krótki fragment przy piosence da się zrobić legalnie i za darmo: **oficjalnym odtwarzaczem Apple Music**. Gra bez logowania.
@@ -10,10 +10,10 @@ Stan na 29.12.2026. Pomysł na próbę, w osobnej gałęzi `proba-odsluch`. Draf
 ## Próbki
 | | Gdzie | Co robi ▶ |
 |---|---|---|
-| YouTube | Prywatny szkic: https://claude.ai/artifact/BPwxnwGFbkwPyBTGFfA2sW | Nowa karta z wyszukiwaniem, przy każdym utworze |
-| Apple | `build/odsluch-apple.html`, tylko na komputerze autora | Rozwija odtwarzacz pod tytułem, przy 18 utworach z listy na dole ekranu |
+| YouTube | **Przyjęte 29.12** (D66): draft 1.2 i szkic 1.3 | Nowa karta z wyszukiwaniem, przy każdym utworze |
+| Apple | `build/odsluch-apple.html`, tylko na komputerze autora | Rozwija odtwarzacz pod tytułem, przy 18 utworach z listy na dole ekranu; reszta otwiera YouTube |
 
-Obie buduje `python -m src.odsluch.proba`. Zwykła strona nie ma ▶, dopóki budowa nie dostanie danych odsłuchu.
+Próbkę Apple buduje `python -m src.odsluch.proba`. Zwykła strona ma tylko ▶ do YouTube.
 
 ## Skąd ma to Radio 357
 Z własnego serwera. W publicznych wynikach każdy z 1785 wpisów ma adres pliku mp3 w ich magazynie na Amazonie. Technicznie dałoby się podpiąć, ale to ich pliki i ich rachunek za ruch, a zgody na użycie u nas nie mamy. Można o nią zapytać, najlepiej przy okazji pokazywania strony radiu.
@@ -36,7 +36,7 @@ Z własnego serwera. W publicznych wynikach każdy z 1785 wpisów ma adres pliku
 Przycisk tylko na karcie, nie przy każdej z 357 pozycji: na telefonie wiersz listy jest już pełny.
 
 ## Co sprawdzone, a co nie
-- **Sprawdzone 29.12:** odtwarzacz Apple z „Uptown Girl" na lokalnej stronie, szerokość 360 px, bez logowania: gra. Potem w próbce wszystkie 18 utworów, każdy z fragmentem 90 s. Edge nie pokazał żadnych cookies po tej próbie, ale to jedna przeglądarka i jeden dzień. Próbka 18 losowych utworów, 11 z Radia 357 i 7 tylko z Trójki.
+- **Sprawdzone 29.12:** odtwarzacz Apple z „Uptown Girl" na lokalnej stronie, szerokość 360 px, bez logowania: gra. Potem w próbce wszystkie 18 utworów, każdy z fragmentem 90 s. Edge nie pokazał żadnych cookies po tej próbie, ale to jedna przeglądarka i jeden dzień. W Brave zagrały 3 z 3 sprawdzonych. Próbka 18 losowych utworów, 11 z Radia 357 i 7 tylko z Trójki.
 - **Dwa kliknięcia:** nasz ▶ tylko otwiera odtwarzacz, a muzykę włącza dopiero „Odtwarzaj” w środku.
 - **Dopasowanie wymaga kontroli:** 2 z 18 trafień to wersje koncertowe. U2 „Sunday Bloody Sunday" zamieniona na studyjną, TSA „51" zostaje, bo w bazie też jest z płyty „Live". Przy pełnym dopasowaniu trzeba takie wyłapać i dać autorowi listę do kontroli. Apple pozwala na ok. 20 zapytań na minutę, więc całość to ok. 35 minut pracy skryptu.
 - **Niesprawdzone:** prawdziwy telefon, iPhone, warunki samego odtwarzacza Apple i Spotify oraz cookies w innych przeglądarkach.

@@ -69,3 +69,5 @@ Dziennik ważnych decyzji: co wybraliśmy, dlaczego i co odpadło. Szczegółowe
 | D63 | 2026-12-29 | „Top" piszemy na stronie wielką literą w każdej odmianie; po angielsku zostaje „chart" i „the top hundred" | To nazwa własna; test pilnuje pisowni | Wielka litera tylko w pełnej nazwie |
 | D64 | 2026-12-29 | Logo: duże „Top Topów" i mniejsze „Wszech Czasów" kursywą | Mocniejsza nazwa własna; kursywa jest już przy wykonawcach i mieści się na telefonie | Nawias: szerszy i cięższy |
 | D65 | 2026-12-29 | Odsłuch badamy w osobnej gałęzi `proba-odsluch`, bez numeru wersji; numer dostanie dopiero, gdy autor go przyjmie | Nie wiadomo, czy wejdzie, a 1.2 i 1.3 mają zostać stabilne | Wersja 1.4 z góry |
+| D66 | 2026-12-29 | ▶ na karcie utworu prowadzi do wyszukiwania w YouTube, w nowej karcie | Prośba testerki; działa od razu dla wszystkich utworów, także w artefakcie, i nie trzymamy u siebie muzyki | Filmy wybrane na stałe: 649 do sprawdzenia; odtwarzacz Apple: nie działa w artefakcie |
+| D67 | 2026-12-29 | Limonkowa obwoluta na „Pokaż mi, jak to działa" tylko przy pierwszym wejściu | Zachęca do przewodnika, a potem nie przeszkadza | Obwoluta zawsze |
