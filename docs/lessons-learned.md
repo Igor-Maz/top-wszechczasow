@@ -121,3 +121,8 @@ Pierwsza kontrola strażnika: bez sekretów, 29 z 29 testów, rankingi zgodne z 
 - **Strażnik obszedł kontrolę drogą, którą opisało README.** Ręczna poprawka w `zatwierdzone.csv` nie była sprawdzana. Wniosek: kontrola ma obejmować cały wynik, a nie tylko nowe wiersze.
 - **Na forum piszą też inni.** Czyjaś lista ulubionych wyglądała jak pewne miejsca. Teraz pewne są tylko wiersze w formacie wątku.
 - **Zgoda na plan nie znaczy „zbuduj wszystko naraz".** Po akceptacji Claude zrobił cztery kroki jednym ciągiem i autor stracił wątek. „Zastanówmy się nad publikacją" potraktował jak decyzję. Wniosek: podsumowanie własnymi słowami autora przed budową, jeden etap, coś do obejrzenia, stop.
+## 2026-12-29: wydanie 1.2
+
+- **Jedna gałąź na dwie wersje to za mało.** Poprawki testerów i tryb na żywo powstały razem, więc przed wydaniem trzeba je było rozdzielać. Wniosek: rzecz, która może poczekać, od początku dostaje własną gałąź.
+- **Pisownię najlepiej widzi autor, a pilnuje test.** Autor wskazał kilka miejsc z „top" małą literą, przeszukanie znalazło ponad 40.
+- **Próba z celowymi błędami zadziałała.** Dziesięć wierszy i dwa błędy wystarczyły, żeby sprawdzić Excela, skrypt i kolejność kroków.

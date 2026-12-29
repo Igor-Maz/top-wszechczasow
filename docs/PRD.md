@@ -1,6 +1,6 @@
 # PRD: Top Wszech Czasów Dashboard
 
-Wersja 2.3, 28.12.2026. Nazwa strony: „Top Topów Wszech Czasów" (D57). Status: **wersja 1.2 w budowie** (sekcja 3b), 1.1 gotowa i przyjęta przez autora. Powody wyborów: [decisions.md](decisions.md), pojęcia: [glossary.md](glossary.md). Rozwija opis z `Top Wszechczasów dashboard.docx`; przy różnicach obowiązuje ten dokument.
+Wersja 2.4, 29.12.2026. Nazwa strony: „Top Topów Wszech Czasów" (D57). Status: **wersja 1.2 gotowa** (sekcja 3b), **1.3 w budowie** (sekcja 3c). Powody wyborów: [decisions.md](decisions.md), pojęcia: [glossary.md](glossary.md). Rozwija opis z `Top Wszechczasów dashboard.docx`; przy różnicach obowiązuje ten dokument.
 
 ## 1. Cel
 Podczas słuchania Topu Radia 357 za 2026 rok (emisja 1-3.01.2027) słuchacz w kilka sekund sprawdza, jak utwór, wykonawca lub dekada wypadały w pięciu poprzednich edycjach.
@@ -63,7 +63,7 @@ Strona startowa i przypięty nagłówek zostają jak w 1.0. Na telefonie skala r
 | 5. Tekst okna „i" i stopki, 2-3 propozycje | Gotowe, tekst autora |
 | 6. Kraje: źródło, lista do ręcznej kontroli, ranking | Gotowe, 324 wykonawców |
 | 7. Albumy: źródło, poprawa obecnych 360, panel i ranking | Gotowe, 649 utworów, w tym 9 singli |
-| 8. Kod gotowy na edycję za 2026 | Przeniesione do 1.3 (D41) |
+| 8. Kod gotowy na edycję za 2026 | W wersji 1.3 |
 | 9. Interaktywny przewodnik | Gotowy, z krokiem o albumach; do sprawdzenia ponownie w 1.3 |
 | 10. Wspólna oś edycji obu radiów | Gotowe |
 | 11. Jasny i ciemny motyw, przełączany jednym przyciskiem | Gotowe |
@@ -95,17 +95,27 @@ Trasa: Again w topie za 2025 → kropka 2019 na wykresie → rok wcześniej → 
 
 Plan: Wikidata, potem iTunes, potem propozycja Claude dla reszty. Autor dostał plik z 94 wątpliwymi pozycjami i zmienił 4 (U8, „Jolka, Jolka pamiętasz", „Take My Breath Away", „GoldenEye"). Wynik leży w `db/korekty/*.csv` i jest źródłem prawdy; import Trójki go nie nadpisuje. 136 albumów pochodzi tylko z archiwum LPMN, bez drugiego źródła.
 
-## 3b. Wersja 1.2 (w budowie, termin: przed 1.01.2027)
+## 3b. Wersja 1.2 (gotowa 29.12)
+
+Strona bez 6. Topu. Testerzy mają ją pod stałym linkiem, jako `TopTopów_draft_v1.2`.
+
+| Zmiana | Status |
+|---|---|
+| Rok 2020 w oknie „O stronie", kolory zmian miejsc, czerwony 1983, podgląd linku | Gotowe, przyjęte przez autora |
+| Nazwa „Top Topów Wszech Czasów", lata na wykresie jako dwie cyfry, przycisk „Pokaż dane" | Gotowe, przyjęte przez autora |
+| Słowo „Top" wielką literą w całej stronie | Gotowe |
+| Stały test klikania w przeglądarce | Gotowy |
+
+**Rok 2020:** 1.01.2021 Radio 357 nadało „Top Zerowy", prywatne listy prowadzących bez głosowania (Spider's Web 28.12.2020, Antyweb 29.11.2021). Nie jest edycją w danych.
+
+## 3c. Wersja 1.3 (w budowie, gałąź `wersja-1.3`)
 
 | Krok | Status |
 |---|---|
-| 1. Poprawki testerów: rok 2020 w oknie „O stronie", kolory zmian miejsc, czerwony 1983, podgląd linku | Gotowe |
-| 2. Stały test klikania w przeglądarce | Gotowe |
+| 1. 6. Top na żywo, każda lista zatwierdzana przez autora | Gotowe; autor przeszedł próbę w Excelu, 10 z 10 miejsc |
+| 2. „Jeszcze nie zabrzmiały", od ostatnich 50 miejsc | Gotowe, szkic obejrzany przez autora |
 | 3. Własna strona internetowa | Do decyzji autora: [decyzja-publikacja.md](decyzja-publikacja.md). Skrypt gotowy, wysyłka niesprawdzona |
-| 4. 6. Top na żywo, każda lista zatwierdzana przez autora | Gotowe, próba na wątku o 5. Topie |
-| 5. „Jeszcze nie zabrzmiały", przydatne od ostatnich 50 miejsc | Gotowe |
-
-Kroki 1-2 są od 28.12 na stronie 1.1. **Wersję zamyka przyjęcie szkicu 1.2 przez autora**, krok 3 jej nie wstrzymuje.
+| 4. Po 3.01.2027, 22:00: import edycji za 2026, porównanie z listą na żywo, rankingi, przewodnik | Do zrobienia |
 
 ### 6. Top na żywo
 ```
@@ -117,16 +127,12 @@ wklejona lista       ──┘
 - Strona startowa zostaje na topie za 2025, a przycisk „Na żywo" prowadzi do 2026.
 - Na żywo działają lista edycji, nowości, powroty, skoki, wykres i „W innych latach". Rankingi, Dekady i trzy ostatnie lata na karcie liczą się bez 2026.
 - Utwór spoza bazy ma kartę bez albumu, a rok tylko wtedy, gdy autor go wpisał.
-- Gdy edycja za 2026 trafi do bazy (1.3), tryb na żywo sam znika.
+- Gdy edycja za 2026 trafi do bazy (krok 4), tryb na żywo sam znika.
 
 **Próba z 28.12 na wątku o 5. Topie:** znalezione wszystkie 310 miejsc, które podało forum: 296 pewnych bez błędu i 14 do sprawdzenia przez autora. Do tego 18 fałszywych wierszy z tabeli skoków, wszystkie oznaczone „PODEJRZANE". Miejsc 311-357 forum rok temu nie podało.
 
-**Rok 2020:** 1.01.2021 Radio 357 nadało „Top Zerowy", prywatne listy prowadzących bez głosowania (Spider's Web 28.12.2020, Antyweb 29.11.2021). Nie jest edycją w danych.
-
-## 3c. Następne wersje
-| Wersja | Kiedy | Co zawiera |
-|---|---|---|
-| 1.3 | Po 3.01.2027, 22:00 | Edycja za 2026: import i porównanie z listą na żywo, strona, przewodnik. Ewentualnie inne topy Radia 357 (polskie, metalowe, topy zespołów) jako osobne zakładki, bez doliczania do Łącznie |
+## 3d. Później
+Inne topy Radia 357 (polskie, metalowe, topy zespołów) jako osobne zakładki, bez doliczania do Łącznie.
 
 ## 4. Kolejność dalszego rozwoju
 1. **Trójka, 27 edycji (1983, 1994-2019):** gotowe w wersji 1.0.
@@ -212,7 +218,7 @@ Publiczny JSON strony wyników → import w Pythonie → PostgreSQL → strona, 
 ## 8. Co dalej
 | Kiedy | Claude | Autor |
 |---|---|---|
-| Do 31.12 | Wersja 1.2: poprawki i tryb na żywo | Obejrzenie 1.1 i szkicu 1.2 na telefonie |
+| Do 31.12 | Wersja 1.3: poprawki szkicu | Obejrzenie obu stron na telefonie |
 | 1-3.01 | Pomoc przy skrypcie | Link do wątku na forum, akceptacja list |
 | Po 3.01, 22:00 | Import edycji za 2026 i odświeżenie strony | Sprawdzenie wyników |
 | Styczeń | Model i miary Power BI | Układ raportu Power BI |

@@ -22,8 +22,8 @@ Na końcu odpowiedzi napisz jednym zdaniem, które dokumenty się zmieniły.
 - Budowa strony: `python -m src.strona.buduj` (szablon `src/strona/szablon.html`, wynik `build/index.html`)
 - Publikacja: `python -m src.strona.publikuj` (Cloudflare), zapas `--zapas` (GitHub Pages). Wstrzymana do decyzji autora (`docs/decyzja-publikacja.md`)
 - 6. Top na żywo: `python -m src.top6.sprawdz`, potem `python -m src.top6.zatwierdz`. Listę zatwierdza autor, nie Claude
-- Strona 1.1, publiczna, mają ją testerzy; zmiana tylko po zgodzie autora: https://claude.ai/artifact/4iA7XF3PfB16vHEkPJ7wgu
-- Szkic 1.2, prywatny: https://claude.ai/artifact/VmpRt6Tw1VwE6XcM4UXKtc
+- Draft dla testerów, publiczny, stały link, teraz 1.2; zmiana tylko po zgodzie autora: https://claude.ai/artifact/4iA7XF3PfB16vHEkPJ7wgu
+- Szkic 1.3 z 6. Topem, prywatny, gałąź `wersja-1.3`: https://claude.ai/artifact/VmpRt6Tw1VwE6XcM4UXKtc
 - Strony 1.0 nie zmieniaj, służy do porównania: https://claude.ai/artifact/6bszqKu5UsFhBk8zNaA8g1 (kopia: `archiwum/strona-1.0.html`)
 
 ## Granice

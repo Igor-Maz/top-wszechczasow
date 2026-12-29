@@ -231,7 +231,7 @@ def test_podpisy_lat_na_zywo(na_zywo):
 
 
 def sprawdz_podpisy_lat(page, ostatni):
-    """Zaczynają się od 83 i 94, kończą na ostatnim topie i nie nachodzą na siebie."""
+    """Zaczynają się od 83 i 94, kończą na ostatnim Topie i nie nachodzą na siebie."""
     zamknij_powitanie(page)
     page.locator("#q").fill("brothers in arms")
     page.locator("#res [data-pick]").first.click()

@@ -48,6 +48,6 @@ Błąd na stronie: popraw wiersz w `data/top6/zatwierdzone.csv` i uruchom `zatwi
 - [x] Import Trójki: 27 edycji, 182 utwory wspólne z 357, 178 nowych
 - [x] Strona, wersja 1.0 (27.12.2026): Radio 357, Trójka i Łącznie
 - [x] Strona, wersja 1.1 (28.12.2026, tag `v1.1.0`): trzy poziomy zakładek, nowości, powroty, skoki, „co było na tym miejscu", wiek utworu, przewodnik, rankingi krajów i albumów, wspólna oś edycji obu radiów, jasny i ciemny motyw, wersja angielska, okno „O stronie"
-- [ ] Strona, wersja 1.2 (przed 1.01.2027): poprawki, tryb na żywo i test klikania gotowe; czeka na przyjęcie szkicu przez autora
-- [ ] Strona, wersja 1.3 (styczeń): edycja za 2026, ewentualnie inne topy Radia 357
+- [x] Strona, wersja 1.2 (29.12.2026, tag `v1.2.0`): nowa nazwa, kolory zmian miejsc, rok 2020, czytelna oś lat, test klikania
+- [ ] Strona, wersja 1.3: 6. Top na żywo (gotowy do użycia 1-3.01.2027), potem import edycji za 2026
 - [ ] Power BI (styczeń)
