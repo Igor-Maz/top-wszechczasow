@@ -53,3 +53,6 @@ data/top6_proba/
 
 #Zbudowana strona (src/strona)
 build/
+
+# Pliki robocze programu Cloudflare
+.wrangler/

@@ -45,3 +45,5 @@
 | **localStorage** | Mały schowek w przeglądarce, osobny dla każdego adresu; strona trzyma w nim motyw, język i to, że ktoś już tu był |
 | **Regresja** | Nowa zmiana psuje coś, co wcześniej działało, np. link w Dekadach po zmianie wyszukiwarki |
 | **Pokrycie i trafność** | Ile utworów znaleziono, a ile z nich to właściwe nagrania; to dwie różne liczby |
+| **Pamięć podręczna (cache)** | Kopie strony trzymane bliżej czytelnika, żeby szybciej się otwierała; Cloudflare Pages wymienia je przy każdej publikacji |
+| **Błąd 522** | Cloudflare nie dostał na czas odpowiedzi od serwera strony; u nas pojawiał się przez pierwszą minutę po założeniu projektu |

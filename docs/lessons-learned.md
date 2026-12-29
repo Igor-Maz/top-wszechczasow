@@ -142,3 +142,8 @@ Pierwsza kontrola strażnika: bez sekretów, 29 z 29 testów, rankingi zgodne z 
 - **Statusy w dokumentach znowu się zestarzały.** Plik o publikacji mówił o pracach nad 1.2, a plik o odsłuchu podawał polecenie, którego już nie ma. Znalazło je dopiero czytanie całości przy zamknięciu wersji.
 - **Co powtórzyć:** dwie próbki do wyboru zamiast opisu, konkretne przykłady od autora („Warszawa" na 136., „Hey Joe" na 31. miejscu) użyte wprost jako testy.
 - **Strażnik kliknął „wstecz" w przeglądarce, a testy klikały tylko nasze przyciski.** Na telefonie to odruch, a lista gubiła wtedy miejsce. Kontrola przed wysyłką przepuszczała też stronę z błędem w kodzie. Oba przypadki mają teraz testy.
+## 2026-12-29: publikacja strony
+
+- **Świeża strona przez pierwszą minutę potrafi nie działać.** Po pierwszej wysyłce część wejść dostawała błąd 522, potem 60 z 60 było poprawnych. Wniosek: link wysyłać innym dopiero po kilku minutach i po sprawdzeniu serii wejść, a nie jednego.
+- **Test szukał przycisku „Odtwarzaj", a Apple pokazał „Play".** Wyglądało to na zepsuty odtwarzacz. Wniosek: cudze okienka mogą mówić innym językiem niż nasza strona.
+- **Narzędzie zmieniło domyślną drogę.** Wrangler zakłada teraz nowe strony w Workers, choć polecenie dotyczyło Pages. Pomogło przeczytanie całego komunikatu.

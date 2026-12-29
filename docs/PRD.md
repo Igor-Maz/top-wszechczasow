@@ -126,7 +126,7 @@ Dwie wersje tej samej strony. Różnią się tylko przyciskiem ▶, tytułem i o
 | 5. Odsłuch: lista Apple Music | Gotowe, przesłuchane przez autora 29.12 |
 | 6. Wyszukiwarka: strzałki i Enter, wybrany utwór na środku listy, działanie w obrębie rankingu | Gotowe, przyjęte przez autora |
 
-**Własna strona internetowa** to osobny krok po zamknięciu 1.3: zakładamy ją z autorem, zaczynając 29.12 wieczorem ([decyzja-publikacja.md](decyzja-publikacja.md)). Skrypt jest gotowy, a wysyłka niesprawdzona.
+**Własna strona internetowa** działa od 29.12 pod adresem https://toptopow.pages.dev (Cloudflare Pages, plan darmowy; [decyzja-publikacja.md](decyzja-publikacja.md)). Nowa wersja była widoczna po 16 s. Zostają: test na prawdziwym telefonie, statystyki, zdanie o prywatności, kopia na GitHub Pages i adres w drafcie.
 
 ### Wyszukiwarka
 - Pomija nawiasy, wielkość liter i polskie znaki. Po podpowiedziach chodzi się strzałkami, a Enter otwiera podświetlony wiersz (bez strzałek pierwszy).
@@ -238,7 +238,7 @@ Publiczny JSON strony wyników → import w Pythonie → PostgreSQL → strona, 
 - [x] Hasło do bazy nie pojawia się w logach ani w repo.
 
 **Strona**
-- [ ] Własna strona otwiera się na telefonie bez logowania, a odtwarzacz Apple gra (do sprawdzenia po pierwszej publikacji).
+- [ ] Własna strona otwiera się na telefonie bez logowania, a odtwarzacz Apple gra (29.12 sprawdzone w przeglądarce o szerokości telefonu; prawdziwy telefon czeka).
 - [ ] Osoba nietechniczna znajduje historię wybranej piosenki bez pomocy (do sprawdzenia z kimś z rodziny).
 - [x] Strona ma dopisek o źródle danych i o tym, że jest nieoficjalna.
 

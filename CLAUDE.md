@@ -20,7 +20,7 @@ Na końcu odpowiedzi napisz jednym zdaniem, które dokumenty się zmieniły.
 - Python: `./venv/Scripts/python.exe`
 - Testy: `python -m pytest`
 - Budowa strony: `python -m src.strona.buduj` (szablon `src/strona/szablon.html`). Dwie wersje: `build/index.html` na stronę, z odtwarzaczem Apple, i `build/index-artefakt.html` do artefaktu, z YouTube. Mają różnić się tylko ▶
-- Publikacja: `python -m src.strona.publikuj` (Cloudflare), zapas `--zapas` (GitHub Pages). Jeszcze nieużywana: najpierw autor zakłada konto i wybiera nazwę (`docs/decyzja-publikacja.md`)
+- Publikacja: `python -m src.strona.publikuj` (Cloudflare), zapas `--zapas` (GitHub Pages). Adres publiczny: https://toptopow.pages.dev, działa od 29.12.2026. Skrypt pyta „t/n", a zgodę na publikację daje autor. Zapas jeszcze nieużywany (`docs/decyzja-publikacja.md`)
 - 6. Top na żywo: `python -m src.top6.sprawdz`, potem `python -m src.top6.zatwierdz`. Listę zatwierdza autor, nie Claude
 - Draft dla testerów, publiczny, stały link, teraz 1.3; aktualizowany razem ze stroną, żeby obie wersje były takie same: https://claude.ai/artifact/4iA7XF3PfB16vHEkPJ7wgu
 - Szkic z symulacją 6. Topu, prywatny, wzór trybu na żywo: https://claude.ai/artifact/VmpRt6Tw1VwE6XcM4UXKtc

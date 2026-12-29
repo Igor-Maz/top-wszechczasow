@@ -1,6 +1,6 @@
 # Własna strona internetowa
 
-**Decyzja autora z 29.12.2026 (D77):** własna strona powstaje, zaczynamy 29.12 wieczorem. Do wyboru zostają hosting (polecam Cloudflare) i nazwa adresu. Trafi na nią `build/index.html` z wersji 1.3. Skrypt wysyłki jest gotowy, ale jeszcze nieużywany. Ceny i limity z 28.12.2026.
+**Strona działa od 29.12.2026: https://toptopow.pages.dev** (D77, D79). Hosting: Cloudflare Pages, plan darmowy. Leży na niej `build/index.html` z wersji 1.3. Porównanie poniżej zostaje jako uzasadnienie wyboru. Ceny i limity z 28-29.12.2026.
 
 ## W skrócie
 - Własna strona daje ładny adres, statystyki odwiedzin, odtwarzacz Apple i link, który można wysłać do Radia 357.
@@ -48,9 +48,9 @@ Wcześniejszy kod strony z otwartym adresem nadal jest w publicznym repo na GitH
 **Polecam:** formularz dopiero razem z własną stroną, jeśli A i C nie wystarczą. Zmiana na stronie nie usunie adresu z historii repo, więc jeśli spam zacznie przeszkadzać, pomoże dopiero B.
 
 ## Nazwa
-**Decyzja z 28.12:** strona nazywa się „Top Topów Wszech Czasów". Adres pozostaje do wyboru, pasuje `toptopow`. Nazwa nadal zawiera „Top Wszech Czasów", więc jest wyraźniej Twoja, ale pytanie o prawa nie znika.
+**Decyzja z 28.12:** strona nazywa się „Top Topów Wszech Czasów". Adres `toptopow` autor wybrał 29.12. Nazwa nadal zawiera „Top Wszech Czasów", więc jest wyraźniej Twoja, ale pytanie o prawa nie znika.
 
-Nazwę wybierasz Ty przy zakładaniu projektu. Jak przy mailu: kto pierwszy, ten lepszy. Dostępności nie sprawdziłem.
+Rozważane nazwy:
 
 | Pomysł | Za | Przeciw |
 |---|---|---|
@@ -69,18 +69,21 @@ Nazwę wybierasz Ty przy zakładaniu projektu. Jak przy mailu: kto pierwszy, ten
 4. Przed szerszym udostępnieniem zapytać Radio 357. To i tak dobry pretekst, żeby pokazać im stronę.
 
 ## Co trzeba zrobić
-| Krok | Kto |
-|---|---|
-| 1. Konto na cloudflare.com | Ty |
-| 2. Wybór nazwy; potem nie da się jej zmienić bez zakładania projektu od nowa | Ty |
-| 3. Logowanie: `npx wrangler@4.177.0 login` | Ty |
-| 4. Utworzenie projektu i próbna wysyłka | Claude, po Twojej zgodzie |
-| 5. Statystyki i zdanie o nich na stronie | Razem |
-| 6. Test na telefonie, także odtwarzacza Apple; dopisek z nowym adresem w artefakcie | Ty, potem Claude |
+| Krok | Kto | Status |
+|---|---|---|
+| 1. Konto, nazwa, logowanie (`npx.cmd --yes wrangler@4.177.0 login`) | Autor | gotowe 29.12 |
+| 2. Projekt i pierwsza wysyłka | Claude | gotowe 29.12 |
+| 3. Test na telefonie, także odtwarzacza Apple | Autor | czeka |
+| 4. Statystyki i zdanie o prywatności na stronie | Razem | czeka |
+| 5. Kopia na GitHub Pages | Claude, po zgodzie | czeka |
+| 6. Nowy adres w drafcie | Claude, po zgodzie | czeka |
+
+**Zakładanie projektu:** Wrangler domyślnie kieruje nowe strony do Workers i kończy się błędem. Klasyczne Pages zakłada `wrangler pages project create NAZWA --production-branch main --force`. Przy kolejnych wysyłkach `--force` nie jest potrzebne.
+
+**Limity planu darmowego:** wejścia bez limitu, 500 budowań miesięcznie (nie wiadomo, czy dotyczy wysyłki gotowego pliku), plik do 25 MiB. „2 godz." w cenniku dotyczy pamięci podręcznej własnej domeny, nie `pages.dev`.
 
 ## Pytania do Ciebie
-1. Który hosting i która nazwa?
-2. Czy chcesz pokazać stronę Radiu 357?
+1. Czy chcesz pokazać stronę Radiu 357?
 
 ## Źródła
 - Cloudflare: [limity](https://developers.cloudflare.com/pages/platform/limits/), [ruch](https://developers.cloudflare.com/pages/functions/pricing/), [stały adres](https://developers.cloudflare.com/pages/platform/known-issues/), [statystyki](https://www.cloudflare.com/web-analytics/)

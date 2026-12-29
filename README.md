@@ -2,7 +2,7 @@
 
 Analiza Topu Radia 357 (2021-2025) i Trójkowego Topu Wszech Czasów (1983, 1994-2019). Projekt nieoficjalny.
 
-Dane: publiczne [wyniki Radia 357](https://radio357.pl/top/wyniki/), archiwum audycji Marka Niedźwieckiego (lpmn.pl) i strona Trójki. Kraje i albumy: Wikidata, iTunes i ręczna kontrola. Odsłuch: [odtwarzacz Apple Music i link do YouTube](docs/decyzja-odsluch.md). W przygotowaniu: [własna strona](docs/decyzja-publikacja.md). Dokumentacja: [PRD](docs/PRD.md), [decyzje](docs/decisions.md), [słownik](docs/glossary.md), [wnioski](docs/lessons-learned.md).
+Dane: publiczne [wyniki Radia 357](https://radio357.pl/top/wyniki/), archiwum audycji Marka Niedźwieckiego (lpmn.pl) i strona Trójki. Kraje i albumy: Wikidata, iTunes i ręczna kontrola. Odsłuch: [odtwarzacz Apple Music i link do YouTube](docs/decyzja-odsluch.md). **Strona: [toptopow.pages.dev](https://toptopow.pages.dev)** ([jak powstała](docs/decyzja-publikacja.md)). Dokumentacja: [PRD](docs/PRD.md), [decyzje](docs/decisions.md), [słownik](docs/glossary.md), [wnioski](docs/lessons-learned.md).
 
 ## Instalacja (PowerShell)
 Wymagane: Python 3.14, PostgreSQL 18.
@@ -10,7 +10,7 @@ Wymagane: Python 3.14, PostgreSQL 18.
 1. `python -m venv venv`
 2. `.\venv\Scripts\Activate.ps1`
 3. `pip install -r requirements.txt`
-4. Utwórz `.env` z polami `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`. Do publikacji także `CLOUDFLARE_PROJEKT` (nazwa projektu) i Node.js 22 lub nowszy.
+4. Utwórz `.env` z polami `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`. Do publikacji także `CLOUDFLARE_PROJEKT` (nazwa projektu, `toptopow`) i Node.js 22 lub nowszy.
 5. Utwórz bazę `top_wszechczasow` i wczytaj do niej `db/schema.sql`.
 6. `python -m src.scraper.radio357_json`
 7. `python -m src.scraper.trojka_import`
@@ -51,6 +51,7 @@ Błąd na stronie: popraw wiersz w `data/top6/zatwierdzone.csv` i uruchom `zatwi
 - [x] Strona, wersja 1.1 (28.12.2026, tag `v1.1.0`): trzy poziomy zakładek, nowości, powroty, skoki, „co było na tym miejscu", wiek utworu, przewodnik, rankingi krajów i albumów, wspólna oś edycji obu radiów, jasny i ciemny motyw, wersja angielska, okno „O stronie"
 - [x] Strona, wersja 1.2 (29.12.2026, tag `v1.2.0`): nowa nazwa, kolory zmian miejsc, rok 2020, czytelna oś lat, test klikania
 - [x] Strona, wersja 1.3 (29.12.2026, tag `v1.3.0`): odsłuch piosenek, wyszukiwarka ze strzałkami i w obrębie rankingu, zapowiedź 6. Topu i tryb na żywo gotowy na 1-3.01.2027
-- [ ] Własna strona internetowa
+- [x] Własna strona internetowa (29.12.2026): https://toptopow.pages.dev, Cloudflare Pages
+- [ ] Statystyki odwiedzin, zdanie o prywatności, zapasowa kopia na GitHub Pages
 - [ ] Strona, wersja 1.4 (styczeń): import edycji za 2026
 - [ ] Power BI (styczeń)
