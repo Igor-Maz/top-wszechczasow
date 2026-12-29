@@ -36,7 +36,8 @@ h1{font-size:clamp(46px,8vw,84px);letter-spacing:-.01em}
 #res .li{padding-inline:16px}#res p{margin:0;padding:16px;color:var(--soft)}
 #song{background:var(--pan);padding:22px max(16px,3vw) 10px}
 #song h2{font-size:clamp(38px,5.4vw,62px);text-wrap:balance;overflow-wrap:anywhere}
-#song h2 i{font-weight:500}.play{display:inline-grid;place-items:center;width:44px;height:44px;margin-left:6px;vertical-align:.08em;border-radius:50%;background:var(--a);color:#161416}#song .play svg{width:20px;height:20px;margin:0;cursor:inherit}.play:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#song h2 i{font-weight:500}
+.play{display:inline-grid;place-items:center;width:44px;height:44px;margin-left:6px;vertical-align:.08em;border:0;border-radius:50%;background:var(--a);color:#161416;padding:0}#song .play svg{width:20px;height:20px;margin:0;cursor:inherit}.play:focus-visible{outline:3px solid var(--ink);outline-offset:3px}#gra{margin:12px 0 4px}#gra iframe{display:block;width:100%;height:175px;border:0;border-radius:10px}#gra a{font-size:14px;color:var(--soft)}
 #song h2 span{color:var(--a2);font-weight:700}
 #song p{margin:8px 0 0;color:var(--soft)}
 .figs{display:flex;flex-wrap:wrap;gap:14px 0;margin:20px 0 10px}
@@ -188,6 +189,7 @@ try{const h=document.documentElement;h.dataset.m=localStorage.getItem('twc-motyw
 <h3>Author and contact</h3><p><button class="btn" data-kto>Show details</button></p></template>
 <script type="application/json" id="dane">__DANE__</script>
 <script type="application/json" id="zywo">__NA_ZYWO__</script>
+<script type="application/json" id="odsluch">__ODSLUCH__</script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
@@ -231,8 +233,12 @@ const fig=(n,l,c,go)=>{const k=n?'button':'div';return `<${k} class="f" ${n?go:'
 /* Najwyższe miejsce w jednym radiu i kiedy */
 function naj(x,ys,gdzie,c){const w=ys.filter(y=>x.m[y]),b=Math.min(...w.map(y=>x.m[y])),k=w.filter(y=>x.m[y]===b);
  return fig(w.length?b:0,`${T('najwyżej','best')}<br>${gdzie}${w.length?'<br>'+(k.length>2?k.length+T(' razy',' times'):k.join(', ')):''}`,c,`data-go="${k.at(-1)}" title="${T('Pokaż w Topie za','Show in the chart for')} ${k.at(-1)}"`)}
-/* Odsłuch: samo wyszukiwanie w YouTube, zawsze w nowej karcie, żeby strona została otwarta */
-const graj=x=>{const l=T('Szukaj w YouTube, nowa karta','Search on YouTube, new tab');return ` <a class="play" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=${encodeURIComponent(x.a+' '+x.t)}" aria-label="${l}" title="${l}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></a>`};
+/* Odsłuch: wyszukiwanie w YouTube, zawsze w nowej karcie, żeby strona została otwarta.
+   Próba: utwór z listy Apple dostaje oficjalny odtwarzacz, ładowany dopiero po kliknięciu */
+const OG=JSON.parse($('odsluch').textContent),TRI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>';
+const graj=x=>{if(OG?.apple[x.id]){const l=T('Posłuchaj fragmentu','Listen to a preview');return ` <button class="play" data-play="${x.id}" aria-expanded="false" aria-label="${l}" title="${l}">${TRI}</button>`}
+ const l=T('Szukaj w YouTube, nowa karta','Search on YouTube, new tab');return ` <a class="play" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=${encodeURIComponent(x.a+' '+x.t)}" aria-label="${l}" title="${l}">${TRI}</a>`};
+const cisza=()=>{$('gra')?.remove();$('song').querySelector('[data-play]')?.setAttribute('aria-expanded','false')};
 function card(x){
  const nr=YR.filter(y=>x.m[y]).length,nt=YT.filter(y=>x.m[y]).length,wz=ZY&&x.m[ZY.rok],ys=Object.keys(x.m),best=Math.min(...Object.values(x.m)),top=ys.filter(y=>x.m[y]===best);
  return `<h2>${esc(x.t)} <span>–</span> <i>${esc(x.a)}</i>${graj(x)}</h2><dl class="meta"><dt>${T('Rok','Year')}:</dt><dd>${x.y||'–'}</dd>${x.al?`<dt>Album:</dt><dd><i>${esc(x.al==='singiel'?T('singiel','single'):x.al)}</i></dd>`:''}<dt>${T('Aktualnie','Now')}:</dt><dd>${wiek(x)}</dd></dl>
@@ -272,7 +278,7 @@ const track=e=>{if(e.target.closest?.('svg[data-id]'))read(e);else if(!e.target.
 document.addEventListener('pointermove',track);document.addEventListener('pointerdown',track);document.documentElement.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')unread()});
 
 /* Na telefonie kartę otwieramy i zamykamy; na komputerze zawsze stoi obok listy */
-function karta(on){s.karta=on;const o=on&&!wide.matches;document.body.classList.toggle('karta',o);$('back').hidden=!o;document.querySelector('.lists').inert=o;bar();const v=o&&$('song').querySelector('svg[data-id]');if(v&&!v.firstChild)draw(v)}
+function karta(on){if(!on&&!wide.matches)cisza();s.karta=on;const o=on&&!wide.matches;document.body.classList.toggle('karta',o);$('back').hidden=!o;document.querySelector('.lists').inert=o;bar();const v=o&&$('song').querySelector('svg[data-id]');if(v&&!v.firstChild)draw(v)}
 const mark=()=>document.querySelectorAll('[data-song]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.song===s.song));
 function hero(id){s.song=id;$('song').innerHTML=card(by.get(id));$('song').scrollTop=0;ro.disconnect();const v=$('song').querySelector('svg[data-id]');draw(v);ro.observe(v);mark()}
 function search(all){const q=key($('q').value);s.q=$('q').value;const box=$('res');if(!q){box.hidden=true;return}
@@ -397,6 +403,11 @@ function skocz(){const y=s.ed[s.st],n=numer(y>2020?357:y===1983?85:100);if(n)poK
 function doMiejsca(n){const y=s.ed[s.st],x=S.find(x=>x.m[y]===n);document.querySelector('.hit')?.classList.remove('hit');if(!x){s.nr=$('jump').value='';$('jump').placeholder=T('Brak','None');return}$('s'+x.id).classList.add('hit');center(x.id)}
 function info(zacheta){const P=$('pop');$('res').hidden=true;P.innerHTML=`<header><h2 id="pop-h">${T('O stronie','About')}</h2><button class="btn" id="pop-x">${T('Zamknij','Close')}</button></header><div class="leg"><button class="btn${zacheta===true?' zacheta" autofocus id="tur-i':'" id="tur-i'}">${T('Pokaż mi, jak to działa','Show me how it works')}</button>${$('legenda').innerHTML}</div>`;P.showModal();P.scrollTop=0}
 $('pop').addEventListener('click',e=>{if(e.target===$('pop'))$('pop').close()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(!b)return;if($('gra'))return cisza();
+ const d=document.createElement('div'),f=document.createElement('iframe');d.id='gra';f.title=T('Odtwarzacz Apple Music','Apple Music player');f.allow='autoplay *; encrypted-media *';
+ /* Bez zgody na podmianę całej strony: linki z odtwarzacza otwierają się obok */
+ f.setAttribute('sandbox','allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-storage-access-by-user-activation');
+ f.src='https://embed.music.apple.com/'+OG.apple[b.dataset.play];d.append(f);b.closest('h2').after(d);b.setAttribute('aria-expanded','true')});
 /* Dane autora składają się dopiero po kliknięciu, żeby proste boty nie znalazły adresu w kodzie */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-kto]');if(!b)return;const[kto,kon,dom]=['SWdvciBNYXpnYWo=','aWdvci5tYXpnYWo=','Z21haWwuY29t'].map(atob),a=document.createElement('a'),m=kon+'@'+dom;a.href='mailto:'+m;a.textContent=m;b.parentNode.replaceChildren(kto,document.createElement('br'),a);a.focus()});
 document.addEventListener('click',e=>{if(e.target.closest('#pop'))return;const box=e.target.closest('.bars');document.querySelectorAll('.bars span').forEach(x=>x.remove());document.querySelector('.bars .on')?.classList.remove('on');if(!box)return;

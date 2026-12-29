@@ -126,3 +126,8 @@ Pierwsza kontrola strażnika: bez sekretów, 29 z 29 testów, rankingi zgodne z 
 - **Jedna gałąź na dwie wersje to za mało.** Poprawki testerów i tryb na żywo powstały razem, więc przed wydaniem trzeba je było rozdzielać. Wniosek: rzecz, która może poczekać, od początku dostaje własną gałąź.
 - **Pisownię najlepiej widzi autor, a pilnuje test.** Autor wskazał kilka miejsc z „top" małą literą, przeszukanie znalazło ponad 40.
 - **Próba z celowymi błędami zadziałała.** Dziesięć wierszy i dwa błędy wystarczyły, żeby sprawdzić Excela, skrypt i kolejność kroków.
+## 2026-12-29: próba odsłuchu
+
+- **Mała ikona zawiesiła stronę.** Kod szukał wykresu jako „pierwszego obrazka na karcie" i trafił na nowy ▶. Wniosek: elementu szukamy po jego własnym oznaczeniu, a nie po kolejności.
+- **Próba na prawdziwym odtwarzaczu znalazła to, czego nie było w dokumentacji:** potrzebne są dwa kliknięcia, a fragment trwa 90 sekund, nie 30.
+- **Próbka bez podpowiedzi wygląda jak zepsuta.** Autor otworzył utwór spoza 18 i nie zobaczył przycisku. Wniosek: próbka od razu pokazuje to, co ma być ocenione.

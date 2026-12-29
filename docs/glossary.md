@@ -39,3 +39,4 @@
 | **Do akceptacji** | Lista miejsc znalezionych przez skrypt (`data/top6/do_akceptacji.csv`); bez zgody autora nie trafia na stronę |
 | **Top Zerowy** | Audycja Radia 357 z 1.01.2021: prywatne listy prowadzących, bez głosowania; nie jest edycją |
 | **Hosting statyczny** | Serwer, który tylko podaje gotowe pliki, bez bazy i logowania; wystarcza dla naszej strony |
+| **Osadzenie (embed)** | Okienko z cudzą stroną wewnątrz naszej, np. odtwarzacz Apple Music; dźwięk podaje jej właściciel |

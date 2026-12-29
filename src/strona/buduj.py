@@ -18,6 +18,7 @@ SZABLON = Path(__file__).with_name("szablon.html")
 WYNIK = Path("build/index.html")
 ZNACZNIK = "__DANE__"
 ZNACZNIK_ZYWO = "__NA_ZYWO__"
+ZNACZNIK_ODSLUCH = "__ODSLUCH__"
 
 
 def pobierz(conn) -> list[list]:
@@ -50,8 +51,9 @@ def na_zywo(utwory: list[list], zatwierdzone: list[dict], stan: datetime) -> dic
     return {"rok": lista.ROK, "stan": stan.strftime("%Y-%m-%dT%H:%M"), "m": miejsca}
 
 
-def zloz(szablon: str, utwory: list[list], zywo: dict | None = None) -> str:
-    for znacznik, dane in ((ZNACZNIK, utwory), (ZNACZNIK_ZYWO, zywo)):
+def zloz(szablon: str, utwory: list[list], zywo: dict | None = None,
+         odsluch: dict | None = None) -> str:
+    for znacznik, dane in ((ZNACZNIK, utwory), (ZNACZNIK_ZYWO, zywo), (ZNACZNIK_ODSLUCH, odsluch)):
         if szablon.count(znacznik) != 1:
             raise ValueError(f"Szablon musi zawierać {znacznik} dokładnie raz")
         tekst = json.dumps(dane, ensure_ascii=False, separators=(",", ":"))
