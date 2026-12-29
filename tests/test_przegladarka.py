@@ -59,6 +59,7 @@ def otworz(request, przegladarka, adres):
     w, h = EKRANY[request.param]
     ctx = przegladarka.new_context(viewport={"width": w, "height": h}, reduced_motion="reduce")
     ctx.route(re.compile("^https?://"), lambda r: r.abort())  # test nie zależy od internetu
+    ctx.clock.set_fixed_time(datetime(2026, 12, 30, 12))  # zapowiedź 6. Topu zależy od daty
     page = ctx.new_page()
     page.set_default_timeout(5000)
     bledy = []
@@ -153,16 +154,30 @@ def test_przewodnik_przechodzi_wszystkie_kroki(strona):
     expect(strona.locator("#tb")).to_contain_text("To wszystko")
 # ---------- 6. Top na żywo ----------
 
-def test_bez_danych_nie_ma_sladu_trybu_na_zywo(strona):
+def test_przed_topem_jest_zapowiedz_bez_edycji_2026(strona):
     zamknij_powitanie(strona)
-    assert strona.locator(".zy").count() == 0
+    zapowiedz = strona.locator("#main .zapow")
+    expect(zapowiedz).to_have_text("6. Top już 1 stycznia 2027")
+    assert "swieci" in zapowiedz.get_attribute("class") and strona.locator("button.swieci").count() == 0
     assert strona.locator('#ed option', has_text="2026").count() == 0
+    assert "Na żywo" not in strona.locator("body").inner_text()
+    strona.locator("#ed").select_option("2024")
+    assert strona.locator(".zapow").count() == 0
+
+
+@pytest.mark.parametrize("kiedy, ile", [((2027, 1, 1, 23, 59), 1), ((2027, 1, 2, 0, 1), 0)])
+def test_zapowiedz_znika_2_stycznia(strona, kiedy, ile):
+    strona.clock.set_fixed_time(datetime(*kiedy))
+    strona.reload()
+    expect(strona.locator("#main li").first).to_be_visible()
+    assert strona.locator(".zapow").count() == ile
 
 
 def test_na_zywo_start_zostaje_na_2025_i_prowadzi_do_2026(na_zywo):
     zamknij_powitanie(na_zywo)
     expect(na_zywo.locator("#ed")).to_have_value("2025")
     expect(na_zywo.locator("button.swieci")).to_contain_text("już do miejsca 41")
+    assert na_zywo.locator(".zapow").count() == 0
     na_zywo.locator('[data-rok="2026"]').click()
     expect(na_zywo.locator("#ed")).to_have_value("2026")
     expect(na_zywo.locator(".zy").first).to_contain_text("niedziela, 14:10")

@@ -177,7 +177,7 @@ def test_kontrola_przed_wysylka(tmp_path, monkeypatch):
 
     def zapisz(miejsca, html=szablon):
         z = {"rok": 2026, "stan": "2027-01-01T10:00", "m": [[0, m, "t", "a", None] for m in miejsca]}
-        plik.write_text(buduj.zloz(html, utwory, z if miejsca else None), encoding="utf-8")
+        plik.write_text(buduj.zloz(html, utwory, z if miejsca else None, {"apple": {"1": "x"}}), encoding="utf-8")
     zapisz([])
     assert publikuj.sprawdz_plik(plik) == 600
     for zle in ([5, 5], [3577]):
@@ -186,6 +186,10 @@ def test_kontrola_przed_wysylka(tmp_path, monkeypatch):
             publikuj.sprawdz_plik(plik)
     zapisz([], szablon.replace("function show(", "function inna("))
     with pytest.raises(publikuj.ZlaStrona):
+        publikuj.sprawdz_plik(plik)
+    # Wersja do artefaktu nie wychodzi na stronę
+    plik.write_text(buduj.zloz(szablon, utwory), encoding="utf-8")
+    with pytest.raises(publikuj.ZlaStrona, match="artefaktu"):
         publikuj.sprawdz_plik(plik)
     # Zatwierdzona lista jest, a strona powstała przed nią
     zapisz([])

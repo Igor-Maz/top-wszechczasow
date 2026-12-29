@@ -39,11 +39,13 @@ def sprawdz_plik(plik: Path) -> int:
         return json.loads(re.search(
             rf'<script type="application/json" id="{nazwa}">(.*?)</script>', html, re.S).group(1))
     try:
-        utwory, zywo = blok("dane"), blok("zywo")
+        utwory, zywo, odsluch = blok("dane"), blok("zywo"), blok("odsluch")
         lata = {int(rok) for u in utwory for rok in u[6]}
         miejsca = [int(m[1]) for m in zywo["m"]] if zywo else []
     except (AttributeError, ValueError, IndexError, TypeError) as e:
         raise ZlaStrona(f"Nie da się odczytać danych strony ({e!r})") from e
+    if not odsluch:
+        raise ZlaStrona("To wersja do artefaktu, bez odtwarzacza Apple")
     if not LATA <= lata:
         raise ZlaStrona(f"Brakuje edycji: {sorted(LATA - lata)}")
     if len(set(miejsca)) != len(miejsca) or not all(1 <= m <= lista.LICZBA_MIEJSC for m in miejsca):

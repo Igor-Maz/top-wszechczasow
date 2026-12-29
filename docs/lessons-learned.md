@@ -131,3 +131,6 @@ Pierwsza kontrola strażnika: bez sekretów, 29 z 29 testów, rankingi zgodne z 
 - **Mała ikona zawiesiła stronę.** Kod szukał wykresu jako „pierwszego obrazka na karcie" i trafił na nowy ▶. Wniosek: elementu szukamy po jego własnym oznaczeniu, a nie po kolejności.
 - **Próba na prawdziwym odtwarzaczu znalazła to, czego nie było w dokumentacji:** potrzebne są dwa kliknięcia, a fragment trwa 90 sekund, nie 30.
 - **Próbka bez podpowiedzi wygląda jak zepsuta.** Autor otworzył utwór spoza 18 i nie zobaczył przycisku. Wniosek: próbka od razu pokazuje to, co ma być ocenione.
+- **Skrót w próbce ukrył inną funkcję.** Próbka Apple sama otwierała utwór i przez to zamykała okno powitalne, a autor uznał to za brak. Wniosek: próbka ma zachowywać się jak gotowa strona, a obie wersje budujemy z jednego szablonu.
+- **Automat dopasował „Purple Rain" do wersji z samym pianinem, a „Killing in the Name" do cover bandu.** Oba wyglądały poprawnie, bo zgadzał się tytuł. Złapało je dopiero porównanie płyt i lat z naszą bazą. Wniosek: dobry wynik „648 z 649" mówi, ile znaleziono, a nie ile się zgadza.
+- **Stare dane miały ukryte założenie.** 135 adresów z wcześniejszego pobierania pochodziło ze sklepu w USA. Zatrzymała je kontrola adresu przy budowie strony.

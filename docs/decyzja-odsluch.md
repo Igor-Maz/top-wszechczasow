@@ -1,4 +1,8 @@
-# Do decyzji: odsłuch piosenek
+# Odsłuch piosenek: badanie i decyzja
+
+**Decyzja autora z 29.12.2026 (D68):** odtwarzacz Apple na własnej stronie, link do YouTube w artefakcie. Lista `src/odsluch/apple.csv`: 648 z 649 utworów, wszystkie z polskiego sklepu Apple. Brakuje „Co się stało z Magdą K.", tam zostaje YouTube. Z 35 odsłuchanych na próbę zagrało 35. Kolumna `uwaga` wskazuje nagrania koncertowe, inne wersje i składanki.
+
+Reszta pliku to badanie, które do niej doprowadziło; próbki są w `archiwum/odsluch/`.
 
 Stan na 29.12.2026. Pomysł na próbę, w osobnej gałęzi `proba-odsluch`. Link do YouTube jest już w 1.2 i 1.3, w gałęzi zostaje sam odtwarzacz Apple. Od 29.12 są dwie próbki do obejrzenia, niżej.
 

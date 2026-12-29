@@ -52,7 +52,7 @@ Strona startowa i przypięty nagłówek zostają jak w 1.0. Na telefonie skala r
 
 **Karta utworu na telefonie** otwiera się dopiero po wybraniu piosenki, na cały ekran pod paskiem z wyszukiwarką. „Wróć do listy" wraca w to samo miejsce. Strona startowa na telefonie to sama lista; na komputerze karta stoi obok niej.
 
-**Karta utworu:** rok, album i wiek jako podpisane wiersze; potem najwyższe miejsca i ranking łączny, a za kreską 2023, 2024 i większy 2025. Lata zawsze rosną od lewej do prawej, tak jak na wykresie i przy strzałkach. Przycisk ▶ przy tytule otwiera wyszukiwanie piosenki w YouTube, zawsze w nowej karcie.
+**Karta utworu:** rok, album i wiek jako podpisane wiersze; potem najwyższe miejsca i ranking łączny, a za kreską 2023, 2024 i większy 2025. Lata zawsze rosną od lewej do prawej, tak jak na wykresie i przy strzałkach. Przycisk ▶ przy tytule w artefakcie otwiera wyszukiwanie piosenki w YouTube, zawsze w nowej karcie, a na własnej stronie rozwija odtwarzacz Apple Music z fragmentem. Utwór bez dopasowania w Apple ma YouTube w obu wersjach.
 
 | Krok | Status |
 |---|---|
@@ -114,8 +114,10 @@ Strona bez 6. Topu. Testerzy mają ją pod stałym linkiem, jako `TopTopów_draf
 |---|---|
 | 1. 6. Top na żywo, każda lista zatwierdzana przez autora | Gotowe; autor przeszedł próbę w Excelu, 10 z 10 miejsc |
 | 2. „Jeszcze nie zabrzmiały", od ostatnich 50 miejsc | Gotowe, szkic obejrzany przez autora |
-| 3. Własna strona internetowa | Do decyzji autora: [decyzja-publikacja.md](decyzja-publikacja.md). Skrypt gotowy, wysyłka niesprawdzona |
-| 4. Po 3.01.2027, 22:00: import edycji za 2026, porównanie z listą na żywo, rankingi, przewodnik | Do zrobienia |
+| 3. Zapowiedź „6. Top już 1 stycznia 2027" w miejscu przycisku „Na żywo" | Gotowe. Znika 2.01 albo z pierwszymi miejscami 6. Topu; wtedy wraca „Na żywo, 6. Top, już do miejsca X" |
+| 4. Dwie wersje z jednego szablonu: artefakt z ▶ do YouTube i strona z odtwarzaczem Apple | Gotowe; różnią się tylko ▶ i tytułem, pilnuje tego test |
+| 5. Własna strona internetowa | Autor skłania się na 95%, konto i adres przed nami: [decyzja-publikacja.md](decyzja-publikacja.md). Skrypt gotowy, wysyłka niesprawdzona |
+| 6. Po 3.01.2027, 22:00: import edycji za 2026, porównanie z listą na żywo, rankingi, przewodnik | Do zrobienia |
 
 ### 6. Top na żywo
 ```
@@ -127,7 +129,7 @@ wklejona lista       ──┘
 - Strona startowa zostaje na topie za 2025, a przycisk „Na żywo" prowadzi do 2026.
 - Na żywo działają lista edycji, nowości, powroty, skoki, wykres i „W innych latach". Rankingi, Dekady i trzy ostatnie lata na karcie liczą się bez 2026.
 - Utwór spoza bazy ma kartę bez albumu, a rok tylko wtedy, gdy autor go wpisał.
-- Gdy edycja za 2026 trafi do bazy (krok 4), tryb na żywo sam znika.
+- Gdy edycja za 2026 trafi do bazy (krok 6), tryb na żywo sam znika.
 
 **Próba z 28.12 na wątku o 5. Topie:** znalezione wszystkie 310 miejsc, które podało forum: 296 pewnych bez błędu i 14 do sprawdzenia przez autora. Do tego 18 fałszywych wierszy z tabeli skoków, wszystkie oznaczone „PODEJRZANE". Miejsc 311-357 forum rok temu nie podało.
 
@@ -140,7 +142,7 @@ Inne topy Radia 357 (polskie, metalowe, topy zespołów) jako osobne zakładki, 
 3. **Albumy i kraje:** gotowe w 1.1. Potem **gatunki**. Wytwórnie: niepewne.
 4. **Rozdzielanie duetów** na osobnych wykonawców.
 
-**Poza projektem:** podział na solistów i zespoły, długość utworu; konta użytkowników, własne pliki z muzyką (prawa autorskie; jest link do YouTube, a osadzony odtwarzacz czeka na decyzję o własnej stronie).
+**Poza projektem:** podział na solistów i zespoły, długość utworu; konta użytkowników, własne pliki z muzyką (prawa autorskie; jest link do YouTube i osadzony odtwarzacz Apple).
 
 ### Trójka: źródła
 | Lata | Źródło |

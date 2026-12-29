@@ -86,7 +86,7 @@ ol{list-style:none;margin:0;padding:0}
 .li{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 10px 8px 6px;min-height:62px}
 .li .n{font-size:36px;color:var(--a2)}.li b{font-weight:700;display:block;line-height:1.2}
 .li small,.li i{font-size:15px;font-style:normal;color:var(--soft)}.li small em{color:var(--ink)}
-.zy{color:var(--ink)}.zy .swieci{border-color:var(--a)}.zy>b,.zy .btn b{color:var(--a2);margin-right:4px}.li .r .up{color:var(--up)}.li .r .dn{color:var(--dn)}.li .r .eq{color:var(--eq)}.li .r{text-align:right}.li .r b{font-variant-numeric:tabular-nums}
+.zy{color:var(--ink)}.zy .swieci{border-color:var(--a)}.zapow{display:inline-flex;align-items:center;cursor:default}.zapow b{white-space:pre}.zy>b,.zy .btn b{color:var(--a2);margin-right:4px}.li .r .up{color:var(--up)}.li .r .dn{color:var(--dn)}.li .r .eq{color:var(--eq)}.li .r{text-align:right}.li .r b{font-variant-numeric:tabular-nums}
 @media(hover:hover){.li:hover{background:var(--pan)}}
 .li[aria-pressed=true]{background:var(--a);color:#161416;border-radius:10px;border-color:#0000}.li[aria-pressed=true] :is(.n,small,i,em,.up,.dn,.eq){color:#161416}
 /* Nawigacja edycji: jeden rząd, zawsze pod zakładkami */
@@ -234,7 +234,8 @@ const fig=(n,l,c,go)=>{const k=n?'button':'div';return `<${k} class="f" ${n?go:'
 function naj(x,ys,gdzie,c){const w=ys.filter(y=>x.m[y]),b=Math.min(...w.map(y=>x.m[y])),k=w.filter(y=>x.m[y]===b);
  return fig(w.length?b:0,`${T('najwyżej','best')}<br>${gdzie}${w.length?'<br>'+(k.length>2?k.length+T(' razy',' times'):k.join(', ')):''}`,c,`data-go="${k.at(-1)}" title="${T('Pokaż w Topie za','Show in the chart for')} ${k.at(-1)}"`)}
 /* Odsłuch: wyszukiwanie w YouTube, zawsze w nowej karcie, żeby strona została otwarta.
-   Próba: utwór z listy Apple dostaje oficjalny odtwarzacz, ładowany dopiero po kliknięciu */
+   Na własnej stronie utwór z listy Apple ma oficjalny odtwarzacz, ładowany dopiero po kliknięciu.
+   Artefakt Claude blokuje obce odtwarzacze, więc tam lista jest pusta */
 const OG=JSON.parse($('odsluch').textContent),TRI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>';
 const graj=x=>{if(OG?.apple[x.id]){const l=T('Posłuchaj fragmentu','Listen to a preview');return ` <button class="play" data-play="${x.id}" aria-expanded="false" aria-label="${l}" title="${l}">${TRI}</button>`}
  const l=T('Szukaj w YouTube, nowa karta','Search on YouTube, new tab');return ` <a class="play" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=${encodeURIComponent(x.a+' '+x.t)}" aria-label="${l}" title="${l}">${TRI}</a>`};
@@ -312,7 +313,9 @@ const PLYTA=(()=>{const G=[],W=new Map;for(const x of S){if(!x.al)continue;const
 const czyj=w=>{const k=[...w].sort((a,b)=>a.length-b.length);return k.length===1||k.every(a=>osoby(a).includes(key(k[0])))?k[0]:T('różni wykonawcy','various artists')};
 const zostalo=()=>{const n=OD-1;return T(n===1?'zostało 1 miejsce':n%10>1&&n%10<5&&(n<10||n>20)?`zostały ${n} miejsca`:`zostało ${n} miejsc`,`${n} ${n===1?'place':'places'} to go`)};
 /* Podpis trwającego Topu, a w Topie za poprzedni rok przycisk do niego */
-const zywo=y=>{if(!ZY)return'';const d=new Date(ZY.stan),k=d.toLocaleString(T('pl-PL','en-GB'),{weekday:'long',hour:'2-digit',minute:'2-digit'});
+/* Przed 6. Topem: zapowiedź w miejscu przycisku „Na żywo”. Znika 2 stycznia albo gdy pojawią się miejsca z 6. Topu */
+const zapowiedz=y=>y===2025&&y===YR.at(-1)&&new Date()<new Date(2027,0,2)?`<p class="note zy"><span class="btn swieci zapow"><b>${T('6. Top','6th Top')}</b> ${T('już 1 stycznia 2027','starts on 1 January 2027')}</span></p>`:'';
+const zywo=y=>{if(!ZY)return zapowiedz(y);const d=new Date(ZY.stan),k=d.toLocaleString(T('pl-PL','en-GB'),{weekday:'long',hour:'2-digit',minute:'2-digit'});
  return y===ZY.rok?`<p class="note zy"><b>${T('Na żywo','Live')}</b> ${T(`Stan: ${k}. Znamy ${ZY.m.length} z 357 miejsc, najwyższe to ${OD}.`,`As of ${k}. ${ZY.m.length} of 357 places known, the highest is no. ${OD}.`)}</p>${s.v!=='czekamy'&&'czekamy'in GR.edycje.v?`<p class="note zy"><button class="btn swieci" data-set="v" data-val="czekamy"><b>${T('Jeszcze nie zabrzmiały','Not played yet')}</b> ${zostalo()}</button></p>`:''}`:y===YR.at(-1)?`<p class="note zy"><button class="btn swieci" data-rok="${ZY.rok}"><b>${T('Na żywo','Live')}</b> ${T(`6. Top, już do miejsca ${OD}`,`6th Top, down to no. ${OD}`)}</button></p>`:''};
 const zmiana=d=>`<b class="${d>0?'up':'dn'}">${d>0?'▲':'▼'} ${Math.abs(d)}</b>`;
 const V={
