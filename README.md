@@ -52,6 +52,7 @@ Błąd na stronie: popraw wiersz w `data/top6/zatwierdzone.csv` i uruchom `zatwi
 - [x] Strona, wersja 1.2 (29.12.2026, tag `v1.2.0`): nowa nazwa, kolory zmian miejsc, rok 2020, czytelna oś lat, test klikania
 - [x] Strona, wersja 1.3 (29.12.2026, tag `v1.3.0`): odsłuch piosenek, wyszukiwarka ze strzałkami i w obrębie rankingu, zapowiedź 6. Topu i tryb na żywo gotowy na 1-3.01.2027
 - [x] Własna strona internetowa (29.12.2026): https://toptopow.pages.dev, Cloudflare Pages
-- [ ] Statystyki odwiedzin, zdanie o prywatności, zapasowa kopia na GitHub Pages
+- [x] Statystyki odwiedzin Cloudflare i sekcja „Prywatność" w „O stronie" (30.12.2026)
+- [ ] Zapasowa kopia na GitHub Pages
 - [ ] Strona, wersja 1.4 (styczeń): import edycji za 2026
 - [ ] Power BI (styczeń)

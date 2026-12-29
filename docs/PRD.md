@@ -126,7 +126,7 @@ Dwie wersje tej samej strony. Różnią się tylko przyciskiem ▶, tytułem i o
 | 5. Odsłuch: lista Apple Music | Gotowe, przesłuchane przez autora 29.12 |
 | 6. Wyszukiwarka: strzałki i Enter, wybrany utwór na środku listy, działanie w obrębie rankingu | Gotowe, przyjęte przez autora |
 
-**Własna strona internetowa** działa od 29.12 pod adresem https://toptopow.pages.dev (Cloudflare Pages, plan darmowy; [decyzja-publikacja.md](decyzja-publikacja.md)). Nowa wersja była widoczna po 16 s. Zostają: test na prawdziwym telefonie, statystyki, zdanie o prywatności, kopia na GitHub Pages i adres w drafcie.
+**Własna strona internetowa** działa od 29.12 pod adresem https://toptopow.pages.dev (Cloudflare Pages, plan darmowy; [decyzja-publikacja.md](decyzja-publikacja.md)). Nowa wersja była widoczna po 16 s. Od 30.12 liczy odwiedziny statystykami Cloudflare, a „O stronie" ma sekcję „Prywatność", tę samą w drafcie. Zostają: test na prawdziwym telefonie, kopia na GitHub Pages i adres w drafcie.
 
 ### Wyszukiwarka
 - Pomija nawiasy, wielkość liter i polskie znaki. Po podpowiedziach chodzi się strzałkami, a Enter otwiera podświetlony wiersz (bez strzałek pierwszy).

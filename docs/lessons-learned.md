@@ -147,3 +147,4 @@ Pierwsza kontrola strażnika: bez sekretów, 29 z 29 testów, rankingi zgodne z 
 - **Świeża strona przez pierwszą minutę potrafi nie działać.** Po pierwszej wysyłce część wejść dostawała błąd 522, potem 60 z 60 było poprawnych. Wniosek: link wysyłać innym dopiero po kilku minutach i po sprawdzeniu serii wejść, a nie jednego.
 - **Test szukał przycisku „Odtwarzaj", a Apple pokazał „Play".** Wyglądało to na zepsuty odtwarzacz. Wniosek: cudze okienka mogą mówić innym językiem niż nasza strona.
 - **Narzędzie zmieniło domyślną drogę.** Wrangler zakłada teraz nowe strony w Workers, choć polecenie dotyczyło Pages. Pomogło przeczytanie całego komunikatu.
+- **Tuż po wysyłce jedno wejście z czterech nie pokazało nowego tekstu.** Kilkanaście sekund później 17 z 17 było poprawnych. Najpewniej trafiło na starą kopię, ale tego nie udowodniliśmy. Wniosek: po publikacji odczekać minutę i sprawdzić serię wejść.

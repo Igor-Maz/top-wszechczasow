@@ -47,3 +47,4 @@
 | **Pokrycie i trafność** | Ile utworów znaleziono, a ile z nich to właściwe nagrania; to dwie różne liczby |
 | **Pamięć podręczna (cache)** | Kopie strony trzymane bliżej czytelnika, żeby szybciej się otwierała; Cloudflare Pages wymienia je przy każdej publikacji |
 | **Błąd 522** | Cloudflare nie dostał na czas odpowiedzi od serwera strony; u nas pojawiał się przez pierwszą minutę po założeniu projektu |
+| **Licznik odwiedzin (beacon)** | Mały skrypt, który przy otwarciu strony wysyła do Cloudflare krótką informację o wejściu; dokłada go Cloudflare przy publikacji, w naszym kodzie go nie ma |

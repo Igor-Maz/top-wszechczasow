@@ -27,9 +27,14 @@
 Żaden hosting nie sprawi, że ludzie sami trafią na stronę. Przyjdą z linku, który ktoś udostępni.
 
 ## Statystyki i prywatność
-Cloudflare pisze, że jego statystyki nie używają cookies ani localStorage. Jeden niezależny tekst (ctrl.blog, starszy) twierdził inaczej. Przed włączeniem sprawdzimy to na naszej stronie i dopiszemy zdanie w „O stronie".
+Cloudflare pisze, że jego statystyki nie używają cookies ani localStorage. Jeden niezależny tekst (ctrl.blog, starszy) twierdził inaczej. **Sprawdzone na żywej stronie 30.12:** po wejściu, zmianie języka i otwarciu piosenki nie ma cookies, a w `localStorage` są tylko nasze wpisy.
 
-Sama strona zapisuje w przeglądarce tylko motyw, język, pierwszą wizytę i ukryte zaproszenie do przewodnika. Zapis jest osobny dla każdego adresu, więc testerzy zobaczą na nowej stronie powitanie jeszcze raz. O tym, o odtwarzaczu Apple i o piśmie z Google Fonts też warto dopisać zdanie.
+- Licznik wysyła adres strony bez końcówki `#utwor-…`, więc nie zdradza, jaką piosenkę ktoś oglądał.
+- Otwarcie piosenki wysyła dodatkowe zgłoszenia. Liczbę gości pokazują więc „Visits", a nie „Page views".
+- Blokery reklam mogą zatrzymać licznik, więc liczby będą raczej zaniżone.
+- Plik w sieci jest o ok. 200 bajtów większy niż `build/index.html`, bo Cloudflare dopisuje do niego licznik.
+
+Sama strona zapisuje w przeglądarce tylko motyw, język, pierwszą wizytę i ukryte zaproszenie do przewodnika. Zapis jest osobny dla każdego adresu, więc testerzy zobaczą na nowej stronie powitanie jeszcze raz. O tym, o odtwarzaczu Apple i o piśmie z Google Fonts mówi sekcja „Prywatność" w „O stronie".
 
 ## Kontakt i e-mail
 **Decyzje:** A i C są już na stronie. Przycisk „Pokaż dane" odkrywa nazwisko, adres (28.12) i link do LinkedIn (29.12). Reszta zostaje do wyboru.
@@ -74,7 +79,7 @@ Rozważane nazwy:
 | 1. Konto, nazwa, logowanie (`npx.cmd --yes wrangler@4.177.0 login`) | Autor | gotowe 29.12 |
 | 2. Projekt i pierwsza wysyłka | Claude | gotowe 29.12 |
 | 3. Test na telefonie, także odtwarzacza Apple | Autor | czeka |
-| 4. Statystyki i zdanie o prywatności na stronie | Razem | czeka |
+| 4. Statystyki i zdanie o prywatności na stronie | Razem | gotowe 30.12 |
 | 5. Kopia na GitHub Pages | Claude, po zgodzie | czeka |
 | 6. Nowy adres w drafcie | Claude, po zgodzie | czeka |
 
