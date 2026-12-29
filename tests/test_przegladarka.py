@@ -253,3 +253,9 @@ def test_dane_autora_dopiero_po_kliknieciu(strona):
     strona.locator("#jezyk").click()
     strona.locator("footer [data-kto]").click()
     expect(strona.locator('footer a[href^="mailto:"]')).to_be_visible()
+def test_logo_miesci_sie_obok_przyciskow(strona):
+    zamknij_powitanie(strona)
+    for szer in ([320, 360, 430] if strona.telefon else [900, 1280]):
+        strona.set_viewport_size({"width": szer, "height": 740})
+        logo, obok = strona.locator("#home").bounding_box(), strona.locator(".ops" if strona.telefon else "#q").bounding_box()
+        assert logo["x"] + logo["width"] + 8 <= obok["x"], szer

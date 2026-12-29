@@ -26,7 +26,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 h1{font-size:clamp(46px,8vw,84px);letter-spacing:-.01em}
 .find{position:relative;display:flex;gap:10px;align-items:center}
 #info{flex:none;width:44px;height:44px;border:2px solid #161416;border-radius:50%;background:none;color:#161416;padding:0;font:italic 700 24px/1 Georgia,serif;cursor:pointer}#info:focus-visible{outline:3px solid #161416;outline-offset:3px}@media(hover:hover){#info:hover{background:#161416;color:var(--a)}}
-#home{all:unset;cursor:pointer}#home:focus-visible{outline:3px solid #161416;outline-offset:4px}
+#home{all:unset;cursor:pointer}#home small{font-size:.56em;font-style:italic;font-weight:600;letter-spacing:0}#home:focus-visible{outline:3px solid #161416;outline-offset:4px}
 /* Po przewinięciu do listy logo i wyszukiwarka zostają na górze w małej wersji (60 px) */
 .mini>.w{position:fixed;z-index:3;inset:0 0 auto;height:60px;max-width:none;background:var(--a);grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
 .mini h1{font-size:25px;white-space:nowrap}.mini #q{height:42px;font-size:16px;padding:0 12px;border-radius:10px}.mini #res{inset:52px 0 auto}
@@ -111,7 +111,7 @@ footer{background:var(--pan);padding-block:26px;font-size:15px;color:var(--soft)
 /* Pasek jest stale przypięty i kurczy się razem z przewijaniem ze 152 do 60 px. Najpierw maleje logo, potem wyszukiwarka wjeżdża obok */
 .band{--g:max(16px,3vw);height:152px;padding:0}
 .band .w{position:fixed;z-index:3;inset:0 0 auto;height:calc(152px - 92px*var(--p,0));display:block;background:var(--a)}
-.band h1{position:absolute;left:var(--g);top:24px;font-size:min(36px,7.6vw);white-space:nowrap;transform-origin:0 0;transform:scale(calc(1 - .306*var(--k,0)))}
+.band h1{position:absolute;left:var(--g);top:20px;font-size:min(36px,calc(18vw - 28px));white-space:nowrap;transform-origin:0 0;transform:scale(calc(1 - .306*var(--k,0)))}
 .band .find{position:absolute;right:var(--g);left:calc(var(--g) + (var(--tw,150px) + 14px)*var(--k,0));top:calc(74px - 65px*var(--p,0))}
 .band #q{height:calc(56px - 14px*var(--p,0));padding:0 14px;font-size:17px}
 .band #res{position:fixed;inset:calc(158px - 92px*var(--p,0)) 12px auto}
@@ -153,7 +153,7 @@ html:has(#pop[open]),html:has(body.karta){overflow:hidden}
 @media(min-width:900px){.band:not(.mini) .find{margin-left:38px}}
 </style><script>/* Motyw i język ustawiamy przed narysowaniem strony, żeby nie mignęła */
 try{const h=document.documentElement;h.dataset.m=localStorage.getItem('twc-motyw')==='light'?'light':'dark';h.lang=localStorage.getItem('twc-jezyk')==='en'?'en':'pl'}catch{}</script></head><body data-st="r">
-<header class="band"><div class="w"><h1><button id="home" aria-label="Top Topów Wszech Czasów, strona główna">Top Topów Wszech Czasów</button></h1>
+<header class="band"><div class="w"><h1><button id="home" aria-label="Top Topów Wszech Czasów, strona główna">Top Topów <small>Wszech Czasów</small></button></h1>
 <div class="find"><input id="q" type="search" placeholder="Wpisz tytuł lub wykonawcę" aria-label="Szukaj piosenki lub wykonawcy" autocomplete="off" enterkeyhint="search">
 <button id="info" aria-label="O stronie: zasady, źródła i kontakt" title="O stronie">i</button><div id="res" aria-live="polite" hidden></div></div>
 <div class="ops"><button id="motyw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><button id="jezyk"></button></div></div></header>

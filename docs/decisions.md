@@ -67,3 +67,4 @@ Dziennik ważnych decyzji: co wybraliśmy, dlaczego i co odpadło. Szczegółowe
 | D61 | 2026-12-29 | Wersja 1.2 to strona bez 6. Topu; 6. Top, razem z importem edycji za 2026, to 1.3 w osobnej gałęzi. Zmienia D41 i D60 | Testerzy i GitHub dostają sprawdzoną całość, a nad 6. Topem pracujemy dalej | Jedna wersja z trybem na żywo |
 | D62 | 2026-12-29 | Udostępniony link jest stałym draftem dla testerów, o nazwie z numerem: `TopTopów_draft_v1.2` | Numer w nazwie mówi, którą wersję ktoś ogląda, a link się nie zmienia | Nowy link przy każdej wersji |
 | D63 | 2026-12-29 | „Top" piszemy na stronie wielką literą w każdej odmianie; po angielsku zostaje „chart" i „the top hundred" | To nazwa własna; test pilnuje pisowni | Wielka litera tylko w pełnej nazwie |
+| D64 | 2026-12-29 | Logo: duże „Top Topów" i mniejsze „Wszech Czasów" kursywą | Mocniejsza nazwa własna; kursywa jest już przy wykonawcach i mieści się na telefonie | Nawias: szerszy i cięższy |
