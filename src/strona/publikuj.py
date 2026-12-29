@@ -30,6 +30,17 @@ class ZlaStrona(Exception):
     """Plik nie nadaje się do publikacji."""
 
 
+def sprawdz_skrypty(html: str) -> None:
+    """Błąd składni zatrzymałby całą stronę, więc Node.js czyta skrypty bez uruchamiania."""
+    node = shutil.which("node")
+    if not node:
+        raise ZlaStrona("Brak Node.js, nie da się sprawdzić kodu strony")
+    for kod in re.findall(r"<script>(.*?)</script>", html, re.S):
+        if subprocess.run([node, "--check", "-"], input=kod, capture_output=True, text=True,
+                          encoding="utf-8", timeout=30).returncode:
+            raise ZlaStrona("Błąd składni w kodzie strony")
+
+
 def sprawdz_plik(plik: Path) -> int:
     """Zwraca liczbę utworów albo przerywa."""
     if not plik.is_file():
@@ -46,12 +57,15 @@ def sprawdz_plik(plik: Path) -> int:
         raise ZlaStrona(f"Nie da się odczytać danych strony ({e!r})") from e
     if not odsluch:
         raise ZlaStrona("To wersja do artefaktu, bez odtwarzacza Apple")
+    if len(odsluch.get("apple", {})) < 600:
+        raise ZlaStrona("Lista Apple Music jest pusta albo niepełna")
     if not LATA <= lata:
         raise ZlaStrona(f"Brakuje edycji: {sorted(LATA - lata)}")
     if len(set(miejsca)) != len(miejsca) or not all(1 <= m <= lista.LICZBA_MIEJSC for m in miejsca):
         raise ZlaStrona("Miejsca na żywo są powtórzone albo spoza 1-357")
     if len(utwory) < 600 or "function show(" not in html or not html.rstrip().endswith("</html>"):
         raise ZlaStrona(f"Strona jest niekompletna: {len(utwory)} utworów")
+    sprawdz_skrypty(html)
     # Strona musi pokazywać to, co autor zatwierdził, a nie poprzednią wersję
     gotowe = lista.FOLDER / "zatwierdzone.csv"
     if gotowe.exists() and lista.ROK not in lata and (

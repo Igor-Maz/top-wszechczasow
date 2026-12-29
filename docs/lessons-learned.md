@@ -141,3 +141,4 @@ Pierwsza kontrola strażnika: bez sekretów, 29 z 29 testów, rankingi zgodne z 
 - **Lista z kolumną na uwagi to dobry sposób kontroli.** Autor przesłuchał nagrania i dopisał uwagi w pliku. Do zmiany było jedno z 649.
 - **Statusy w dokumentach znowu się zestarzały.** Plik o publikacji mówił o pracach nad 1.2, a plik o odsłuchu podawał polecenie, którego już nie ma. Znalazło je dopiero czytanie całości przy zamknięciu wersji.
 - **Co powtórzyć:** dwie próbki do wyboru zamiast opisu, konkretne przykłady od autora („Warszawa" na 136., „Hey Joe" na 31. miejscu) użyte wprost jako testy.
+- **Strażnik kliknął „wstecz" w przeglądarce, a testy klikały tylko nasze przyciski.** Na telefonie to odruch, a lista gubiła wtedy miejsce. Kontrola przed wysyłką przepuszczała też stronę z błędem w kodzie. Oba przypadki mają teraz testy.

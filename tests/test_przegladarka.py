@@ -265,10 +265,14 @@ def test_dane_autora_dopiero_po_kliknieciu(strona):
     expect(link).to_be_focused()
     assert re.fullmatch(r"[\w.]+@[\w.]+", link.inner_text())
     assert strona.locator("#pop [data-kto]").count() == 0
+    profil = strona.locator("#pop").get_by_role("link", name="LinkedIn, nowa karta")
+    assert re.fullmatch(r"https://www\.linkedin\.com/in/[\w-]+/", profil.get_attribute("href"))
+    assert profil.get_attribute("target") == "_blank"
     zamknij_powitanie(strona)
     strona.locator("#jezyk").click()
     strona.locator("footer [data-kto]").click()
     expect(strona.locator('footer a[href^="mailto:"]')).to_be_visible()
+    expect(strona.locator('footer a[href*="linkedin.com/in/"]')).to_be_visible()
 def test_logo_miesci_sie_obok_przyciskow(strona):
     zamknij_powitanie(strona)
     for szer in ([320, 360, 430] if strona.telefon else [900, 1280]):
@@ -472,3 +476,24 @@ def test_piosenka_bez_plyty_w_albumach_jest_poza_rankingiem(strona):
     ustaw(strona, st="l", v="albumy")
     strona.locator("#q").fill("high hopes")  # jedyna piosenka z "The Division Bell" w Topach
     expect(strona.locator("#res [data-pick]").first).to_contain_text("poza rankingiem")
+
+
+def test_wstecz_w_przegladarce_wraca_do_topu_z_utworem(strona):
+    zamknij_powitanie(strona)
+    ustaw(strona, g="rankingi")
+    ustaw(strona, g="edycje")  # adres #radio357-edycje, a utwór jest tylko w Trójce
+    numer, fraza, m = next(u for u in utwory(strona) if max(u[2]) < 2019 and 30 < u[2][max(u[2])] < 80)
+    wyszukaj(strona, numer, fraza)
+    expect(strona).to_have_url(re.compile(f"#utwor-{numer}$"))
+    strona.go_back()
+    expect(strona).to_have_url(re.compile("#trojka-edycje$"))
+    expect(strona.locator("#ed")).to_have_value(str(max(m)))
+    expect(strona.locator(f"#s{numer} > button")).to_be_in_viewport()
+
+
+def test_utwor_spoza_rankingu_nie_rozwija_listy(strona):
+    zamknij_powitanie(strona)
+    ustaw(strona, st="r", g="rankingi")
+    strona.locator("#q").fill("warszawa t.love")
+    strona.locator("#q").press("Enter")
+    expect(strona.locator("#main > ol > li")).to_have_count(100)

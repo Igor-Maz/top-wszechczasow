@@ -175,9 +175,11 @@ def test_kontrola_przed_wysylka(tmp_path, monkeypatch):
     utwory = [[i, "t", "a", 1990, "", "", lata] for i in range(600)]
     szablon, plik = buduj.SZABLON.read_text(encoding="utf-8"), tmp_path / "index.html"
 
-    def zapisz(miejsca, html=szablon):
+    apple = {str(i): "x" for i in range(600)}
+
+    def zapisz(miejsca, html=szablon, apple=apple):
         z = {"rok": 2026, "stan": "2027-01-01T10:00", "m": [[0, m, "t", "a", None] for m in miejsca]}
-        plik.write_text(buduj.zloz(html, utwory, z if miejsca else None, {"apple": {"1": "x"}}), encoding="utf-8")
+        plik.write_text(buduj.zloz(html, utwory, z if miejsca else None, {"apple": apple}), encoding="utf-8")
     zapisz([])
     assert publikuj.sprawdz_plik(plik) == 600
     for zle in ([5, 5], [3577]):
@@ -186,6 +188,15 @@ def test_kontrola_przed_wysylka(tmp_path, monkeypatch):
             publikuj.sprawdz_plik(plik)
     zapisz([], szablon.replace("function show(", "function inna("))
     with pytest.raises(publikuj.ZlaStrona):
+        publikuj.sprawdz_plik(plik)
+    zapisz([], apple={})
+    with pytest.raises(publikuj.ZlaStrona, match="Apple"):
+        publikuj.sprawdz_plik(plik)
+    zapisz([], szablon.replace("function show(", "function show(("))
+    with pytest.raises(publikuj.ZlaStrona, match="składni|niekompletna"):
+        publikuj.sprawdz_plik(plik)
+    zapisz([], szablon.replace("function znajdz(id){", "function znajdz(id{"))
+    with pytest.raises(publikuj.ZlaStrona, match="składni"):
         publikuj.sprawdz_plik(plik)
     # Wersja do artefaktu nie wychodzi na stronę
     plik.write_text(buduj.zloz(szablon, utwory), encoding="utf-8")

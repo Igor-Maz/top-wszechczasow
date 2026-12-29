@@ -225,6 +225,8 @@ const pkt=(p,sc)=>sc==='o'?Math.max(0,101-p):358-p,scale=()=>s.st==='l'?s.sc:s.s
 function score(song,ys,sc){let p=0,c=0;for(const y of ys)if(song.m[y]){p+=pkt(song.m[y],sc);c++}return{p,c}}
 function place(rows){rows.sort((a,b)=>b.p-a.p||b.c-a.c||a.name.localeCompare(b.name,'pl'));rows.forEach((r,i)=>r.i=i&&rows[i-1].p===r.p?rows[i-1].i:i+1);return rows}
 /* Lista piosenek w widoku rankingu, razem z filtrem polskich wykonawców */
+/* Miejsce każdego utworu w otwartym rankingu. Dekady i Edycje nie mają takiej listy */
+const wRank=()=>grp(s.v)==='rankingi'&&s.v!=='dekady'?new Map((s.v==='albumy'?plyty().flatMap(a=>a.l):rankPios()).map(r=>[r.s.id,r.i])):null;
 const rankPios=()=>{const R=ranking();return s.v==='ranking'&&s.st!=='r'&&s.pl==='p'?R.filter(r=>r.s.pl):R};
 const ranking=()=>place(S.map(x=>({s:x,name:x.t,...score(x,ST[s.st].y,scale())})).filter(r=>r.p>0));
 const row=(x,n,r)=>`<li id="s${x.id}"><button class="li" data-song="${x.id}" aria-pressed="${s.song===x.id}"><span class="n">${n}</span><span><b>${esc(x.t)}</b><small><em>${esc(x.a)}</em>${x.y?', '+x.y:''}</small></span><span class="r">${r}</span></button></li>`;
@@ -295,7 +297,7 @@ new MutationObserver(()=>$('q').setAttribute('aria-expanded',!$('res').hidden)).
 function search(all){podswietl(-1);const q=key($('q').value);s.q=$('q').value;const box=$('res');if(!q){box.hidden=true;return}
  const w=q.split(' ');const hit=S.filter(x=>w.every(t=>x.k.includes(t))).map(x=>({x,z:(x.kt===q?4:0)+(x.kt.startsWith(q)?2:0)+(x.kt.includes(q)?1:0),p:score(x,ST.l.y,'o').p})).sort((a,b)=>b.z-a.z||b.p-a.p);
  /* W rankingu podpowiedź pokazuje miejsce w tym rankingu, a w Edycjach i Dekadach ostatni Top */
- const R=grp(s.v)==='rankingi'&&s.v!=='dekady'?new Map((s.v==='albumy'?plyty().flatMap(a=>a.l):rankPios()).map(r=>[r.s.id,r.i])):null,gdzie=x=>{if(R)return R.has(x.id)?[R.get(x.id),T('w rankingu','in ranking')]:['–',T('poza rankingiem','not in ranking')];const y=Math.max(...Object.keys(x.m));return[x.m[y],`${T('w Topie','in')} ${y}`]};
+ const R=wRank(),gdzie=x=>{if(R)return R.has(x.id)?[R.get(x.id),T('w rankingu','in ranking')]:['–',T('poza rankingiem','not in ranking')];const y=Math.max(...Object.keys(x.m));return[x.m[y],`${T('w Topie','in')} ${y}`]};
  const cut=all?hit:hit.slice(0,6);box.hidden=false;
  box.innerHTML=hit.length?`<ol role="listbox">${cut.map(({x})=>{const[n,op]=gdzie(x);return `<li role="presentation"><button class="li" role="option" aria-selected="false" id="w${x.id}" data-pick="${x.id}"><span class="n">${n}</span><span><b>${esc(x.t)}</b><small><em>${esc(x.a)}</em>${x.y?`, ${x.y}`:""}</small></span><span class="r"><i>${op}</i></span></button></li>`}).join('')}</ol>${hit.length>cut.length?`<button class="btn" id="more-res" style="border:0;width:100%">${T('Pokaż wszystkie','Show all')}: ${hit.length}</button>`:''}`:`<p>${T('Nie ma takiego utworu w żadnym z 32 Topów. Spróbuj wpisać samo nazwisko albo część tytułu.','No such song in any of the 32 charts. Try just the surname or part of the title.')}</p>`}
 
@@ -399,13 +401,15 @@ function pick(id){zListy=0;$('pop').close();hero(id);$('res').hidden=true;$('q')
 /* Utwór z wyszukiwarki. W Edycjach lista za kartą staje na jego ostatnim Topie, z nim na środku.
    W Rankingach zostaje włączony ranking: przewijamy do utworu, a wykonawcę, kraj lub album rozwijamy */
 let zListy=0;
-function wRankingu(id){const M=$('main'),b=()=>$('s'+id)||[...M.querySelectorAll('[data-reszta]')].find(b=>b.dataset.reszta.split(',').some(z=>z.startsWith(id+':')));
+function wRankingu(id){if(!wRank()?.has(id))return false;const M=$('main'),b=()=>$('s'+id)||[...M.querySelectorAll('[data-reszta]')].find(b=>b.dataset.reszta.split(',').some(z=>z.startsWith(id+':')));
  while(!b()&&$('more')){s.n+=200;show()}
  if(b()?.dataset.reszta)reszta(b());const sub=$('s'+id)?.closest('.sub');if(sub?.hidden){sub.hidden=false;sub.previousElementSibling.setAttribute('aria-expanded',true)}
  return!!$('s'+id)}
 function reszta(b){const l=b.dataset.reszta.split(',').map(z=>{const[id,i,p,c]=z.split(':').map(Number);return{s:by.get(id),i,p,c}}),o=b.previousElementSibling,n=o.children.length;o.insertAdjacentHTML('beforeend',piosenki(l));b.remove();return o.children[n].firstChild}
 function znajdz(id){if(grp(s.v)==='rankingi'){const j=wRankingu(id);if(j)center(id);pick(id);zListy=j?id:0;return}
- const y=Math.max(...Object.keys(by.get(id).m));s.st=y>2020?'r':'t';s.v='edycje';s.ed[s.st]=y;show();center(id);pick(id);zListy=id}
+ const y=Math.max(...Object.keys(by.get(id).m));s.st=y>2020?'r':'t';s.v='edycje';s.ed[s.st]=y;show();
+ /* Adres listy pod kartą, żeby „wstecz” w przeglądarce wrócił do tego samego Topu */
+ try{history.replaceState(null,'',`#${SLUG[s.st]}-edycje`)}catch{}center(id);pick(id);zListy=id}
 function route(){const h=location.hash.slice(1),u=h.match(/^utwor-(\d+)$/);if(u&&by.has(+u[1])){if(s.song!==+u[1])hero(+u[1]);karta(true);return}
  karta(false);
  for(const k in SLUG)for(const v in VW)if(h===`${SLUG[k]}-${v}`&&(s.st!==k||s.v!==v)){s.st=k;s.v=v;s.n=100;show()}}
@@ -436,7 +440,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if
  f.setAttribute('sandbox','allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-storage-access-by-user-activation');
  f.src='https://embed.music.apple.com/'+OG.apple[b.dataset.play];d.append(f);b.closest('h2').after(d);b.setAttribute('aria-expanded','true')});
 /* Dane autora składają się dopiero po kliknięciu, żeby proste boty nie znalazły adresu w kodzie */
-document.addEventListener('click',e=>{const b=e.target.closest('[data-kto]');if(!b)return;const[kto,kon,dom]=['SWdvciBNYXpnYWo=','aWdvci5tYXpnYWo=','Z21haWwuY29t'].map(atob),a=document.createElement('a'),m=kon+'@'+dom;a.href='mailto:'+m;a.textContent=m;b.parentNode.replaceChildren(kto,document.createElement('br'),a);a.focus()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-kto]');if(!b)return;const[kto,kon,dom,li]=['SWdvciBNYXpnYWo=','aWdvci5tYXpnYWo=','Z21haWwuY29t','aWdvci1tYXpnYWo='].map(atob),a=document.createElement('a'),l=document.createElement('a'),m=kon+'@'+dom;a.href='mailto:'+m;a.textContent=m;l.href='https://www.linkedin.com/in/'+li+'/';l.target='_blank';l.rel='noopener noreferrer';l.textContent='LinkedIn';l.setAttribute('aria-label',T('LinkedIn, nowa karta','LinkedIn, new tab'));b.parentNode.replaceChildren(kto,document.createElement('br'),a,document.createElement('br'),l);a.focus()});
 document.addEventListener('click',e=>{if(e.target.closest('#pop'))return;const box=e.target.closest('.bars');document.querySelectorAll('.bars span').forEach(x=>x.remove());document.querySelector('.bars .on')?.classList.remove('on');if(!box)return;
  const mid=i=>{const q=i.getBoundingClientRect();return q.left+q.width/2},bar=[...box.querySelectorAll('i')].reduce((a,i)=>Math.abs(mid(i)-e.clientX)<Math.abs(mid(a)-e.clientX)?i:a);
  const l=document.createElement('span');l.textContent=bar.title;bar.classList.add('on');box.append(l);

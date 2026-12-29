@@ -81,3 +81,4 @@ Dziennik ważnych decyzji: co wybraliśmy, dlaczego i co odpadło. Szczegółowe
 | D75 | 2026-12-29 | Zmiany na stronie trafiają od razu także do publicznego draftu | Autor chce mieć obie wersje równolegle | Osobna zgoda na każdą zmianę draftu |
 | D76 | 2026-12-29 | Wersja 1.3 zamyka się przed 6. Topem, z trybem na żywo ukrytym w kodzie. Import edycji za 2026 to 1.4 w styczniu. Zmienia D61 | Na Top idzie sprawdzona i oznaczona całość, a pełne wyniki będą dopiero 3.01 o 22:00 | 1.3 otwarta do stycznia |
 | D77 | 2026-12-29 | Własna strona powstaje; zakładamy ją razem z autorem, zaczynając 29.12 wieczorem. Zastępuje D53 | Autor chce mieć stronę online z odtwarzaczem Apple jeszcze przed Topem | Sam artefakt, bez odtwarzacza |
+| D78 | 2026-12-29 | Pod „Pokaż dane" jest też link do LinkedIn, w nowej karcie; w kodzie zapisany tak jak e-mail. Uzupełnia D59 | Naturalna droga kontaktu dla rekruterów | Otwarty link, z którego bot odczyta nazwisko |

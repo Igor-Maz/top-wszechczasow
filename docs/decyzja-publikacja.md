@@ -29,10 +29,10 @@
 ## Statystyki i prywatność
 Cloudflare pisze, że jego statystyki nie używają cookies ani localStorage. Jeden niezależny tekst (ctrl.blog, starszy) twierdził inaczej. Przed włączeniem sprawdzimy to na naszej stronie i dopiszemy zdanie w „O stronie".
 
-Sama strona zapisuje w przeglądarce tylko motyw, język, pierwszą wizytę i ukryte zaproszenie do przewodnika. Zapis jest osobny dla każdego adresu, więc testerzy zobaczą na nowej stronie powitanie jeszcze raz. O tym i o odtwarzaczu Apple też warto dopisać zdanie.
+Sama strona zapisuje w przeglądarce tylko motyw, język, pierwszą wizytę i ukryte zaproszenie do przewodnika. Zapis jest osobny dla każdego adresu, więc testerzy zobaczą na nowej stronie powitanie jeszcze raz. O tym, o odtwarzaczu Apple i o piśmie z Google Fonts też warto dopisać zdanie.
 
 ## Kontakt i e-mail
-**Decyzja z 28.12:** sposób A jest już na stronie jako przycisk „Pokaż dane", który odkrywa nazwisko i adres. Reszta zostaje do wyboru.
+**Decyzje:** A i C są już na stronie. Przycisk „Pokaż dane" odkrywa nazwisko, adres (28.12) i link do LinkedIn (29.12). Reszta zostaje do wyboru.
 
 Wcześniejszy kod strony z otwartym adresem nadal jest w publicznym repo na GitHubie. Nazwisko może zostać, skoro strona ma być Twoją wizytówką. Ryzyko dotyczy adresu: głównie spam i podszywanie się, a nie włamanie na skrzynkę.
 
@@ -40,12 +40,12 @@ Wcześniejszy kod strony z otwartym adresem nadal jest w publicznym repo na GitH
 |---|---|---|---|
 | **A. Przycisk „Pokaż dane"** (zrobione) | Adresu nie ma w kodzie w całości, składa się po kliknięciu. Proste boty go nie znajdą | Uparty bot nadal może kliknąć; jedno kliknięcie więcej dla człowieka | Od razu, działa w artefakcie |
 | **B. Osobny adres tylko do strony** | Gdy przyjdzie spam, wyłączasz go, a główna skrzynka jest czysta | Druga skrzynka lub przekierowanie do pilnowania | Od razu, zakładasz Ty |
-| **C. Link do LinkedIn** | Naturalna droga dla rekruterów, bez e-maila | Trzeba mieć tam konto | Od razu |
+| **C. Link do LinkedIn** (zrobione, pod tym samym przyciskiem) | Naturalna droga dla rekruterów, bez e-maila | Trzeba mieć tam konto | Od razu |
 | **D. Formularz** | Adresu nie widać wcale | Wiadomości idą przez obcą firmę; formularz też dostaje spam; trzeba dopisać informację o danych nadawcy | Dopiero na własnej stronie: artefakt blokuje wysyłkę |
 
 **Formularz nie wymaga własnej bazy danych.** Gotowa usługa przyjmuje wiadomość i przesyła ją na maila. Web3Forms podaje w cenniku 250 wiadomości miesięcznie za darmo i ochronę przed spamem. Nie sprawdziłem, gdzie trzyma dane i jak wygląda RODO.
 
-**Polecam:** do A dodać C, a formularz razem z własną stroną. Zmiana na stronie nie usunie adresu z historii repo, więc jeśli spam zacznie przeszkadzać, pomoże dopiero B.
+**Polecam:** formularz dopiero razem z własną stroną, jeśli A i C nie wystarczą. Zmiana na stronie nie usunie adresu z historii repo, więc jeśli spam zacznie przeszkadzać, pomoże dopiero B.
 
 ## Nazwa
 **Decyzja z 28.12:** strona nazywa się „Top Topów Wszech Czasów". Adres pozostaje do wyboru, pasuje `toptopow`. Nazwa nadal zawiera „Top Wszech Czasów", więc jest wyraźniej Twoja, ale pytanie o prawa nie znika.

@@ -29,7 +29,7 @@ Strona jest niezależna od Power BI: powstaje w kodzie i czyta dane prosto z baz
 
 **Wygląd strony (uwagi autora, 27.12):** grafitowe tło; pomarańczowy dla Radia 357, różowy dla Trójki, fioletowy dla Łącznie. Kliknięcie utworu na dowolnej liście pokazuje go w panelu na górze. Na osi czasu rok 1983 stoi tuż przed 1994, ze znakiem przerwy. Oś miejsc dopasowuje się do zakresu utworu (plus 20%), więc wykresów dwóch utworów nie porównuje się na oko. Kliknięcie słupka w Dekadach pokazuje listę utworów.
 
-**Nawigacja:** strona główna to Radio 357, edycja za 2025, z zaznaczonym pierwszym miejscem; wraca do niej logo. Logo i wyszukiwarka zostają na górze w małej wersji (na telefonie zmniejszają się płynnie od początku przewijania), a pod zakładkami zostaje tytuł listy. Liczby w panelu i kropki wykresu prowadzą do danego topu, z utworem na środku ekranu. Przycisk „i" obok wyszukiwarki otwiera okno z zasadami, źródłami i kontaktem. Dane autora odkrywa przycisk „Pokaż dane".
+**Nawigacja:** strona główna to Radio 357, edycja za 2025, z zaznaczonym pierwszym miejscem; wraca do niej logo. Logo i wyszukiwarka zostają na górze w małej wersji (na telefonie zmniejszają się płynnie od początku przewijania), a pod zakładkami zostaje tytuł listy. Liczby w panelu i kropki wykresu prowadzą do danego topu, z utworem na środku ekranu. Przycisk „i" obok wyszukiwarki otwiera okno z zasadami, źródłami i kontaktem. Dane autora (nazwisko, e-mail i LinkedIn) odkrywa przycisk „Pokaż dane".
 
 **PDF: wstrzymany.** Autor zdecyduje po próbach strony na telefonie.
 
@@ -123,7 +123,7 @@ Dwie wersje tej samej strony. Różnią się tylko przyciskiem ▶, tytułem i o
 | 2. „Jeszcze nie zabrzmiały", od ostatnich 50 miejsc | Gotowe, szkic obejrzany przez autora |
 | 3. Zapowiedź „6. Top już 1 stycznia 2027" w miejscu przycisku „Na żywo" | Gotowe. Znika 2.01 albo z pierwszymi miejscami 6. Topu; wtedy wraca „Na żywo, 6. Top, już do miejsca X" |
 | 4. Dwie wersje z jednego szablonu: artefakt z ▶ do YouTube i strona z odtwarzaczem Apple | Gotowe; różnią się tylko ▶ i tytułem, pilnuje tego test |
-| 5. Odsłuch: lista Apple Music | Gotowe, przesłuchane przez autora |
+| 5. Odsłuch: lista Apple Music | Gotowe, przesłuchane przez autora 29.12 |
 | 6. Wyszukiwarka: strzałki i Enter, wybrany utwór na środku listy, działanie w obrębie rankingu | Gotowe, przyjęte przez autora |
 
 **Własna strona internetowa** to osobny krok po zamknięciu 1.3: zakładamy ją z autorem, zaczynając 29.12 wieczorem ([decyzja-publikacja.md](decyzja-publikacja.md)). Skrypt jest gotowy, a wysyłka niesprawdzona.
@@ -141,7 +141,7 @@ Dwie wersje tej samej strony. Różnią się tylko przyciskiem ▶, tytułem i o
 | Widok albo karta utworu | Końcówka adresu, np. `#lacznie-ranking` | Dopóki jest w adresie |
 | Filtry i wybrany rok | Pamięć otwartej karty | Do odświeżenia |
 
-Nic z tego nie trafia na serwer. Odtwarzacz Apple łączy się z Apple dopiero po kliknięciu ▶.
+Nic z tego nie trafia na serwer. Pismo ładuje się z Google Fonts przy każdym wejściu. Odtwarzacz Apple łączy się z Apple dopiero po kliknięciu ▶.
 
 ### 6. Top na żywo
 ```
@@ -267,6 +267,6 @@ Publiczny JSON strony wyników → import w Pythonie → PostgreSQL → strona, 
 | Radio zmieni lub wyłączy publiczny JSON | Zapisujemy surowe odpowiedzi lokalnie przy pierwszym imporcie |
 | Link trafi dalej, niż planowano | Na stronie są tylko publiczne wyniki, bez danych osobowych |
 | Forum nie założy wątku albo zmieni format | Lista wklejona do pliku, dalej to samo |
-| Zepsuta lub stara strona trafi do sieci | Skrypt sprawdza dane, kod strony i zgodność z zatwierdzoną listą przed wysyłką; przy błędzie zostaje poprzednia wersja |
+| Zepsuta lub stara strona trafi do sieci | Skrypt sprawdza dane, listę Apple, składnię kodu i zgodność z zatwierdzoną listą przed wysyłką; przy błędzie zostaje poprzednia wersja |
 | Apple zmieni odtwarzacz albo usunie nagranie | ▶ przestaje grać tylko przy tym utworze; w liście wystarczy wyczyścić adres i wraca YouTube |
 | Zmiana psuje dane | Kopia bazy z 27.12 sprawdzona próbnym odtworzeniem |
