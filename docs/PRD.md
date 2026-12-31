@@ -1,6 +1,6 @@
 # PRD: Top Wszech Czasów Dashboard
 
-Wersja 2.5, 29.12.2026. Nazwa strony: „Top Topów Wszech Czasów" (D57). Status: **wersja 1.3 gotowa** (sekcja 3c), następna to **1.4 w styczniu** (sekcja 3d). Powody wyborów: [decisions.md](decisions.md), pojęcia: [glossary.md](glossary.md). Rozwija opis z `Top Wszechczasów dashboard.docx`; przy różnicach obowiązuje ten dokument.
+Wersja 2.5, 29.12.2026. Nazwa strony: „Top Topów Wszech Czasów" (D57). Status: **wersja 1.3 gotowa** (sekcja 3c), **1.4 z drobnymi poprawkami** czeka na akceptację autora, import edycji za 2026 to **1.5 w styczniu** (sekcja 3d). Powody wyborów: [decisions.md](decisions.md), pojęcia: [glossary.md](glossary.md). Rozwija opis z `Top Wszechczasów dashboard.docx`; przy różnicach obowiązuje ten dokument.
 
 ## 1. Cel
 Podczas słuchania Topu Radia 357 za 2026 rok (emisja 1-3.01.2027) słuchacz w kilka sekund sprawdza, jak utwór, wykonawca lub dekada wypadały w pięciu poprzednich edycjach.
@@ -63,7 +63,7 @@ Strona startowa i przypięty nagłówek zostają jak w 1.0. Na telefonie skala r
 | 5. Tekst okna „i" i stopki, 2-3 propozycje | Gotowe, tekst autora |
 | 6. Kraje: źródło, lista do ręcznej kontroli, ranking | Gotowe, 324 wykonawców |
 | 7. Albumy: źródło, poprawa obecnych 360, panel i ranking | Gotowe, 649 utworów, w tym 9 singli |
-| 8. Kod gotowy na edycję za 2026 | Tryb na żywo w 1.3, pełny import w 1.4 |
+| 8. Kod gotowy na edycję za 2026 | Tryb na żywo w 1.3, pełny import w 1.5 |
 | 9. Interaktywny przewodnik | Gotowy, z krokiem o albumach; do sprawdzenia ponownie po imporcie edycji za 2026 |
 | 10. Wspólna oś edycji obu radiów | Gotowe |
 | 11. Jasny i ciemny motyw, przełączany jednym przyciskiem | Gotowe |
@@ -153,11 +153,16 @@ wklejona lista       ──┘
 - Strona startowa zostaje na topie za 2025, a przycisk „Na żywo" prowadzi do 2026.
 - Na żywo działają lista edycji, nowości, powroty, skoki, wykres i „W innych latach". Rankingi, Dekady i trzy ostatnie lata na karcie liczą się bez 2026.
 - Utwór spoza bazy ma kartę bez albumu, a rok tylko wtedy, gdy autor go wpisał.
-- Gdy edycja za 2026 trafi do bazy (wersja 1.4), tryb na żywo sam znika.
+- Gdy edycja za 2026 trafi do bazy (wersja 1.5), tryb na żywo sam znika.
 
 **Próba z 28.12 na wątku o 5. Topie:** znalezione wszystkie 310 miejsc, które podało forum: 296 pewnych bez błędu i 14 do sprawdzenia przez autora. Do tego 18 fałszywych wierszy z tabeli skoków, wszystkie oznaczone „PODEJRZANE". Miejsc 311-357 forum rok temu nie podało.
 
-## 3d. Wersja 1.4 (styczeń)
+## 3d. Wersje 1.4 i 1.5
+**1.4, poprawki po 1.3** (gałąź `wersja-1.4`, czeka na akceptację autora):
+- „Trójka" i „357" nad swoją częścią wykresu, w kolorach swoich linii.
+- „Obu rozgłośni" zamiast „obu radiów" w instrukcji.
+
+**1.5, styczeń:**
 1. Po 3.01.2027, 22:00: import edycji za 2026 i porównanie z listą na żywo.
 2. Edycja za 2026 w rankingach, na karcie utworu i na stronie startowej.
 3. Nowe utwory: kraj, album i nagranie w Apple Music.
@@ -252,7 +257,7 @@ Publiczny JSON strony wyników → import w Pythonie → PostgreSQL → strona, 
 | 29.12 wieczorem | Projekt na hostingu i próbna wysyłka, po zgodzie autora | Konto, nazwa adresu, logowanie, test na telefonie |
 | Do 31.12 | Poprawki po testach | Dalsze testy obu wersji |
 | 1-3.01 | Pomoc przy skrypcie | Link do wątku na forum, akceptacja list |
-| Po 3.01, 22:00 | Wersja 1.4: import edycji za 2026 i odświeżenie strony | Sprawdzenie wyników |
+| Po 3.01, 22:00 | Wersja 1.5: import edycji za 2026 i odświeżenie strony | Sprawdzenie wyników |
 | Styczeń | Model i miary Power BI | Układ raportu Power BI |
 
 ### Co autor robi sam w Power BI Desktop

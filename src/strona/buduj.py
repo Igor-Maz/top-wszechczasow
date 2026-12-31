@@ -24,7 +24,7 @@ SZABLON = Path(__file__).with_name("szablon.html")
 WYNIK = Path("build/index.html")
 APPLE = Path(__file__).parents[1] / "odsluch/apple.csv"
 TYTUL = "<title>Top Topów Wszech Czasów</title>"
-TYTUL_ARTEFAKTU = "<title>TopTopów_draft_v1.3</title>\n" + (
+TYTUL_ARTEFAKTU = "<title>TopTopów_draft_v1.4</title>\n" + (
     '<meta name="claude:search" content="Wyszukiwarka i rankingi Topu Wszech Czasów: Radio 357 (2021-2025) '
     "i Trójka (1983-2019). Po wpisaniu tytułu lub wykonawcy pokazuje miejsca piosenki we wszystkich edycjach "
     "na wykresie, z przyciskiem do YouTube. Edycje mają pełną listę, nowości, powroty i skoki, a rankingi "
