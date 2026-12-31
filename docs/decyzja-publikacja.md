@@ -1,6 +1,6 @@
 # Własna strona internetowa
 
-**Strona działa od 29.12.2026: https://toptopow.pages.dev** (D77, D79). Hosting: Cloudflare Pages, plan darmowy. Leży na niej `build/index.html` z wersji 1.3. Porównanie poniżej zostaje jako uzasadnienie wyboru. Ceny i limity z 28-29.12.2026.
+**Strona działa od 29.12.2026: https://toptopow.pages.dev** (D77, D79). Hosting: Cloudflare Pages, plan darmowy. Leży na niej `build/index.html` z ostatniej wydanej wersji. Porównanie poniżej zostaje jako uzasadnienie wyboru. Ceny i limity z 28-29.12.2026.
 
 ## W skrócie
 - Własna strona daje ładny adres, statystyki odwiedzin, odtwarzacz Apple i link, który można wysłać do Radia 357.

@@ -54,6 +54,6 @@ Błąd na stronie: popraw wiersz w `data/top6/zatwierdzone.csv` i uruchom `zatwi
 - [x] Własna strona internetowa (29.12.2026): https://toptopow.pages.dev, Cloudflare Pages
 - [x] Statystyki odwiedzin Cloudflare i sekcja „Prywatność" w „O stronie" (30.12.2026)
 - [ ] Zapasowa kopia na GitHub Pages
-- [ ] Strona, wersja 1.4: podpisy stacji na wykresie, poprawka w instrukcji; czeka na akceptację autora
+- [x] Strona, wersja 1.4 (31.12.2026, tag `v1.4.0`): podpisy stacji na wykresie, poprawka w instrukcji
 - [ ] Strona, wersja 1.5 (styczeń): import edycji za 2026
 - [ ] Power BI (styczeń)

@@ -1,6 +1,6 @@
 # PRD: Top Wszech Czasów Dashboard
 
-Wersja 2.5, 29.12.2026. Nazwa strony: „Top Topów Wszech Czasów" (D57). Status: **wersja 1.3 gotowa** (sekcja 3c), **1.4 z drobnymi poprawkami** czeka na akceptację autora, import edycji za 2026 to **1.5 w styczniu** (sekcja 3d). Powody wyborów: [decisions.md](decisions.md), pojęcia: [glossary.md](glossary.md). Rozwija opis z `Top Wszechczasów dashboard.docx`; przy różnicach obowiązuje ten dokument.
+Wersja 2.6, 31.12.2026. Nazwa strony: „Top Topów Wszech Czasów" (D57). Status: **wersja 1.4 gotowa**, następna to **1.5 w styczniu** z importem edycji za 2026 (sekcja 3d). Powody wyborów: [decisions.md](decisions.md), pojęcia: [glossary.md](glossary.md). Rozwija opis z `Top Wszechczasów dashboard.docx`; przy różnicach obowiązuje ten dokument.
 
 ## 1. Cel
 Podczas słuchania Topu Radia 357 za 2026 rok (emisja 1-3.01.2027) słuchacz w kilka sekund sprawdza, jak utwór, wykonawca lub dekada wypadały w pięciu poprzednich edycjach.
@@ -115,7 +115,7 @@ Dwie wersje tej samej strony. Różnią się tylko przyciskiem ▶, tytułem i o
 | Wersja | Plik | ▶ |
 |---|---|---|
 | Na własną stronę | `build/index.html` | Odtwarzacz Apple Music: 648 utworów, jeden prowadzi do YouTube |
-| Dla testerów, artefakt `TopTopów_draft_v1.3` | `build/index-artefakt.html` | Wyszukiwanie w YouTube, nowa karta |
+| Dla testerów, artefakt `TopTopów_draft_v1.4` | `build/index-artefakt.html` | Wyszukiwanie w YouTube, nowa karta |
 
 | Krok | Status |
 |---|---|
@@ -158,7 +158,7 @@ wklejona lista       ──┘
 **Próba z 28.12 na wątku o 5. Topie:** znalezione wszystkie 310 miejsc, które podało forum: 296 pewnych bez błędu i 14 do sprawdzenia przez autora. Do tego 18 fałszywych wierszy z tabeli skoków, wszystkie oznaczone „PODEJRZANE". Miejsc 311-357 forum rok temu nie podało.
 
 ## 3d. Wersje 1.4 i 1.5
-**1.4, poprawki po 1.3** (gałąź `wersja-1.4`, czeka na akceptację autora):
+**1.4, poprawki po 1.3** (gotowa 31.12, tag `v1.4.0`):
 - „Trójka" i „357" nad swoją częścią wykresu, w kolorach swoich linii.
 - „Obu rozgłośni" zamiast „obu radiów" w instrukcji.
 

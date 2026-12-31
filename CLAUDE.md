@@ -22,7 +22,8 @@ Na końcu odpowiedzi napisz jednym zdaniem, które dokumenty się zmieniły.
 - Budowa strony: `python -m src.strona.buduj` (szablon `src/strona/szablon.html`). Dwie wersje: `build/index.html` na stronę, z odtwarzaczem Apple, i `build/index-artefakt.html` do artefaktu, z YouTube. Mają różnić się tylko ▶
 - Publikacja: `python -m src.strona.publikuj` (Cloudflare), zapas `--zapas` (GitHub Pages). Adres publiczny: https://toptopow.pages.dev, działa od 29.12.2026. Skrypt pyta „t/n", a zgodę na publikację daje autor. Zapas jeszcze nieużywany (`docs/decyzja-publikacja.md`)
 - 6. Top na żywo: `python -m src.top6.sprawdz`, potem `python -m src.top6.zatwierdz`. Listę zatwierdza autor, nie Claude
-- Draft dla testerów, publiczny, stały link, teraz 1.3; aktualizowany razem ze stroną, żeby obie wersje były takie same: https://claude.ai/artifact/4iA7XF3PfB16vHEkPJ7wgu
+- Draft dla testerów, publiczny, stały link, teraz 1.4: https://claude.ai/artifact/4iA7XF3PfB16vHEkPJ7wgu
+- Obieg wersji (D83): zmiany w trakcie pracy trafiają tylko do tego draftu, nadpisywanego pod tym samym linkiem i z numerem nowej wersji. Bez osobnych artefaktów do podglądu. Gdy autor zaakceptuje i każe wypchnąć na GitHub, ta sama wersja idzie też na stronę; `main` i toptopow.pages.dev są zawsze równe
 - Szkic z symulacją 6. Topu, prywatny, wzór trybu na żywo: https://claude.ai/artifact/VmpRt6Tw1VwE6XcM4UXKtc
 - Odsłuch: `python -m src.odsluch.dopasuj` dopisuje nowe utwory do listy Apple Music `src/odsluch/apple.csv`. Autor przesłuchał listę, więc istniejące wiersze zostają bez zmian
 - Strony 1.0 nie zmieniaj, służy do porównania: https://claude.ai/artifact/6bszqKu5UsFhBk8zNaA8g1 (kopia: `archiwum/strona-1.0.html`)
