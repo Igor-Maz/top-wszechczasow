@@ -116,6 +116,24 @@ def test_kropka_1983_na_wykresie(strona):
     assert kolor(strona, '#song [data-dot="1983"]', "fill") == CZERWONY
 
 
+def test_podpisy_stacji_nad_ich_czescia_wykresu(strona):
+    """Nazwa stoi na środku swoich lat i ma kolor swojej linii."""
+    zamknij_powitanie(strona)
+    strona.locator("#q").fill("brothers in arms")
+    strona.locator("#res [data-pick]").first.click()
+    podpisy = strona.locator('#song svg[data-id] text[y="13"]')
+    assert podpisy.all_text_contents() == ["Trójka", "357"]
+    for i, (od, do) in enumerate([(1983, 2019), (2021, 2025)]):
+        srodek, kolory = strona.evaluate("""([i, od, do_]) => {
+            const svg = document.querySelector('#song svg[data-id]'), t = svg.querySelectorAll('text[y="13"]')[i];
+            // W 1983 utworu nie było, więc początek wyznacza podpis roku
+            const k = r => +(r === 1983 ? svg.querySelector('text[y="283"]').getAttribute('x')
+                                       : svg.querySelector(`[data-dot="${r}"]`).getAttribute('cx'));
+            return [+t.getAttribute('x') - (k(od) + k(do_)) / 2,
+                    [getComputedStyle(t).fill, getComputedStyle(svg.querySelector(`[data-dot="${do_}"]`)).fill]] }""", [i, od, do])
+        assert abs(srodek) < 1 and kolory[0] == kolory[1]
+
+
 def test_kolory_zmian_w_obu_motywach(strona):
     zamknij_powitanie(strona)
     for motyw in ("ciemny", "jasny"):
