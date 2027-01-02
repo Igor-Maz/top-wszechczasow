@@ -55,5 +55,5 @@ Błąd na stronie: popraw wiersz w `data/top6/zatwierdzone.csv` i uruchom `zatwi
 - [x] Statystyki odwiedzin Cloudflare i sekcja „Prywatność" w „O stronie" (30.12.2026)
 - [ ] Zapasowa kopia na GitHub Pages
 - [x] Strona, wersja 1.4 (31.12.2026, tag `v1.4.0`): podpisy stacji na wykresie, poprawka w instrukcji
-- [ ] Strona, wersja 1.5 (w pracy, od 2.01.2027): 6. Top na żywo w drafcie, potem import edycji za 2026
+- [ ] Strona, wersja 1.5 (w pracy, od 2.01.2027): 6. Top na żywo na stronie (miejsca 316-183, stan na 2.01, 12:00), potem import edycji za 2026
 - [ ] Power BI (styczeń)
