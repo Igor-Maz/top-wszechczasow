@@ -148,3 +148,9 @@ Pierwsza kontrola strażnika: bez sekretów, 29 z 29 testów, rankingi zgodne z 
 - **Test szukał przycisku „Odtwarzaj", a Apple pokazał „Play".** Wyglądało to na zepsuty odtwarzacz. Wniosek: cudze okienka mogą mówić innym językiem niż nasza strona.
 - **Narzędzie zmieniło domyślną drogę.** Wrangler zakłada teraz nowe strony w Workers, choć polecenie dotyczyło Pages. Pomogło przeczytanie całego komunikatu.
 - **Tuż po wysyłce jedno wejście z czterech nie pokazało nowego tekstu.** Kilkanaście sekund później 17 z 17 było poprawnych. Najpewniej trafiło na starą kopię, ale tego nie udowodniliśmy. Wniosek: po publikacji odczekać minutę i sprawdzić serię wejść.
+
+## 2027-01-02: 6. Top z Facebooka
+
+- **Radio samo dało sumę kontrolną.** Po pierwszym dniu podało: 54 utwory w górę, 41 w dół, 2 bez zmian (314. i 256.). Nasza lista 316-220 dała to samo, jeśli nowości i powroty liczyć jako awans. Wniosek: szukać takich statystyk i porównywać z nimi każdą partię.
+- **Na tym samym profilu są wyniki innych Topów.** Starsze posty z „miejsce 5" dotyczyły Metal Topu. Wniosek: brać tylko posty zaczynające się od „6. TOP RADIA 357".
+- **132 ze 134 utworów dopasowały się same**, dwa pozostałe to prawdziwe nowości. Posty radia mają te same nazwy co wyniki w bazie.

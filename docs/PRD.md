@@ -1,6 +1,6 @@
 # PRD: Top Wszech Czasów Dashboard
 
-Wersja 2.6, 31.12.2026. Nazwa strony: „Top Topów Wszech Czasów" (D57). Status: **wersja 1.4 gotowa**, następna to **1.5 w styczniu** z importem edycji za 2026 (sekcja 3d). Powody wyborów: [decisions.md](decisions.md), pojęcia: [glossary.md](glossary.md). Rozwija opis z `Top Wszechczasów dashboard.docx`; przy różnicach obowiązuje ten dokument.
+Wersja 2.7, 2.01.2027. Nazwa strony: „Top Topów Wszech Czasów" (D57). Status: **wersja 1.4 na stronie**, w pracy **1.5**: 6. Top na żywo, potem import edycji za 2026 (sekcja 3d). Powody wyborów: [decisions.md](decisions.md), pojęcia: [glossary.md](glossary.md). Rozwija opis z `Top Wszechczasów dashboard.docx`; przy różnicach obowiązuje ten dokument.
 
 ## 1. Cel
 Podczas słuchania Topu Radia 357 za 2026 rok (emisja 1-3.01.2027) słuchacz w kilka sekund sprawdza, jak utwór, wykonawca lub dekada wypadały w pięciu poprzednich edycjach.
@@ -115,7 +115,7 @@ Dwie wersje tej samej strony. Różnią się tylko przyciskiem ▶, tytułem i o
 | Wersja | Plik | ▶ |
 |---|---|---|
 | Na własną stronę | `build/index.html` | Odtwarzacz Apple Music: 648 utworów, jeden prowadzi do YouTube |
-| Dla testerów, artefakt `TopTopów_draft_v1.4` | `build/index-artefakt.html` | Wyszukiwanie w YouTube, nowa karta |
+| Dla testerów, artefakt `TopTopów_draft_v1.5` | `build/index-artefakt.html` | Wyszukiwanie w YouTube, nowa karta |
 
 | Krok | Status |
 |---|---|
@@ -149,6 +149,7 @@ forum LP3 (co 15 min) ─┐
 wyniki radia (JSON)  ──┼─► do_akceptacji.csv ─► autor ─► zatwierdzone.csv ─► budowa ─► publikacja
 wklejona lista       ──┘
 ```
+- **Źródło 2.01 (D84):** posty radia na profilu facebook.com/TopRadia357, bez komentarzy. Zaczynają się od miejsca 316; miejsc 317-357 na razie nie mamy. Lista wstępna jest tylko w drafcie, na stronę wchodzi po akceptacji autora.
 - **Rytm (D54):** do końca 1.01 link pokazuje 5. Top, a tryb na żywo ćwiczymy lokalnie. Od nocy z 1 na 2.01 lub 2.01 rano partie po 10-50 miejsc, każda po akceptacji autora. W sobotę wieczorem decyzja, czy w niedzielę aktualizować częściej.
 - Strona startowa zostaje na topie za 2025, a przycisk „Na żywo" prowadzi do 2026.
 - Na żywo działają lista edycji, nowości, powroty, skoki, wykres i „W innych latach". Rankingi, Dekady i trzy ostatnie lata na karcie liczą się bez 2026.
